@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Roulotte — Notre presque-chalet</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FAF6EE; --surface:#FFFFFF; --surface2:#F4EEE1; --sand:#EFE6D4;
+  --ink:#33352E; --ink-soft:#6E6C5F; --line:#E7DECB;
+  --sage:#8FA383; --sage-deep:#5E7256; --forest:#2F4A38;
+  --wood:#B5764B; --wood-soft:#E0B98C; --gold:#C9A84C;
+  --good:#6E8C5A; --warn:#C58A3D; --bad:#B06A5A; --sky:#6E9CB0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(51,53,46,.06),0 6px 20px rgba(51,53,46,.07);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--sage-deep)}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--forest);font-weight:600;line-height:1.18;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+header.top{background:radial-gradient(120% 140% at 88% -20%, rgba(143,163,131,.28), transparent 60%),linear-gradient(180deg,#FBF8F1,#F6F0E3);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;padding:20px 0 16px}
+.brandtxt h1{font-size:30px;letter-spacing:.2px}
+.brandtxt .sub{color:var(--ink-soft);font-size:14.5px;margin-top:3px;max-width:64ch}
+.meta-pill{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow)}
+.meta-pill b{color:var(--forest);font-family:var(--serif)}
+
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs-inner{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+.tab{flex:0 0 auto;border:none;background:transparent;font-family:var(--sans);font-size:14px;color:var(--ink-soft);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--forest);background:var(--surface2)}
+.tab.active{background:var(--forest);color:#fff;box-shadow:var(--shadow)}
+.tab .ic{font-size:15px}
+
+section.view{display:none;padding:24px 0 64px}
+section.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.lead{color:var(--ink-soft);font-size:15px;max-width:80ch}
+.eyebrow{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--wood);font-weight:700}
+.section-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.section-h h2{font-size:23px}
+.note-banner{background:#F0F4EC;border:1px solid #D9E4CF;border-left:4px solid var(--sage-deep);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--ink);margin:12px 0}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);margin:14px 0 18px}
+.fld{display:flex;flex-direction:column;gap:3px}
+.fld label{font-size:11px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em}
+select{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.chkrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--sage-deep);width:15px;height:15px}
+.btn{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--surface2);color:var(--forest);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--sand)}
+.btn.ghost{background:transparent}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat .n{font-family:var(--serif);font-size:24px;color:var(--forest)}
+.stat .l{font-size:12px;color:var(--ink-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0 0 14px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover{box-shadow:0 2px 6px rgba(51,53,46,.08),0 14px 34px rgba(51,53,46,.12);transform:translateY(-2px)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{border-color:var(--line)}25%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.28)}}
+.card.fav{border-color:var(--wood)}
+.card.rejected{opacity:.5}
+.cardbody{padding:13px 16px 0;display:flex;flex-direction:column;gap:9px}
+
+.banner{position:relative;height:166px;background:#E7EFE2;overflow:hidden}
+.banner svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.banner .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pricetag{position:absolute;left:12px;bottom:11px;z-index:3;background:rgba(47,74,56,.95);color:#fff;font-family:var(--serif);font-size:27px;font-weight:700;padding:5px 15px;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.28);letter-spacing:.4px;line-height:1.05}
+.pricetag small{font-size:11.5px;font-weight:400;opacity:.85;font-family:var(--sans)}
+.pricetag.watch{background:rgba(181,118,75,.96);font-size:17px}
+.banner-badges{position:absolute;right:10px;top:10px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:66%}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;text-transform:uppercase;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.b-roulotte{background:#F3E7D8;color:var(--wood)}
+.b-chalet{background:#E8E3F0;color:#6B5E8C}
+.b-ref{background:#EEE7DE;color:#8A7158}
+.b-veille{background:#FBF1D6;color:#9A7B1E}
+.b-4s{background:#DCEAF0;color:#3F7186}
+.b-radius{background:#FBE6DE;color:var(--bad)}
+.b-deal{background:var(--gold);color:#3a2f00}
+.b-terrain{background:#E2EDDA;color:var(--sage-deep)}
+.phototag{position:absolute;right:10px;bottom:10px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(51,53,46,.55);border-radius:6px;padding:2px 7px}
+.phototag.illus{background:rgba(94,114,86,.6)}
+
+.titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.titlerow h3{font-size:18px;line-height:1.2}
+.score{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:var(--serif);line-height:1}
+.score .v{font-size:17px;font-weight:700}
+.score .s{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.9;font-family:var(--sans)}
+.s-top{background:linear-gradient(145deg,#C9A84C,#B5944A)}
+.s-good{background:linear-gradient(145deg,#7C9473,#5E7256)}
+.s-mid{background:linear-gradient(145deg,#9AA9A0,#7C8A82)}
+.s-ref{background:linear-gradient(145deg,#C0A48C,#A6886E)}
+
+.specs{font-size:12.5px;color:var(--ink-soft);display:flex;gap:8px;flex-wrap:wrap}
+.camprow{font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.camprow .cn{color:var(--forest);font-weight:700;font-family:var(--serif);font-size:14px}
+.camprow.muted{color:var(--ink-soft)}
+.campchips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:11px;color:var(--sage-deep);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 7px;display:inline-flex;gap:4px;align-items:center}
+.why{font-size:13.5px;color:var(--ink);border-left:3px solid var(--sage);padding:2px 0 2px 11px}
+.why b{color:var(--forest)}
+.flags{display:flex;flex-direction:column;gap:3px}
+.flag{font-size:12px;color:var(--warn);display:flex;gap:6px;align-items:flex-start}
+.flag.bad{color:var(--bad)}
+.srcline{font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line)}
+.srcline a{font-weight:700;text-decoration:none;color:var(--wood)}
+.srcline a:hover{text-decoration:underline}
+
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.ctl{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:6px 9px;font-size:13px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;color:var(--ink-soft);font-family:var(--sans)}
+.ctl:hover{background:var(--sand);color:var(--forest)}
+.ctl.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.ctl.fav.on{background:var(--wood);border-color:var(--wood)}
+.ctl.rej.on{background:var(--bad);border-color:var(--bad)}
+.stars{display:inline-flex;gap:1px;margin-left:2px}
+.star{cursor:pointer;font-size:17px;color:#D8CDB8;line-height:1}
+.star.on{color:var(--gold)}
+.notebox{display:none;margin-top:4px}
+.notebox.open{display:block}
+.notebox textarea{width:100%;min-height:60px;font-family:var(--sans);font-size:13px;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--surface2);color:var(--ink);resize:vertical}
+
+.mapcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;overflow:hidden}
+svg.map{width:100%;height:auto;display:block;border-radius:12px}
+.pin{cursor:pointer}
+.pin .dot{transition:transform .15s}
+.pin:hover .dot{transform:scale(1.18);transform-origin:center}
+.pin text{font-family:var(--sans);font-size:11px;fill:var(--ink);font-weight:600}
+.pin.listing text{font-size:10.5px;font-weight:700;fill:#7a5a13}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dotleg{width:13px;height:13px;border-radius:50%;display:inline-block}
+
+.guide{display:flex;flex-direction:column;gap:16px}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+.gcard .gbanner{position:relative;min-height:200px}
+.gcard .gbanner svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.gcard .gscore{position:absolute;left:10px;top:10px;z-index:2}
+.gbody{padding:16px 18px}
+.gcard h3{font-size:20px}
+.gmeta{font-size:13px;color:var(--ink-soft);margin:3px 0 8px;display:flex;gap:12px;flex-wrap:wrap}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pc h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.pc ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.pc.pros h4{color:var(--good)} .pc.cons h4{color:var(--bad)}
+.reviewq{font-style:italic;color:var(--ink-soft);font-size:13px;border-left:3px solid var(--wood-soft);padding:6px 10px;margin-top:10px;background:var(--surface2);border-radius:0 8px 8px 0}
+@media(max-width:640px){.proscons{grid-template-columns:1fr}.gcard{grid-template-columns:1fr}.gcard .gbanner{min-height:150px}}
+
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;max-width:820px}
+.prose h3{font-size:18px;margin:18px 0 6px}
+.prose h3:first-child{margin-top:0}
+.prose p{font-size:14.5px;margin:8px 0}
+.rubric{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.rubric .row{display:flex;align-items:center;gap:10px}
+.rubric .bar{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--sage),var(--sage-deep))}
+.rubric .rl{flex:0 0 185px;font-size:13px}
+.rubric .rn{font-size:12px;color:var(--ink-soft)}
+
+.sitelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.site{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 14px}
+.site h4{font-size:15px;display:flex;align-items:center;gap:8px}
+.site.prime{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,168,76,.18),var(--shadow)}
+.site .u{font-size:12px;margin:4px 0 6px;word-break:break-all}
+.site .note{font-size:12.5px;color:var(--ink)}
+.site .freq{font-size:11px;color:var(--wood);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:18px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-25px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--sage);border:2px solid var(--surface);box-shadow:0 0 0 2px var(--sage)}
+.tl .d{font-size:12px;color:var(--wood);font-weight:700;letter-spacing:.04em}
+.tl h4{font-size:15.5px;margin:2px 0 4px}
+.tl p{font-size:13.5px;color:var(--ink);margin:0}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft);font-size:12.5px;text-align:center}
+.empty{text-align:center;color:var(--ink-soft);padding:50px 20px;font-size:14px}
+.heart{color:var(--wood)}
+@media(max-width:640px){.brandtxt h1{font-size:24px}.meta-pill{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD6"/><stop offset="1" stop-color="#F6EFE0"/></linearGradient>
+  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AECDD4"/><stop offset="1" stop-color="#6E9CB0"/></linearGradient>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="58" rx="16" ry="3" fill="#E7DECB"/>
+        <path d="M20 30c0-9 6-15 13-15 8 0 14 6 14 15 0 11-7 19-14 19s-13-7-13-19z" fill="#F4EEE1" stroke="#5E7256" stroke-width="1.4"/>
+        <path d="M20 30c0-9 6-15 13-15 3 0 6 1 8 3-3-1-7 0-10 3-4 4-5 9-5 14 0 7 3 13 7 16-7-1-13-9-13-21z" fill="#5E7256" opacity=".9"/>
+        <circle cx="33" cy="22" r="9" fill="#33352E"/>
+        <path d="M24 30c2 3 6 5 9 5s7-2 9-5c-1 5-5 8-9 8s-8-3-9-8z" fill="#fff"/>
+        <circle cx="33" cy="24" r="2.3" fill="#fff"/>
+        <path d="M44 26l7-2-6 5z" fill="#C9A84C"/>
+        <path d="M19 33c-4 1-7 4-8 7 4-1 7-2 9-4z" fill="#B5764B"/>
+      </svg>
+    </div>
+    <div class="brandtxt">
+      <h1>Agent Roulotte</h1>
+      <div class="sub">Notre chasse à la <b>roulotte/maison mobile déjà installée sur son terrain de camping</b> (terrain inclus), à ≤ 1 h 30 de Québec. Le prix d'abord. Mis à jour les lundis et jeudis.</div>
+    </div>
+    <div class="meta-pill">Dernière mise à jour<br><b id="lastUpd">10 juin 2026</b></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tabs-inner">
+    <button class="tab active" data-view="palmares"><span class="ic">🏆</span>Palmarès des annonces</button>
+    <button class="tab" data-view="carte"><span class="ic">🗺️</span>Carte</button>
+    <button class="tab" data-view="secteurs"><span class="ic">🌲</span>Campings (l'atout)</button>
+    <button class="tab" data-view="methodo"><span class="ic">🧭</span>Méthodologie</button>
+    <button class="tab" data-view="sites"><span class="ic">🔎</span>Sites surveillés</button>
+    <button class="tab" data-view="journal"><span class="ic">📔</span>Journal</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="view active" id="palmares">
+    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les roulottes sur terrain, du meilleur coup de cœur au reste</h2></div>
+    <p class="lead">Le focus du site : des <b>roulottes (ou maisons mobiles) déjà posées sur leur emplacement de camping</b>, terrain inclus — le genre qu'on utilise juste pour être là. Prix bien en vue, photo réelle quand disponible, et le camping comme caractéristique. ♥, note ★, commentaires et rejets sont sauvegardés sur votre appareil.</p>
+    <div class="note-banner">🏕️ <b>Seulement du « sur-terrain »</b> : des roulottes vendues avec leur site (souvent la saison payée), pas à remorquer. 📷 Les vraies photos s'affichent à l'ouverture du fichier dans un navigateur. <br>⚠️ <b>Le gros du volume frais est sur Facebook Marketplace, les groupes Facebook et Kijiji</b> — qui exigent un navigateur connecté. Une fois Chrome branché (puis « Run now » sur la tâche), l'agent y récoltera bien plus d'annonces que les quelques sites lisibles en direct.</div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="toolbar">
+      <div class="fld"><label>Type</label>
+        <select id="fType">
+          <option value="">Tous</option>
+          <option value="roulotte">🚐 Roulotte sur terrain</option>
+          <option value="chalet">🏡 Chalet</option>
+          <option value="veille">🔭 Veille</option>
+          <option value="ref">💲 Référence de prix</option>
+        </select>
+      </div>
+      <div class="fld"><label>Trier par</label>
+        <select id="fSort">
+          <option value="score">Score de l'agent</option>
+          <option value="rating">Ma note ★</option>
+          <option value="priceAsc">Prix ↑</option>
+          <option value="priceDesc">Prix ↓</option>
+          <option value="recent">Plus récent</option>
+        </select>
+      </div>
+      <div class="fld"><label>Prix max</label>
+        <select id="fMax">
+          <option value="">Aucun</option>
+          <option value="30000">30 000 $</option>
+          <option value="35000">35 000 $</option>
+          <option value="50000">50 000 $</option>
+          <option value="80000">80 000 $</option>
+          <option value="250000">250 000 $ (chalet)</option>
+        </select>
+      </div>
+      <div class="chkrow">
+        <label class="chk"><input type="checkbox" id="fFav">Favoris ♥</label>
+        <label class="chk"><input type="checkbox" id="fRej">Afficher rejetés</label>
+        <label class="chk"><input type="checkbox" id="fRadius" checked>Rayon ≤1 h 30</label>
+        <button class="btn ghost" id="btnExport" title="Sauvegarder vos ♥, notes et commentaires">⬇︎ Exporter</button>
+        <button class="btn ghost" id="btnImport">⬆︎ Importer</button>
+        <input type="file" id="fileImport" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="view" id="carte">
+    <div class="section-h"><span class="eyebrow">Le territoire</span><h2>Où se trouvent les annonces</h2></div>
+    <p class="lead">Anneaux ≈ 30 min / 1 h / 1 h 30 depuis Québec. Pastilles <b style="color:#b5944a">dorées</b> = roulottes sur terrain confirmées; vertes = secteurs de camping. Cliquez pour ouvrir.</p>
+    <div class="mapcard">
+      <svg class="map" viewBox="0 0 820 560" id="svgmap" role="img" aria-label="Carte de la région de Québec">
+        <defs><radialGradient id="land" cx="42%" cy="40%" r="75%"><stop offset="0" stop-color="#F2EEDF"/><stop offset="1" stop-color="#E8E1CD"/></radialGradient></defs>
+        <rect x="0" y="0" width="820" height="560" fill="url(#land)"/>
+        <polygon points="80,560 250,560 740,150 820,200 820,300 360,560" fill="url(#waterGrad)" opacity=".85"/>
+        <polygon points="80,560 250,560 740,150 760,160 290,560" fill="#fff" opacity=".10"/>
+        <text x="660" y="300" fill="#3F7186" font-size="13" font-style="italic" transform="rotate(-31 660 300)" opacity=".85">Fleuve Saint-Laurent</text>
+        <g fill="none" stroke="#8FA383" stroke-dasharray="5 6" opacity=".55"><ellipse cx="430" cy="330" rx="92" ry="74"/><ellipse cx="430" cy="330" rx="172" ry="134"/><ellipse cx="430" cy="330" rx="252" ry="194"/></g>
+        <text x="430" y="262" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">30 min</text>
+        <text x="430" y="202" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">1 h</text>
+        <text x="430" y="142" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">1 h 30</text>
+        <g fill="#5E7256" opacity=".32"><path d="M150 470l9 16h-18z"/><path d="M150 460l7 13h-14z"/><path d="M690 120l9 16h-18z"/><path d="M690 110l7 13h-14z"/></g>
+        <g class="pin"><circle class="dot" cx="430" cy="330" r="9" fill="#33352E"/><circle cx="430" cy="330" r="3.4" fill="#fff"/><text x="430" y="354" text-anchor="middle" font-weight="700">Ville de Québec</text></g>
+        <g id="pinsSectors"></g>
+        <g id="pinsListings"></g>
+      </svg>
+      <div class="legend">
+        <span><i class="dotleg" style="background:#C9A84C"></i>Roulotte sur terrain</span>
+        <span><i class="dotleg" style="background:#5E7256"></i>Secteur de camping</span>
+        <span><i class="dotleg" style="background:#33352E"></i>Québec (repère)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="secteurs">
+    <div class="section-h"><span class="eyebrow">L'atout, pas le but</span><h2>Les campings — où trouver des roulottes sur terrain</h2></div>
+    <p class="lead">Une roulotte vaut surtout par son prix et son état — mais le camping où elle est posée change tout le plaisir : feux, BBQ, nature, intimité, piscine/canoë, activités pour les filles. Pour chaque secteur : mon évaluation, des avis réels, et un lien pour <b>voir les roulottes à vendre sur place</b>.</p>
+    <div class="guide" id="guide"></div>
+  </section>
+
+  <section class="view" id="methodo">
+    <div class="section-h"><span class="eyebrow">Comment je travaille</span><h2>Méthodologie</h2></div>
+    <div class="prose">
+      <h3>L'unité d'analyse : la roulotte sur son terrain</h3>
+      <p>Le focus — presque l'unique but du site — c'est la <b>roulotte ou maison mobile déjà installée sur un emplacement de camping</b>, vendue avec son terrain (souvent avec la saison payée). Pas de roulottes voyageables à remorquer. Chaque fiche met le <b>prix en vedette</b>, une <b>photo réelle</b> quand elle existe, puis le camping comme caractéristique.</p>
+      <h3>Le rythme</h3>
+      <p>Je scrute les sources <b>tous les lundis et jeudis matin</b>. Je garde le palmarès et vos notes, j'ajoute les nouveautés sur-terrain, je les analyse et j'écris pourquoi. Le <b>Journal</b> résume chaque passage.</p>
+      <h3>Le rayon &amp; le budget</h3>
+      <p>≤ 1 h 30 de Québec (Côte-de-Beaupré, Portneuf, St-Raymond, Stoneham/Lac-Beauport, rive-sud, nord de la Mauricie, entrée de Charlevoix). Roulotte sur terrain ≈ 30–35 k$. <b>Chalet jusqu'à 250 k$</b> — si je vois un vrai <b>steal</b> exceptionnel qui dépasse un peu, je le signale avec mon analyse. Les annonces hors rayon servent de <b>référence de prix</b> et sont marquées.</p>
+      <h3>La grille de pointage (/100)</h3>
+      <div class="rubric" id="rubric"></div>
+      <h3>Le filon principal</h3>
+      <p>Les meilleures roulottes sur-terrain ne sont pas sur les grands portails : ce sont les <b>listes de reventes internes des campings</b> (page « petites annonces » ou PDF — terrain et saison souvent inclus), les annonces « sur terrain de camping » de vehicule-recreatif / TrouveTonVR, les <b>groupes Facebook</b> de chaque camping, et le babillard du bureau d'accueil. Je fouille ces filons en priorité.</p>
+      <h3>Les photos</h3>
+      <p>Le panneau Cowork bloque les images externes pour des raisons de sécurité. J'ajoute donc, pour chaque annonce, la <b>vraie photo</b> via un lien d'image : elle s'affiche quand vous ouvrez le fichier <code>agent-roulotte.html</code> dans un navigateur (Chrome, Safari). Dans le panneau Cowork, une <b>illustration au style maison</b> prend le relais. Le bouton « Voir l'annonce & photos » ouvre toujours toutes les photos d'origine.</p>
+      <h3>Vos données</h3>
+      <p>Vos <span class="heart">♥</span>, notes ★ et commentaires sont stockés <b>localement</b> et reliés à chaque fiche par un identifiant stable : ils survivent aux mises à jour. <b>Exporter</b> crée un <code>.json</code> que Patricia ou vous pouvez réimporter ailleurs.</p>
+    </div>
+  </section>
+
+  <section class="view" id="sites">
+    <div class="section-h"><span class="eyebrow">Transparence</span><h2>Les sites que je vérifie</h2></div>
+    <p class="lead">Les sources passées au peigne fin chaque lundi et jeudi. Les <b style="color:#b5944a">encadrées en or</b> sont mes filons « sur-terrain » les plus fiables.</p>
+    <div class="sitelist" id="sitelist"></div>
+  </section>
+
+  <section class="view" id="journal">
+    <div class="section-h"><span class="eyebrow">L'historique</span><h2>Journal des mises à jour</h2></div>
+    <p class="lead">Ce que j'ai trouvé, passage par passage — et le pourquoi.</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Fait avec soin pour Yannick, Patricia &amp; les filles 🐦 — une roulotte sur son terrain, à nous.<br>
+  <span style="opacity:.7">Données vérifiées le 10 juin 2026. Les annonces de tiers changent ou se vendent — confirmez auprès du vendeur, validez les frais de terrain annuels, et faites inspecter avant d'acheter.</span>
+</footer>
+
+<script>
+/* ====================================================================
+   DONNÉES — mises à jour par l'agent (lun & jeu). Bornes à NE PAS renommer.
+   ==================================================================== */
+const LAST_UPDATED = "10 juin 2026";
+
+/* === DATA:LISTINGS START === */
+const LISTINGS = [
+  {
+    id:"kijiji-sunnybrook-lacseptiles-straymond", kind:"roulotte", terrainInclus:true,
+    title:"SunnyBrook Sunset Creek 298BH 2011 — bord du Lac Sept-Îles", year:2011, length:"33 pi", sleeps:10,
+    price:16000, priceLabel:"16 000 $", setting:"lac", score:88, inRadius:true, fourSeason:false, deal:true,
+    region:"St-Raymond (Lac Sept-Îles)",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/f5/f5251368-3333-489d-b885-0a397d9ed79b?rule=kijijica-960-jpg",
+    camping:{known:true, name:"Camping du Lac Sept-Îles (Plage St-Raymond)", place:"Saint-Raymond", driveLabel:"≈40 min", driveMin:40,
+      perks:[{i:"🏖️",t:"Belle plage baignade"},{i:"🛶",t:"Quai à bateau possible"},{i:"🚤",t:"Sports nautiques"}]},
+    why:"<b>Mon nouveau coup de cœur — pile dans tes envies d'eau.</b> Roulotte stationnaire 33 pi <b>au camping saisonnier du Lac Sept-Îles à St-Raymond</b> (~40 min), modèle <b>298BH = bunkhouse</b> donc des lits superposés pour les filles, <b>couche jusqu'à 10</b>, chambre lit queen, climatisation et chauffage propane 30 000 BTU. <b>Belle plage pour la baignade, sports nautiques, et possibilité de quai à bateau</b> selon dispo. À <b>16 000 $</b> sur l'un des plus beaux lacs du rayon — exactement le « presque-chalet » qu'on cherche.",
+    specs:["2011","33 pi","Terrain inclus","Couche 10 · bunks","Lac Sept-Îles + plage"],
+    flags:["Confirmer les frais de terrain annuels + le transfert de bail","Valider la saison 2026 (payée ?) avec le proprio","Faire inspecter (toiture, slide, plomberie — 2011)"],
+    mapx:312, mapy:242,
+    link:"https://www.kijiji.ca/v-travel-trailer-camper/ville-de-quebec/roulotte-sunset-creek-sunnybrook-298h-2011-lac-sept-iles/1738170877", linkLabel:"Voir l'annonce & photos",
+    source:"Kijiji (particulier — Jean P.)", date:"2026-06-10"
+  },
+  {
+    id:"fb-forestriver-29rks-stethecle", kind:"roulotte", terrainInclus:true,
+    title:"Forest River 29RKS 2011 — piscine à vagues + lac, saison payée", year:2011, length:"30 pi", sleeps:6,
+    price:17000, priceLabel:"17 000 $", setting:"lac", score:85, inRadius:true, fourSeason:false, deal:true,
+    region:"Ste-Thècle (Mauricie)", photo:null,
+    camping:{known:true, name:"Camping Lac et Forêt", place:"Sainte-Thècle", driveLabel:"≈1 h 20", driveMin:80,
+      perks:[{i:"🌊",t:"Piscine à vagues"},{i:"🏖️",t:"Lac baignade"},{i:"🚤",t:"Sports nautiques"}]},
+    why:"<b>Beaucoup de plaisir d'eau pour le prix.</b> Forest River 29RKS 2011 (30 pi) au <b>Camping Lac et Forêt</b> (Ste-Thècle, secteur Lac-aux-Sables que tu aimes), avec <b>piscine à vagues</b> et <b>lac pour la baignade et les sports nautiques</b>. <b>Saison 2026 déjà payée (valeur 4 000 $)</b>, couche 6, belle grande cuisine, <b>frigo neuf 2022, toit sans joint refait au concessionnaire</b>. Inclus : gazebo 10×10, balançoire, terrasse 10×30, meubles et vaisselle. Annonce <b>fraîche (il y a 2 jours)</b>, à 17 000 $.",
+    specs:["2011","30 pi","Terrain inclus","Couche 6","Saison 2026 payée"],
+    flags:["≈1 h 20 de Québec","3 saisons (15 mai → Action de grâce)","Confirmer frais de terrain + transfert de bail; inspecter"],
+    mapx:145, mapy:355,
+    link:"https://www.facebook.com/marketplace/item/1318211560524239/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-10"
+  },
+  {
+    id:"fb-prowler-lacgeorge-valalain", kind:"roulotte", terrainInclus:true,
+    title:"Heartland Prowler 29P FBS 2013 — set-up complet, voiturette incluse", year:2013, length:"33 pi", sleeps:9,
+    price:37000, priceLabel:"37 000 $", setting:"lac", score:84, inRadius:true, fourSeason:false, deal:true,
+    region:"Val-Alain (Lotbinière, rive-sud)", photo:null,
+    camping:{known:true, name:"Camping Lac George (Val-Alain)", place:"Val-Alain", driveLabel:"≈50 min", driveMin:50,
+      perks:[{i:"🏖️",t:"Lac George (baignade)"},{i:"🌲",t:"Terrain boisé intime"},{i:"🏌️",t:"Voiturette incluse"}]},
+    why:"<b>Le « clé en main de luxe » pour la famille.</b> Fifthwheel Heartland Prowler 29P FBS 2013 « like new » au <b>Camping Lac George (Val-Alain)</b>, terrain 518 <b>boisé, intime, sans voisin arrière</b> (~50 min par l'A20). <b>Couche 9</b> : chambre maître fermée + <b>chambre fermée de 3 lits superposés pour les enfants</b>, 2 slides, salle de bain + douche extérieure, cuisinette intérieure ET extérieure, BBQ récent. Set-up impressionnant : grand patio teint, gazebo, 2 cabanons, clim, auvent électrique — et la <b>voiturette de golf « limousine » (batteries 2025) est incluse</b>. 37 000 $ (réduit de 41 000 $).",
+    specs:["2013","33 pi","Terrain inclus","Couche 9 · 3 bunks","Voiturette incluse"],
+    flags:["Un peu au-dessus du budget 30–35 k$ (mais très équipé)","Confirmer les frais de terrain annuels + transfert de bail","Inspection d'usage malgré le « like new »"],
+    mapx:360, mapy:435,
+    link:"https://www.facebook.com/marketplace/item/1442646400382908/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-10"
+  },
+  {
+    id:"fb-openrange-roamer-lacauxsables", kind:"roulotte", terrainInclus:true,
+    title:"Open Range Roamer 2012 33 pi — 3 slides, Lac-aux-Sables", year:2012, length:"33 pi", sleeps:null,
+    price:12900, priceLabel:"12 900 $", setting:"lac", score:83, inRadius:true, fourSeason:false, deal:true,
+    region:"Lac-aux-Sables (Mauricie)", photo:null,
+    camping:{known:true, name:"Camping Le Relais", place:"Lac-aux-Sables", driveLabel:"≈1 h 15", driveMin:75,
+      perks:[{i:"🛶",t:"Quai à bateau possible"},{i:"🌲",t:"Nature Mauricie"},{i:"🍢",t:"Patio + gazebo"}]},
+    why:"<b>Beaucoup de roulotte, petit prix, ton secteur préféré.</b> Open Range Roamer 2012 de 33 pi avec <b>3 extensions (slides)</b> au <b>Camping Le Relais</b> (Lac-aux-Sables), terrain 69. Grand patio, gazebo et meubles extérieurs inclus, <b>possibilité de quai pour bateau</b> selon dispo. Location de terrain ≈ 2 700 $/saison (sous approbation de la direction). À <b>12 900 $</b> — la roulotte n'est pas vendue séparément du terrain.",
+    specs:["2012","33 pi","Terrain inclus","3 slides","Terrain ~2 700 $/saison"],
+    flags:["≈1 h 15 de Québec","1 chambre — confirmer le couchage réel pour les filles","Transfert soumis à l'approbation de la direction du camping"],
+    mapx:158, mapy:366,
+    link:"https://www.facebook.com/marketplace/item/739417285884427/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-10"
+  },
+  {
+    id:"kijiji-fifthwheel-2006-lacflambeaux", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte à sellette 2006, 29 pi — Camping Lac aux Flambeaux", year:2006, length:"29 pi", sleeps:null,
+    price:10000, priceLabel:"10 000 $", setting:"fleuve", score:79, inRadius:true, fourSeason:false,
+    region:"Côte-de-Beaupré",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/f5/f53101dc-3530-493a-8fe4-e9ff8a98a939?rule=kijijica-960-jpg",
+    camping:{known:true, name:"Camping Lac aux Flambeaux", place:"Château-Richer", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🔥",t:"Foyer"},{i:"🍢",t:"BBQ"},{i:"🌊",t:"Côte-de-Beaupré"}]},
+    why:"<b>Petit prix, tout proche, et au même camping que mon coup de cœur INNBRUCK.</b> Roulotte à sellette 2006 de 29 pi « en parfaite condition » au <b>Camping Lac aux Flambeaux</b> (Château-Richer, ~30 min par la Côte-de-Beaupré). Vendue avec le set-up : <b>cabanon, balançoire, foyer, BBQ, grande table, 6 chaises</b> et accessoires. À <b>10 000 $</b> — une porte d'entrée abordable dans un beau secteur.",
+    specs:["2006","29 pi","Terrain inclus","Foyer + BBQ + cabanon","Petit prix"],
+    flags:["Couchage non précisé (1 ch.) — confirmer pour la famille","2006 : inspecter toiture/plomberie/scellant","Valider frais de terrain + transfert de bail"],
+    mapx:520, mapy:290,
+    link:"https://www.kijiji.ca/v-travel-trailer-camper/ville-de-quebec/roulotte-2006-a-sellette-29-pieds-en-parfaite-condition/1738899751", linkLabel:"Voir l'annonce & photos",
+    source:"Kijiji (particulier — Claudette)", date:"2026-06-10"
+  },
+  {
+    id:"fb-veranda-lacflambeaux-chateauricher", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte avec véranda, gazebo, patio — Lac aux Flambeaux", year:null, length:null, sleeps:null,
+    price:14000, priceLabel:"14 000 $", setting:"fleuve", score:74, inRadius:true, fourSeason:false,
+    region:"Côte-de-Beaupré", photo:null,
+    camping:{known:true, name:"Camping Lac aux Flambeaux", place:"Château-Richer", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🏡",t:"Véranda + gazebo"},{i:"🔥",t:"Patio + cabanon"},{i:"🌊",t:"Côte-de-Beaupré"}]},
+    why:"<b>Gros set-up à petit prix — mais à rénover.</b> Roulotte avec <b>véranda, gazebo, patio et cabanon</b> sur terrain en location au <b>Camping Lac aux Flambeaux</b> (Château-Richer, ~30 min). Prix réduit de 19 000 $ à <b>14 000 $</b> justement parce que des <b>rénovations sont à prévoir</b>, avec un rabais offert sur la location de la saison. Le set-up extérieur vaut souvent plus que la roulotte — à considérer si tu n'as pas peur d'un peu de bricolage.",
+    specs:["Terrain inclus","Véranda + gazebo + patio","Prix réduit","À rénover"],
+    flags:["Rénovations à effectuer — chiffrer les travaux avant d'offrir","Année/couchage non précisés — confirmer","Valider frais de terrain + transfert de bail"],
+    mapx:525, mapy:296,
+    link:"https://www.facebook.com/marketplace/item/858251170364883/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-10"
+  },
+  {
+    id:"ref-chalet4saisons-12x32-lauriersstation", kind:"ref", terrainInclus:false,
+    title:"Mini-maison 4 saisons 12×32 (neuve) — idée à poser sur un terrain", year:null, length:"12×32", sleeps:null,
+    price:55000, priceLabel:"55 000 $", setting:"chalet", score:76, inRadius:true, fourSeason:true,
+    region:"Laurier-Station (rive-sud)", photo:null,
+    camping:{known:false, name:null, place:"Laurier-Station (constructeur)", driveLabel:"≈40 min", driveMin:40,
+      perks:[{i:"❄️",t:"Vraie 4 saisons"},{i:"🧱",t:"Isolée uréthane/R15"},{i:"🚚",t:"Sur patins déplaçables"}]},
+    why:"<b>Une piste « 4 saisons » concrète et abordable.</b> Mini-maison 4 saisons <b>12×32 neuve</b> (constructeur, Laurier-Station ~40 min) : <b>isolation uréthane plancher/plafond, murs R15</b>, plancher 2×6, tôle, cuisine, douche, toilette, grande porte-patio. <b>Sur patins déplaçables</b> — l'idée serait de la poser sur un terrain de camping <b>ouvert l'hiver</b> (ex. Panoramique Portneuf, ULM Québec) pour réaliser le rêve 4 saisons à ~55 000 $ + le terrain. <b>⚠️ Terrain NON inclus</b> : c'est une référence/option, pas une unité déjà installée.",
+    specs:["4 saisons","12×32 neuve","Isolée uréthane/R15","Terrain NON inclus"],
+    flags:["Terrain non inclus — ajouter le coût/location d'un emplacement 4 saisons","Vérifier si le camping visé permet ce type d'unité + le déneigement","Annonce de constructeur (chaletrivesud.ca), pas une revente sur place"],
+    mapx:375, mapy:428,
+    link:"https://www.facebook.com/marketplace/item/1430607889080573/", linkLabel:"Voir l'annonce & photos",
+    source:"Facebook Marketplace (constructeur)", date:"2026-06-10"
+  },
+  {
+    id:"kijiji-coachmen-freedomexpress-stnicolas", kind:"roulotte", terrainInclus:true,
+    title:"Coachmen Freedom Express 29SE 2018 — clé en main", year:2018, length:"29 pi", sleeps:10,
+    price:29500, priceLabel:"29 500 $", setting:"foret", score:90, inRadius:true, fourSeason:false, deal:true,
+    region:"Lévis / St-Nicolas (rive-sud)",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/d4/d48763df-caee-4b01-b113-e19348f43507?rule=kijijica-960-jpg",
+    camping:{known:true, name:"Camping Sous-Bois du Campeur", place:"Saint-Nicolas", driveLabel:"≈20 min", driveMin:20,
+      perks:[{i:"🔥",t:"Foyer bois + propane"},{i:"🍢",t:"BBQ couvert"},{i:"🌲",t:"Nature"}]},
+    why:"<b>Mon nouveau coup de cœur</b> — et le meilleur rapport famille/prix du palmarès. Coachmen Freedom Express 29SE 2018 <b>vraiment clé en main</b> au Camping Sous-Bois du Campeur (St-Nicolas, <b>~20 min</b> par la rive-sud), <b>saison 2026 payée (3 275 $)</b>. <b>Couche jusqu\'à 10</b> (lit queen, <b>4 lits superposés pour les filles</b>, divan-lit, dinette). Setup immense et récent : patio 2 paliers 12×36 (2025), coin BBQ couvert, gazebo, <b>foyer propane + foyer au bois</b>, cabanon, frigo extérieur, vaisselle complète. Sous le budget à 29 500 $.",
+    specs:["2018","29 pi","Terrain inclus","Couche 10 · 4 bunks","Saison 2026 payée"],
+    flags:["Confirmer le transfert de bail + les frais de terrain 2027","Faire inspecter (toiture, scellant, slides)","Vérifier l\'état de l\'auvent/toile"],
+    mapx:475, mapy:405,
+    link:"https://www.kijiji.ca/v-rv-motorhome/levis/roulotte-coachmen-freddom-express-2018/1738354241", linkLabel:"Voir l\'annonce & photos",
+    source:"Kijiji (particulier)", date:"2026-06-01"
+  },
+  {
+    id:"kijiji-winnebago-2020-straphael", kind:"roulotte", terrainInclus:true,
+    title:"Winnebago 27 pi 2020 — clé en main, 1er proprio", year:2020, length:"27 pi", sleeps:4,
+    price:34000, priceLabel:"34 000 $", setting:"foret", score:85, inRadius:true, fourSeason:false, deal:true,
+    region:"Bellechasse (rive-sud)",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/34/34e5850b-e5e2-4fa1-9b7d-febcc34be5c0?rule=kijijica-960-jpg",
+    camping:{known:true, name:"Camping La Jolie Rochelle", place:"Saint-Raphaël", driveLabel:"≈40 min", driveMin:40,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"},{i:"🌲",t:"Nature"}]},
+    why:"<b>Quasi neuve et nickel</b> : Winnebago 27 pi <b>2020</b> (achetée neuve en 2021), <b>un seul propriétaire</b>, « aucune infiltration d\'eau, parfaite condition ». Sur son terrain au Camping La Jolie Rochelle (St-Raphaël, ~40 min rive-sud), <b>clé en main avec tout le setup + la vaisselle</b>. Négociable à 34 000 $.",
+    specs:["2020","27 pi","Terrain inclus","1er proprio","Clé en main"],
+    flags:["Couche ~4 — confirmer l\'espace pour les filles + invités","Confirmer frais de terrain + transfert de bail","Faire inspecter malgré le beau bilan"],
+    mapx:555, mapy:420,
+    link:"https://www.kijiji.ca/v-travel-trailer-camper/levis/roulotte-a-saisonnier-cle-a-main-ete-26-payer/1737426209", linkLabel:"Voir l\'annonce & photos",
+    source:"Kijiji (particulier)", date:"2026-06-07"
+  },
+  {
+    id:"fb-countrycoach-2006-lacauxsables", kind:"roulotte", terrainInclus:true,
+    title:"Country Coach 32 pi 2006 — bord du Lac-aux-Sables", year:2006, length:"32 pi", sleeps:8,
+    price:15000, priceLabel:"15 000 $", setting:"lac", score:84, inRadius:true, fourSeason:false, deal:true,
+    region:"Mauricie",
+    photo:null,
+    camping:{known:true, name:"Camping Groleau", place:"Lac-aux-Sables", driveLabel:"≈1 h 15", driveMin:75,
+      perks:[{i:"🏖️",t:"2 min de la plage"},{i:"🛶",t:"Quai + lac"},{i:"🔥",t:"Feux"}]},
+    why:"<b>Pile dans ton secteur préféré (Lac-aux-Sables) et plein de plaisir d\'eau</b> : roulotte 32 pi au <b>Camping Groleau</b>, à <b>2 min à pied de la plage surveillée</b>, avec quai sur place pour un bateau. <b>Saison 2026 déjà payée</b>, services complets (eau/élec/égout), « très propre, ne prend pas l\'eau ». <b>2 chambres fermées + 2 bunks, couche 8</b> — parfait pour les filles. Inclus : cabanon, meubles de patio, foyer, vaisselle. À 15 000 $.",
+    specs:["2006","32 pi","Terrain inclus","Couche 8 · 2 bunks","Saison 2026 payée"],
+    flags:["≈1 h 15 de Québec","Toile d\'auvent à refaire bientôt (~500 $)","2006 — inspecter toiture/plomberie"],
+    mapx:158, mapy:368,
+    link:"https://www.facebook.com/marketplace/item/4436774173308082", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-06"
+  },
+  {
+    id:"fb-citation-2009-levis", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte de parc Citation 2009, 36 pi", year:2009, length:"36 pi", sleeps:null,
+    price:19500, priceLabel:"19 500 $", setting:"foret", score:81, inRadius:true, fourSeason:false,
+    region:"Lévis (rive-sud)", photo:null,
+    camping:{known:false, name:null, place:"Lévis (camping à confirmer)", driveLabel:"≈25 min", driveMin:25,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Beaucoup de roulotte pour le prix</b> : park model Citation 2009 de <b>36 pi</b> avec <b>2 extensions (slides)</b>, « impeccable, jamais d\'infiltration d\'eau ». Vraie toilette branchée comme à la maison, grand frigo, auvent de 2 ans, immense galerie qu\'on peut fermer tout le tour avec des rideaux. Sur terrain à Lévis (~25 min). 19 500 $.",
+    specs:["2009","36 pi","Terrain inclus","2 slides","Comme neuve"],
+    flags:["Camping exact + couchage à confirmer avec le vendeur","Valider frais de terrain + transfert de bail"],
+    mapx:495, mapy:412,
+    link:"https://www.facebook.com/marketplace/item/1708320867084097", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-01"
+  },
+  {
+    id:"fb-ecocamp-2014-beaumont", kind:"roulotte", terrainInclus:true,
+    title:"Eco Camp 19 pi 2014 — vue fleuve, comme neuve", year:2014, length:"19 pi", sleeps:null,
+    price:17200, priceLabel:"17 200 $", setting:"fleuve", score:78, inRadius:true, fourSeason:false,
+    region:"Bellechasse (rive-sud)", photo:null,
+    camping:{known:true, name:"Camping Guilmette", place:"Beaumont", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🌊",t:"Vue sur le fleuve"},{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Comme neuve et avec vue sur le fleuve</b> : Eco Camp 19 pi 2014 « used - like new », <b>ouverte pour la saison 2026</b> au Camping Guilmette (Beaumont, à 15 min de Lévis ≈ 30 min de Québec). Setup complet : cabanon PVC, <b>patio neuf 10×14</b>, foyer électrique, balançoire, bac à jardin, matelas neuf. 17 200 $.",
+    specs:["2014","19 pi","Terrain inclus","Vue fleuve","Comme neuve"],
+    flags:["Petite (19 pi) — couchage limité pour une famille de 4+","Confirmer couchage réel & frais de terrain"],
+    mapx:515, mapy:415,
+    link:"https://www.facebook.com/marketplace/item/681309818410912", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-03"
+  },
+  {
+    id:"innbruck-conquest-2012-chateauricher", kind:"roulotte", terrainInclus:true,
+    title:"INNBRUCK Conquest I34FL 2012", year:2012, length:"38 pi", sleeps:4,
+    price:29999, priceLabel:"29 999 $", setting:"fleuve", score:86, inRadius:true, fourSeason:false, deal:true,
+    region:"Côte-de-Beaupré",
+    photo:"https://www.trouvetonvr.com/wp-content/uploads/2025/07/528361-500x348.jpg",
+    camping:{known:true, name:"Camping Aux Flambeaux", place:"Château-Richer", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🌊",t:"Près du fleuve"},{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Le coup de cœur du départ</b> — et bien <b>sur son terrain</b> au Camping Aux Flambeaux (l'annonce dit « roulotte de parc sur terrain de camping près du fleuve »). Pile dans le budget (29 999 $), à ~30 min par la Côte-de-Beaupré. Grande rallonge 10×30 (salle à dîner + salon), <b>toiture refaite en aluminium</b>, chambre lit queen, prélart refait. Encore active (juin 2026).",
+    specs:["38 pi","Terrain inclus","2 extensions","Couche 4","Toit alu refait"],
+    flags:["Couche seulement 4 — penser à l'espace pour les filles + invités","Saisonnier (3 saisons)","Valider les frais de terrain annuels + faire inspecter (2012)"],
+    mapx:520, mapy:292,
+    link:"https://www.trouvetonvr.com/ads/innbruck-conquest-2012-a-vendre/", linkLabel:"Voir l'annonce & photos",
+    source:"TrouveTonVR / vehicule-recreatif (particulier)", date:"2026-06-04"
+  },
+  {
+    id:"fb-keystone-residence-44k", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte de parc Keystone Residence 38 pi", year:null, length:"38 pi", sleeps:null,
+    price:44000, priceLabel:"44 000 $", setting:"foret", score:79, inRadius:null, fourSeason:false,
+    region:"Région de Québec (à confirmer)", photo:null,
+    camping:{known:false, name:null, place:"Camping « endroit calme » (lieu à confirmer)", driveLabel:"≤1 h", driveMin:50, perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"Roulotte de parc 38 pi <b>Keystone Residence</b>, décrite « impeccable » dans un « endroit calme » sur terrain de camping. Le modèle « Residence » est pensé pour le saisonnier (grand salon, électros pleine grandeur). Lieu exact à confirmer avec le vendeur.",
+    specs:["38 pi","Terrain inclus","Modèle saisonnier"],
+    flags:["Lieu non précisé — confirmer la distance & le camping","Confirmer année, couchage & frais de terrain"],
+    mapx:null, mapy:null,
+    link:"https://www.facebook.com/marketplace/item/1320138156174946/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-domaines-grand-r-43k", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte aux Domaines du Grand R", year:null, length:null, sleeps:null,
+    price:43000, priceLabel:"42 000–44 000 $", setting:"foret", score:76, inRadius:null, fourSeason:false,
+    region:"Région de Québec (à confirmer)", photo:null,
+    camping:{known:true, name:"Les Domaines du Grand R", place:"Région de Québec", driveLabel:"≤1 h", driveMin:50, perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"},{i:"🌲",t:"Nature"}]},
+    why:"Sur son terrain aux <b>Domaines du Grand R</b> (camping de la région de Québec), autour de 42–44 k$. À confirmer : modèle, année, distance exacte et services.",
+    specs:["Terrain inclus","Camping Domaines du Grand R"],
+    flags:["Distance exacte à confirmer","Valider les frais de terrain annuels"],
+    mapx:null, mapy:null,
+    link:"https://www.facebook.com/marketplace/item/2800067870392062/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-northtrail-stapollinaire", kind:"roulotte", terrainInclus:true,
+    title:"Heartland North Trail 24BHS 2018 — tout inclus", year:2018, length:"24 pi", sleeps:6,
+    price:28989, priceLabel:"28 989 $", setting:"foret", score:85, inRadius:true, fourSeason:false, deal:true,
+    region:"Lotbinière (rive-sud)", photo:null,
+    camping:{known:true, name:"Camping Domaine de la Chute", place:"Saint-Apollinaire", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"},{i:"🌲",t:"Nature"}]},
+    why:"<b>Fraîche et idéale pour les filles</b> : modèle 2018 « ⭐ tout inclus ⭐ » saisonnier au Camping Domaine de la Chute, à ~30 min par la rive-sud, sous le budget. « 24BHS » = bunkhouse, donc des lits superposés intégrés.",
+    specs:["2018","Terrain inclus","Bunkhouse (filles)","Tout inclus"],
+    flags:["Confirmer les frais de terrain annuels + le transfert de bail","Faire inspecter avant l'achat"],
+    mapx:460, mapy:420,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=North%20Trail%2024BHS%20domaine%20de%20la%20chute", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-turmel-chateauricher", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte saisonnière — terrain Turmel", year:null, length:null, sleeps:null,
+    price:32000, priceLabel:"32 000 $", setting:"fleuve", score:83, inRadius:true, fourSeason:false,
+    region:"Côte-de-Beaupré", photo:null,
+    camping:{known:true, name:"Camping Turmel", place:"Château-Richer", driveLabel:"≈30 min", driveMin:30,
+      perks:[{i:"🌊",t:"Côte-de-Beaupré"},{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Sur son terrain</b> (saisonnier) au Camping Turmel, à ~30 min par la Côte-de-Beaupré — même beau secteur que mon coup de cœur INNBRUCK. À confirmer : modèle, année et couchage avec le vendeur.",
+    specs:["Terrain inclus","Saisonnier","Côte-de-Beaupré"],
+    flags:["Détails (année/couchage) à confirmer sur l'annonce","Valider les frais de terrain annuels"],
+    mapx:538, mapy:300,
+    link:"https://www.facebook.com/marketplace/item/1320848573346102", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-salem-pontrouge", kind:"roulotte", terrainInclus:true,
+    title:"Forest River Salem 2011 — saisonnier", year:2011, length:null, sleeps:null,
+    price:18000, priceLabel:"18 000 $", setting:"foret", score:82, inRadius:true, fourSeason:false,
+    region:"Portneuf", photo:null,
+    camping:{known:false, name:null, place:"Pont-Rouge (au camping)", driveLabel:"≈35 min", driveMin:35,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Pas chère et proche</b> : Salem 2011 sur son terrain à Pont-Rouge (Portneuf), prix réduit de 20 000 $ à <b>18 000 $</b>. Bonne porte d'entrée dans le budget.",
+    specs:["2011","Terrain inclus","Prix réduit"],
+    flags:["Confirmer couchage & état (2011) — inspection","Frais de terrain annuels à valider"],
+    mapx:300, mapy:300,
+    link:"https://www.facebook.com/marketplace/item/996888706436826/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"kijiji-prowler-pontrouge-2012", kind:"roulotte", terrainInclus:true,
+    title:"Prowler 29BHS 2012 — au camping", year:2012, length:"33 pi", sleeps:7,
+    price:23500, priceLabel:"23 500 $", setting:"foret", score:82, inRadius:true, fourSeason:false,
+    region:"Portneuf",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/d2/d21788be-112d-4bee-94e1-f3f4d31c8611?rule=kijijica-400-webp",
+    camping:{known:false, name:null, place:"Pont-Rouge (au camping)", driveLabel:"≈35 min", driveMin:35,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Sur son terrain</b> à Pont-Rouge, 33 pi, <b>couche 7</b> (modèle BHS = bunkhouse, lits superposés pour les filles), dans le budget. Annonce fraîche (il y a 2 semaines).",
+    specs:["2012","33 pi","Terrain inclus","Couche 7 (bunks)"],
+    flags:["Confirmer les frais de terrain + transfert de bail","Inspection conseillée"],
+    mapx:315, mapy:312,
+    link:"https://www.kijiji.ca/v-travel-trailer-camper/ville-de-quebec/2012-prowler-29bhs-roulotte-au-camping-a-pont-rouge/1737950581", linkLabel:"Voir l'annonce & photos",
+    source:"Kijiji (particulier)", date:"2026-05-24"
+  },
+  {
+    id:"fb-avenger-2022-quebec", kind:"roulotte", terrainInclus:true,
+    title:"Salem/Prime Time Avenger 27DBS 2022", year:2022, length:"27 pi", sleeps:null,
+    price:34500, priceLabel:"34 500 $", setting:"foret", score:81, inRadius:true, fourSeason:false,
+    region:"Région de Québec", photo:null,
+    camping:{known:false, name:null, place:"Région de Québec (saisonnier)", driveLabel:"≤1 h", driveMin:50,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Quasi neuve (2022)</b> sur terrain saisonnier, modèle DBS (bunkhouse double pour les filles). Un peu au-dessus de 30 k$ mais récente — peu d'entretien à prévoir.",
+    specs:["2022","27 pi","Terrain inclus","Bunkhouse"],
+    flags:["Un peu au-dessus du budget 30–35 k$","Confirmer le camping exact + frais de terrain"],
+    mapx:450, mapy:348,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=Avenger%2027DBS%202022%20saisonnier", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-tawachiche-lacauxsables", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte avec devanture — Rivière Tawachiche", year:null, length:null, sleeps:null,
+    price:23000, priceLabel:"23 000 $", setting:"lac", score:80, inRadius:true, fourSeason:false,
+    region:"Mauricie", photo:null,
+    camping:{known:true, name:"Camping de la Rivière Tawachiche", place:"Lac-aux-Sables", driveLabel:"≈1 h 15", driveMin:75,
+      perks:[{i:"🛶",t:"Rivière"},{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Dans ton secteur préféré</b> (Lac-aux-Sables), sur son terrain au Camping de la Rivière Tawachiche, avec <b>devanture/véranda</b> ajoutée, à 23 000 $. Cadre nature en Mauricie.",
+    specs:["Terrain inclus","Véranda (devanture)","Bord de rivière"],
+    flags:["1 h 15 de Québec","Année/couchage à confirmer — inspection"],
+    mapx:150, mapy:360,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=Tawachiche%20roulotte%20Lac-aux-Sables", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-straphael-bellechasse", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte avec terrain de camping saisonnier", year:null, length:null, sleeps:null,
+    price:35000, priceLabel:"35 000 $", setting:"foret", score:78, inRadius:true, fourSeason:false,
+    region:"Bellechasse (rive-sud)", photo:null,
+    camping:{known:false, name:null, place:"Saint-Raphaël", driveLabel:"≈40 min", driveMin:40,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"},{i:"🌲",t:"Nature"}]},
+    why:"Vendue <b>avec son terrain</b> saisonnier à St-Raphaël (Bellechasse), ~40 min par la rive-sud. Pile au plafond du budget roulotte (35 k$).",
+    specs:["Terrain inclus","Saisonnier"],
+    flags:["Détails (année/couchage) à confirmer","Valider les frais de terrain annuels"],
+    mapx:558, mapy:418,
+    link:"https://www.facebook.com/marketplace/item/1559515392544703", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"kijiji-coop-erables-montmagny", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte — Coop Camping des Érables", year:null, length:null, sleeps:null,
+    price:23000, priceLabel:"23 000 $", setting:"foret", score:76, inRadius:true, fourSeason:false,
+    region:"Montmagny (rive-sud)",
+    photo:"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/67/67bc34e1-767b-420d-948f-847053f2f856?rule=kijijica-400-webp",
+    camping:{known:true, name:"Coop Camping des Érables", place:"Montmagny", driveLabel:"≈1 h", driveMin:60,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"},{i:"🌲",t:"Nature"}]},
+    why:"Sur son terrain à la Coop Camping des Érables (Montmagny), 23 000 $, annonce fraîche. Modèle coopératif — souvent des frais de terrain plus doux. À confirmer.",
+    specs:["Terrain inclus","Camping coopératif"],
+    flags:["≈1 h de Québec","Année/couchage à confirmer — inspection"],
+    mapx:600, mapy:405,
+    link:"https://www.kijiji.ca/v-travel-trailer-camper/ville-de-quebec/roulotte-coop-camping-des-erables/1737899182", linkLabel:"Voir l'annonce & photos",
+    source:"Kijiji (particulier)", date:"2026-05-24"
+  },
+  {
+    id:"fb-lacgeorge-stebrigitte", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte saisonnière — Camping Lac George", year:null, length:null, sleeps:null,
+    price:55000, priceLabel:"55 000 $", setting:"lac", score:76, inRadius:true, fourSeason:false,
+    region:"Ste-Brigitte-de-Laval", photo:null,
+    camping:{known:true, name:"Camping Lac George", place:"Sainte-Brigitte-de-Laval", driveLabel:"≈25 min", driveMin:25,
+      perks:[{i:"🏖️",t:"Lac/plage"},{i:"🛶",t:"Lac George"},{i:"🔥",t:"Feux"}]},
+    why:"<b>Très proche (25 min)</b> et au bord du <b>Lac George</b> (baignade/canoë) à Ste-Brigitte-de-Laval — exactement le genre de plan d'eau qu'on cherche. Prix plus élevé (55 k$) : sans doute un grand set-up bien aménagé.",
+    specs:["Terrain inclus","Accès Lac George","≈25 min"],
+    flags:["Au-dessus du budget roulotte — voir ce qui est inclus","Confirmer année/couchage + frais de terrain"],
+    mapx:478, mapy:262,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=camping%20Lac%20George%20Sainte-Brigitte%20roulotte", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-guillemette-levis", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte — Camping Guillemette", year:null, length:null, sleeps:null,
+    price:12000, priceLabel:"12 000 $", setting:"foret", score:76, inRadius:true, fourSeason:false,
+    region:"Lévis (rive-sud)", photo:null,
+    camping:{known:true, name:"Camping Guillemette", place:"Lévis", driveLabel:"≈25 min", driveMin:25,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Le moins cher du lot (12 000 $)</b>, sur son terrain au Camping Guillemette, à ~25 min par la rive-sud. Parfait pour tester la formule à petit prix.",
+    specs:["Terrain inclus","Petit prix","≈25 min"],
+    flags:["Prix bas = probablement plus ancienne — inspecter","Confirmer couchage & frais de terrain"],
+    mapx:500, mapy:402,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=camping%20Guillemette%20roulotte", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-layton-levis", kind:"roulotte", terrainInclus:true,
+    title:"Layton 1993 — roulotte saisonnière", year:1993, length:null, sleeps:null,
+    price:23800, priceLabel:"23 800 $", setting:"foret", score:72, inRadius:true, fourSeason:false,
+    region:"Lévis (rive-sud)", photo:null,
+    camping:{known:false, name:null, place:"Lévis (saisonnier)", driveLabel:"≈25 min", driveMin:25,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"Saisonnière sur son terrain à Lévis, prix réduit à 23 800 $. Le set-up (véranda, cabanon) vaut souvent plus que la roulotte elle-même — mais c'est un modèle <b>1993</b>, donc à inspecter sérieusement.",
+    specs:["1993","Terrain inclus","Prix réduit"],
+    flags:["Modèle 1993 — toiture, plomberie et plancher à vérifier","Confirmer les frais de terrain"],
+    mapx:512, mapy:410,
+    link:"https://www.facebook.com/marketplace/item/3063044203880045/", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-jayco-loft-2020-quebec", kind:"roulotte", terrainInclus:true,
+    title:"Jayco Jay Flight 40 Loft 2020 — saisonnier", year:2020, length:"40 pi", sleeps:null,
+    price:75000, priceLabel:"75 000 $", setting:"foret", score:72, inRadius:true, fourSeason:false,
+    region:"Région de Québec", photo:null,
+    camping:{known:false, name:null, place:"Région de Québec (saisonnier)", driveLabel:"≤1 h", driveMin:50,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Le haut de gamme</b> : modèle « 40 Loft » 2020 avec mezzanine — beaucoup de couchage pour la famille et les invités. Au-dessus du budget roulotte, mais montre ce qu'on a en quasi-neuf bien équipé.",
+    specs:["2020","40 pi + loft","Terrain inclus","Beaucoup de couchage"],
+    flags:["Bien au-dessus du budget 30–35 k$","Confirmer le camping + frais de terrain"],
+    mapx:null, mapy:null,
+    link:"https://www.facebook.com/marketplace/quebec/search/?query=Jayco%2040%20Loft%202020%20saisonnier", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"fb-fixe-quebec-12k", kind:"roulotte", terrainInclus:true,
+    title:"Roulotte fixe sur terrain de camping", year:null, length:null, sleeps:null,
+    price:12000, priceLabel:"12 000 $", setting:"foret", score:73, inRadius:true, fourSeason:false,
+    region:"Région de Québec", photo:null,
+    camping:{known:false, name:null, place:"Région de Québec (saisonnier)", driveLabel:"≤1 h", driveMin:45,
+      perks:[{i:"🔥",t:"Feux"},{i:"🍢",t:"BBQ"}]},
+    why:"<b>Petit prix (12 000 $)</b> pour une roulotte « fixe » déjà installée sur son terrain de camping. Idéal pour entrer dans la formule sans gros investissement — à condition que le camping et les frais conviennent.",
+    specs:["Terrain inclus","Petit prix"],
+    flags:["Camping exact à confirmer (lieu vague dans l'annonce)","Plus ancienne probablement — inspecter"],
+    mapx:null, mapy:null,
+    link:"https://www.facebook.com/marketplace/item/1449597256396175", linkLabel:"Voir sur Marketplace (photos)",
+    source:"Facebook Marketplace", date:"2026-06-07"
+  },
+  {
+    id:"chalet-ststanislas-225k", kind:"chalet", terrainInclus:false,
+    title:"Chalet bord de l'eau — meublé + ponton", year:null, length:null, sleeps:null,
+    price:225000, priceLabel:"225 000 $", setting:"lac", score:80, inRadius:true, fourSeason:false, deal:true,
+    region:"Mauricie", photo:null,
+    camping:{known:false, name:null, place:"St-Stanislas-de-Champlain", driveLabel:"≈1 h 30", driveMin:90,
+      perks:[{i:"🛶",t:"Bord de l'eau + ponton"},{i:"🌲",t:"~0,5 acre"},{i:"🔥",t:"Feux"}]},
+    why:"<b>Le seul vrai chalet ≤ 250 k$ trouvé dans le secteur</b> : bord de l'eau, <b>vendu meublé avec un ponton 18 pi</b>, terrain d'environ 0,5 acre — 225 000 $. Petit (449 pi², 2 ch.), mais c'est un vrai « presque-chalet » sur l'eau, au prix d'une grosse roulotte de parc.",
+    specs:["Bord de l'eau","Meublé + ponton 18 pi","2 ch · 449 pi²","Terrain ~24 500 pi²"],
+    flags:["≈1 h 30 (limite du rayon — secteur St-Tite/Mauricie)","Petite superficie — valider l'isolation 3/4 saisons","Taxes, entretien & chauffage à prévoir"],
+    mapx:110, mapy:385,
+    link:"https://duproprio.com/fr/mauricie/st-stanislas-de-champlain/maison-a-vendre/hab-264-rang-de-la-riviere-bastica-1133899", linkLabel:"Voir l'annonce & photos",
+    source:"DuProprio (particulier)", date:"2026-06-07"
+  },
+  {
+    id:"chalet-stethecle-299k", kind:"chalet", terrainInclus:false,
+    title:"Chalet 4 saisons rustique en bois rond", year:null, length:null, sleeps:null,
+    price:299000, priceLabel:"299 000 $", setting:"foret", score:74, inRadius:true, fourSeason:true,
+    region:"Mauricie", photo:null,
+    camping:{known:false, name:null, place:"Sainte-Thècle", driveLabel:"≈1 h 30", driveMin:90,
+      perks:[{i:"🌲",t:"Pleine nature"},{i:"🔥",t:"Feux"},{i:"❄️",t:"4 saisons"}]},
+    why:"<b>Vrai 4 saisons</b> en bois rond, rustique, en pleine nature (2 ch., 750 pi²), à ~6 km du village de Ste-Thècle — dans le coin de Lac-aux-Sables que tu aimes. Au-dessus du plafond de 250 k$, mais c'est un chalet habitable à l'année.",
+    specs:["4 saisons","Bois rond","2 ch · 750 pi²","Pleine nature"],
+    flags:["299 000 $ — un peu au-dessus du plafond de 250 k$","≈1 h 30","Rustique : valider chauffage, eau et fondations"],
+    mapx:135, mapy:372,
+    link:"https://duproprio.com/fr/mauricie/ste-thecle/maison-a-vendre/hab-661-chemin-de-laqueduc-1122567", linkLabel:"Voir l'annonce & photos",
+    source:"DuProprio (particulier)", date:"2026-06-07"
+  },
+  {
+    id:"veille-chalet-200k", kind:"veille", terrainInclus:false,
+    title:"Veille — vrai chalet 4 saisons sous 250 k$", year:null, length:null, sleeps:null,
+    price:null, priceLabel:"À surveiller — ≤ 250 k$", setting:"chalet", score:80, inRadius:true, fourSeason:null,
+    region:"Portneuf · Mauricie · Charlevoix", photo:null,
+    camping:{known:false, name:null, place:"Bord de l'eau recherché", driveLabel:"variable", driveMin:60, perks:[{i:"🛶",t:"Accès eau visé"},{i:"🌲",t:"Intimité max"}]},
+    why:"Constat après une chasse en direct sur DuProprio (Portneuf + Mauricie) : <b>les vrais chalets ≤ 250 k$ proches de Québec sont rares</b>. Les beaux 4 saisons bord de l'eau du secteur commencent vers <b>425 k$</b> (Rivière-à-Pierre, St-Raymond/Vallée Bras-du-Nord, Cap-Santé). Sous 250 k$, surtout du petit/rustique en Mauricie (voir les 2 fiches chalets ci-dessus). C'est exactement pourquoi la <b>roulotte sur terrain reste le « presque-chalet » le moins cher</b>. Je continue la veille — un steal serait un 4 saisons habitable, bord de l'eau ou &gt;1 acre, sous 250 k$, à ≤1 h.",
+    specs:["Habitable 4 saisons","Terrain à soi","Accès route déneigée"],
+    flags:["Marché : 4 saisons proches ≈ 425 k$+ ; ≤250 k$ = petit/rustique ou plus loin","Je surveille DuProprio, Centris, Kijiji & Marketplace à chaque passage"],
+    mapx:215, mapy:300,
+    link:"https://duproprio.com/fr/portneuf/chalet-a-vendre", linkLabel:"Chalets Portneuf (DuProprio)",
+    source:"DuProprio / LesPAC / Centris", date:"2026-06-07"
+  },
+  {
+    id:"ref-mckenzie-bonair-1989", kind:"ref", terrainInclus:true,
+    title:"Bonair 29' 1989 — véranda 4 saisons", year:1989, length:"29 pi", sleeps:4,
+    price:18000, priceLabel:"18 000 $", setting:"lac", score:70, inRadius:false, fourSeason:true,
+    region:"Estrie (référence)", photo:null,
+    camping:{known:true, name:"Camping Plage McKenzie", place:"Racine, Estrie", driveLabel:"≈2 h (hors rayon)", driveMin:120,
+      perks:[{i:"🏖️",t:"Plage"},{i:"🛶",t:"Lac"},{i:"🧾",t:"Terrain ~3 600 $/an"}]},
+    why:"<b>Référence « prix plancher » — sur terrain</b> : à 18 k$, une roulotte sur son site au camping, habitable avec <b>véranda 4 saisons</b>, BBQ et meubles inclus. Montre le bas de la fourchette — l'agent cherche l'équivalent dans ton rayon.",
+    specs:["Terrain inclus","Véranda 4 saisons","Tout inclus"],
+    flags:["Hors rayon (Estrie, ≈2 h) — référence de prix seulement","1989 : usure probable, inspection essentielle"],
+    mapx:null, mapy:null,
+    link:"https://www.campingplagemckenzie.com/wp-content/uploads/2024/05/ROULOTTES-A-VENDRE-2024-2.pdf", linkLabel:"Liste PDF des reventes",
+    source:"Camping Plage McKenzie (liste 2024)", date:"2024-05-01"
+  },
+];
+/* === DATA:LISTINGS END === */
+
+/* === DATA:SECTORS START === */
+const SECTORS = [
+  {
+    id:"domaine-notre-dame", title:"Domaine Notre-Dame (Plein Air DND)", place:"Sainte-Catherine-de-la-Jacques-Cartier",
+    driveLabel:"≈20 min", fourSeason:false, intimacy:2, score:89, setting:"foret",
+    perks:[{i:"🏊",t:"Piscine chauffée"},{i:"💦",t:"Jeux d'eau"},{i:"🛝",t:"Parc + hébertisme"},{i:"🏐",t:"Volleyball de plage"}],
+    why:"<b>Ta piste personnelle</b> (l'ami de ton père y est) — et excellente : centre plein air familial fondé en 1950, à <b>20 min de Québec</b>, avec <b>66 emplacements saisonniers</b> (élec/eau/égout), piscine chauffée, jeux d'eau, parc, hébertisme, volleyball de plage, et patin/ski de fond/raquette l'hiver. Les roulottes s'y revendent <b>dans la communauté</b>, pas sur les portails publics.",
+    pros:["≈20 min du centre-ville","Piscine chauffée + jeux d'eau + parc","Communauté familiale tissée serrée","Activités d'hiver (patin, ski de fond, raquette)"],
+    cons:["Emplacements rares — demande écrite à la direction","Reventes surtout par bouche-à-oreille / communauté","Camping saisonnier (pas l'hiver en roulotte)"],
+    reviewNote:"Centre de plein air familial réputé, à deux pas de la ville mais loin du bruit.",
+    mapx:360, mapy:285, link:"https://domainenotredame.com/campeur/", linkLabel:"Emplacements & infos (418-875-2583)",
+    listingsLink:"https://www.facebook.com/domainenotredame"
+  },
+  {
+    id:"plage-st-raymond", title:"Camping Plage St-Raymond", place:"Lac Sept-Îles, Saint-Raymond",
+    driveLabel:"≈45 min", fourSeason:false, intimacy:2, score:90, setting:"lac",
+    perks:[{i:"🏊",t:"Piscine + jeux d'eau"},{i:"🏖️",t:"Plage"},{i:"🛶",t:"Canoë/kayak"},{i:"🛝",t:"Jeux enfants"}],
+    why:"Le combo gagnant pour les filles : plage sur le Lac Sept-Îles, piscine à jeux d'eau, mini-golf — et canoë/kayak. Beaucoup de roulottes s'y revendent avec le terrain payé pour la saison.",
+    pros:["Plage + piscine + jeux d'eau","Lac Sept-Îles : canoë, kayak, baignade","Mini-golf, soccer, volley, modules","≈45 min de Québec"],
+    cons:["Fermé l'hiver (3 saisons)","325 sites : intimité moyenne"],
+    reviewNote:"Un classique familial du coin ; le lac et la plage font l'unanimité.",
+    mapx:300, mapy:235, link:"https://campingplagestraymond.com/", linkLabel:"Site du camping",
+    listingsLink:"https://www.kijiji.ca/b-vehicules-recreatifs-tentes-roulottes/quebec/roulotte-saint-raymond/k0c172l9001"
+  },
+  {
+    id:"panoramique-portneuf", title:"Camping Panoramique (Parkbridge)", place:"Portneuf",
+    driveLabel:"≈35 min", fourSeason:true, intimacy:2, score:87, setting:"fleuve",
+    perks:[{i:"🏊",t:"Piscine"},{i:"⛳",t:"Golf 9 trous"},{i:"❄️",t:"4 saisons"},{i:"🍢",t:"BBQ"}],
+    why:"Le seul vrai 4 saisons aussi proche : 4★ Camping Québec, piscine, golf 9 trous, animation, vue sur le fleuve. Beaucoup de roulottes de parc s'y revendent sur terrain (≈40–80 k$).",
+    pros:["Ouvert 4 saisons","Piscine + golf + animation","Vue sur le Saint-Laurent","≈35 min de Québec"],
+    cons:["Ambiance « resort » : moins d'intimité","Frais de terrain Parkbridge","Pas de plan d'eau pour le canoë"],
+    reviewNote:"TripAdvisor : personnel accueillant, vues sur le fleuve très appréciées.",
+    mapx:270, mapy:345, link:"https://parkbridge.com/fr/resort/resort-detail/panoramique", linkLabel:"Fiche Parkbridge",
+    listingsLink:"https://www.passionroulotte.com/roulotte-a-vendre-camping-panoramique-portneuf/"
+  },
+  {
+    id:"ulm-quebec", title:"Camping ULM Québec", place:"Rive-Sud de Québec",
+    driveLabel:"≈35 min", fourSeason:true, intimacy:3, score:84, setting:"foret",
+    perks:[{i:"❄️",t:"4 saisons"},{i:"🌲",t:"Forêt / intimité"},{i:"🔥",t:"Feux"}],
+    why:"Pour l'intimité et le 4 saisons : ouvert toute l'année, en pleine forêt, installations chauffées, ambiance paisible. Le coin le plus « cocon-nature » de la liste.",
+    pros:["Ouvert 4 saisons, chauffé","Forêt paisible = intimité","Mini-chalets / dômes / sites annuels","≈35 min, rive-sud"],
+    cons:["Peu d'activités d'eau","Ambiance aviation (petite piste)","Reventes plus rares"],
+    reviewNote:"Décrit comme paisible et ressourçant en toutes saisons.",
+    mapx:500, mapy:415, link:"https://ulmquebec.ca/dormir/camping/", linkLabel:"Site ULM Québec",
+    listingsLink:"https://www.kijiji.ca/b-vehicules-recreatifs-tentes-roulottes/quebec/roulottes-sur-terrains-camping/k0c172l9001"
+  },
+  {
+    id:"lac-aux-sables", title:"Camping Lac-aux-Sables", place:"Lac-aux-Sables, Mauricie",
+    driveLabel:"≈1 h 15", fourSeason:false, intimacy:2, score:84, setting:"lac",
+    perks:[{i:"🏖️",t:"Plage naturelle"},{i:"🛶",t:"Kayak/pédalo"},{i:"🛝",t:"Tyrolienne/BMX"}],
+    why:"Le coin dont tu as entendu parler — et il livre : plage naturelle, kayak, paddleboard, pédalo, tyrolienne, BMX et modules de jeux. Beaucoup de plaisir pour les filles.",
+    pros:["Plage naturelle + baignade","Kayak, paddleboard, pédalo, pêche","Tyrolienne, BMX, jeux d'enfants","Cadre Mauricie nature"],
+    cons:["Le plus loin (1 h 15)","Saison 15 mai – 12 oct"],
+    reviewNote:"Variété d'activités familiales souvent saluée ; belle plage naturelle.",
+    mapx:150, mapy:360, link:"https://www.campinglacauxsables.com/", linkLabel:"Site du camping",
+    listingsLink:"https://www.lespac.com/lac-aux-sables/vehicules-recreatifs/roulotte-et-hybride_b289dm7g15960k1R2.jsa"
+  },
+  {
+    id:"genevrier-charlevoix", title:"Camping Le Genévrier", place:"Baie-Saint-Paul, Charlevoix",
+    driveLabel:"≈1 h 20", fourSeason:false, intimacy:3, score:82, setting:"lac",
+    perks:[{i:"🏖️",t:"Lac baignade"},{i:"🛶",t:"Kayak/pédalo"},{i:"🚲",t:"Sentiers"}],
+    why:"Charlevoix = nature et intimité : lac de baignade surveillé, kayak, pédalo, sentiers vélo/rando, mini-golf et tennis, près de Baie-Saint-Paul et du Massif. Des roulottes de parc (ex. Cedar Creek) s'y revendent.",
+    pros:["Décor de Charlevoix, très nature","Lac baignade + kayak + pédalo","Sentiers, mini-golf, tennis","Proche Baie-St-Paul & Le Massif"],
+    cons:["1 h 20","Pas de piscine (lac)","Qualité-prix jugé variable"],
+    reviewNote:"Terrains bien entretenus et animation quotidienne ; quelques réserves sur le prix.",
+    mapx:610, mapy:215, link:"https://genevrier.com/en/hebergement-camping/", linkLabel:"Site Le Genévrier",
+    listingsLink:"https://www.kijiji.ca/b-vehicules-recreatifs-tentes-roulottes/quebec/roulotte-baie-saint-paul/k0c172l9001"
+  },
+  {
+    id:"stoneham", title:"Camping Stoneham", place:"Stoneham-et-Tewkesbury",
+    driveLabel:"≈25 min", fourSeason:null, intimacy:3, score:78, setting:"foret",
+    perks:[{i:"⛰️",t:"Montagnes"},{i:"🌲",t:"Rivières"},{i:"🔥",t:"Feux"}],
+    why:"Le plus proche et le plus « montagne » : entouré de montagnes et de rivières, à côté du parc de la Jacques-Cartier et de la station Stoneham. Parfait pour la rando à 25 min.",
+    pros:["≈25 min seulement","Montagnes, rivières, sentiers","Proche parc Jacques-Cartier & ski"],
+    cons:["Vérifier le statut 4 saisons","Peu de piscine/jeux d'eau"],
+    reviewNote:"Un des campings les mieux équipés du secteur de Québec.",
+    mapx:405, mapy:250, link:"https://campingstoneham.ca/en/home/", linkLabel:"Site Camping Stoneham",
+    listingsLink:"https://www.kijiji.ca/b-vehicules-recreatifs-tentes-roulottes/quebec/roulotte-stoneham/k0c172l9001"
+  }
+];
+/* === DATA:SECTORS END === */
+
+/* === DATA:SITES START === */
+const SITES = [
+  {name:"Facebook Marketplace — roulottes sur terrain (Québec)", icon:"🟦", prime:true, url:"https://www.facebook.com/marketplace/category/vehicle-trailers", note:"LE plus gros volume, le plus frais. Accessible seulement avec un navigateur connecté — rechercher « roulotte terrain camping ».", freq:"Lun & Jeu"},
+  {name:"vehicule-recreatif.com — « sur terrain de camping »", icon:"🟢", prime:true, url:"https://www.vehicule-recreatif.com/vr/roulotte-de-parc_a_quebec.html", note:"Filon #1, lisible directement. Cherche les titres « SUR TERRAIN DE CAMPING ». Prix, specs et photos.", freq:"Lun & Jeu"},
+  {name:"TrouveTonVR — Roulottes de parc", icon:"🟢", prime:true, url:"https://www.trouvetonvr.com/ad-category/roulotte-de-parc-a-vendre/", note:"Roulottes de parc (par nature sur terrain) : prix, modèle, année, ville et photos.", freq:"Lun & Jeu"},
+  {name:"Listes de reventes des campings (pages/PDF)", icon:"📄", prime:true, url:"https://www.campingplagemckenzie.com/wp-content/uploads/2024/05/ROULOTTES-A-VENDRE-2024-2.pdf", note:"Le vrai filon : « petites annonces » du camping, terrain + saison souvent inclus. À chercher pour chaque camping ciblé.", freq:"Lun & Jeu"},
+  {name:"Facebook — Roulottes, VR & fifthwheel à vendre/échange (QC)", icon:"🔵", prime:true, url:"https://www.facebook.com/groups/136132229894122/", note:"Gros groupe provincial de vente de roulottes — beaucoup de sur-terrain.", freq:"Lun & Jeu"},
+  {name:"Facebook — La Saison du Camping (ventes)", icon:"🔵", prime:true, url:"https://www.facebook.com/groups/1063335600476177/", note:"Roulottes et accessoires de camping à vendre, souvent terrain inclus.", freq:"Lun & Jeu"},
+  {name:"Facebook — Chalet à vendre (Québec)", icon:"🔵", prime:true, url:"https://www.facebook.com/groups/203156956931078/", note:"Chalets de particuliers à vendre — bouche-à-oreille, prix souvent négociables.", freq:"Lun & Jeu"},
+  {name:"Facebook — Maisons & chalets à vendre, Mauricie", icon:"🔵", url:"https://www.facebook.com/groups/975499662523125/", note:"Chalets et maisons de campagne en Mauricie (Lac-aux-Sables, Grandes-Piles…).", freq:"Lun & Jeu"},
+  {name:"Groupes Facebook des campings ciblés", icon:"🔵", url:"https://www.facebook.com/search/groups?q=roulotte%20%C3%A0%20vendre%20camping", note:"Chaque camping a souvent SON groupe « roulottes à vendre » — terrains payés.", freq:"Lun & Jeu"},
+  {name:"Kijiji — roulottes sur terrains de camping", icon:"🟣", url:"https://www.kijiji.ca/b-vehicules-recreatifs-tentes-roulottes/quebec/roulottes-sur-terrains-camping/k0c172l9001", note:"Filtre « sur terrain » (chargement JavaScript — parfois besoin du navigateur).", freq:"Lun & Jeu"},
+  {name:"LesPAC — VR & roulottes de parc Portneuf", icon:"🔵", url:"https://www.lespac.com/portneuf/roulotte-parc_aZ018Um91bG90dGUgcGFyYwg15397k1R1.jsa", note:"Roulottes de parc sur terrain, secteur Portneuf.", freq:"Lun & Jeu"},
+  {name:"vendre.ca — Chalets (particuliers, photos + prix)", icon:"🟢", prime:true, url:"https://www.vendre.ca/fr/chalets-a-vendre-quebec/", note:"Chalets de particuliers, lisible directement (prix, photos, lieu). Filtrer Capitale-Nationale / Mauricie / Charlevoix ≤ 250 k$.", freq:"Lun & Jeu"},
+  {name:"DuProprio — Chalets ≤ 250 k$ Portneuf/Mauricie", icon:"🟠", url:"https://duproprio.com/fr/portneuf/chalet-a-vendre", note:"Vrais chalets sans commission — chasse aux steals sous 250 k$.", freq:"Lun & Jeu"},
+  {name:"Centris — Chalets Mauricie/Charlevoix", icon:"🔴", url:"https://www.centris.ca/fr/chalets~a-vendre~mauricie", note:"Inscriptions des courtiers (Remax, etc.).", freq:"Lun & Jeu"},
+  {name:"Camping Québec — Annonces à vendre", icon:"⛺", url:"https://www.campingquebec.com/fr/industrie/annonces-classees/a-vendre", note:"Terrains et campings à vendre, source officielle.", freq:"Lun & Jeu"},
+  {name:"Camping Québec — Liste 4 saisons", icon:"❄️", url:"https://www.campingquebec.com/en/pratique-du-camping/camping-hiver/liste-hiver", note:"Référence officielle des campings ouverts à l'année.", freq:"Mensuel"}
+];
+/* === DATA:SITES END === */
+
+/* === DATA:JOURNAL START === */
+const JOURNAL = [
+  {date:"10 juin 2026", title:"🌊 Passage du 10 juin — 6 nouvelles roulottes au bord de l'eau + une piste 4 saisons", body:"Belle récolte en direct sur Kijiji et Facebook Marketplace (Chrome branché). <b>6 roulottes sur terrain fraîches et dans le rayon</b>, presque toutes <b>au bord d'un lac</b> — exactement vos envies d'eau. <b>Coup de cœur du jour : SunnyBrook Sunset Creek 298BH 2011 à 16 000 $</b>, stationnaire au <b>camping du Lac Sept-Îles (St-Raymond, ~40 min)</b> — modèle bunkhouse <b>couche jusqu'à 10</b>, <b>belle plage, sports nautiques et quai à bateau possible</b>. À montrer à Patricia en premier. Aussi : <b>Forest River 29RKS 2011 (17 000 $, Ste-Thècle)</b> avec <b>piscine à vagues + lac</b> et saison payée; <b>Heartland Prowler 2013 (37 000 $, Camping Lac George à Val-Alain)</b>, clé-en-main de luxe avec <b>3 lits superposés pour les enfants</b> et <b>voiturette de golf incluse</b>; <b>Open Range 33 pi 2012 (12 900 $, Camping Le Relais, Lac-aux-Sables)</b> avec 3 slides et quai possible; et deux options abordables au <b>Camping Lac aux Flambeaux</b> (Château-Richer) : une <b>sellette 2006 à 10 000 $</b> (foyer + BBQ) et une roulotte avec véranda/gazebo à 14 000 $ (à rénover). En bonus, une vraie piste <b>4 saisons</b> : une mini-maison 12×32 neuve isolée à 55 000 $ (terrain non inclus) qu'on pourrait poser sur un camping ouvert l'hiver. Rappel avant d'offrir : inspection, toiture, plomberie, et surtout les frais de terrain + le transfert de bail."},
+  {date:"8 juin 2026", title:"🎣 Passage du 8 juin — 5 nouvelles roulottes et un nouveau coup de cœur clé en main", body:"Belle pêche en direct sur Kijiji + Facebook Marketplace (rayon 65 km de Québec). <b>5 roulottes sur terrain fraîches et dans le rayon</b>, toutes avec <b>saison 2026 payée ou ouverte</b>. Nouveau <b>coup de cœur : Coachmen Freedom Express 29SE 2018 à 29 500 $</b> (Camping Sous-Bois du Campeur, St-Nicolas, <b>~20 min</b>) — vrai clé en main, <b>couche 10 avec 4 lits superposés pour les filles</b>, saison payée (3 275 $) et setup immense (patio 12×36, gazebo, 2 foyers, cabanon). À montrer à Patricia en priorité. Aussi : <b>Winnebago 27 pi 2020</b> 1er proprio clé en main à St-Raphaël (34 000 $), <b>Country Coach 32 pi au Camping Groleau, Lac-aux-Sables</b> (15 000 $, 2 min de la plage + quai — ton secteur préféré, couche 8), <b>Citation 36 pi 2009</b> à Lévis (19 500 $, 2 slides, comme neuve) et une <b>Eco Camp 2014 comme neuve, vue sur le fleuve</b> à Beaumont (17 200 $). J\'ai aussi rafraîchi les liens directs des annonces Turmel, St-Raphaël et « roulotte fixe »."},
+  {date:"7 juin 2026", title:"📍 Domaine Notre-Dame ajouté — et pourquoi certaines roulottes « manquent »", body:"Ajout en vedette du <b>Domaine Notre-Dame</b> (Plein Air DND, Ste-Catherine-de-la-JC, <b>~20 min</b>) — ta piste personnelle : 66 emplacements saisonniers, piscine chauffée, jeux d'eau, parc, activités d'hiver. Point important : ses roulottes se revendent <b>dans la communauté des campeurs</b> (journal interne « l'ÉCHO », bouche-à-oreille, demande écrite à la direction) — <b>pas sur les portails publics</b>. C'est LA raison pour laquelle l'agent en « manque » : beaucoup de campings gèrent leurs reventes en privé. Le meilleur lead ici reste <b>l'ami de ton père + la page Facebook du camping</b>. J'ai aussi ajouté 2 roulottes de parc repérées sur Marketplace (Keystone Residence 44 k$, Domaines du Grand R ~43 k$)."},
+  {date:"7 juin 2026", title:"🏡 Chasse aux chalets ≤ 250 k$ — le verdict", body:"Fouille en direct de DuProprio (Portneuf + Mauricie). Verdict honnête : <b>très peu de vrais chalets ≤ 250 k$ à ≤ 1 h 30</b>. Le seul vraiment dans le budget : <b>St-Stanislas-de-Champlain, 225 000 $</b> — bord de l'eau, meublé avec ponton (petit, ~1 h 30). Juste au-dessus : <b>Ste-Thècle</b>, 4 saisons en bois rond (299 k$). Les beaux 4 saisons bord de l'eau proches (Rivière-à-Pierre, St-Raymond, Cap-Santé) commencent vers <b>425 k$</b>. Conclusion : pour un presque-chalet pas cher, la <b>roulotte sur terrain</b> reste le meilleur plan — mais je garde l'œil ouvert pour une perle."},
+  {date:"7 juin 2026", title:"🎣 Grande pêche en direct sur Facebook & Kijiji — 13 nouvelles annonces", body:"Chrome branché : j'ai enfin accédé au vrai volume. <b>13 roulottes sur terrain, fraîches et dans le rayon</b>, ajoutées au palmarès, de 12 000 $ à 75 000 $. Coups de cœur : <b>Heartland North Trail 24BHS 2018 « tout inclus » à 28 989 $</b> (Camping Domaine de la Chute, St-Apollinaire, ~30 min, bunks pour les filles) et le <b>Prowler 29BHS 2012 à 23 500 $</b> (Pont-Rouge, couche 7). Aussi : Lac George à Ste-Brigitte (~25 min, bord de l'eau), Tawachiche à Lac-aux-Sables (ton secteur préféré), et des options à 12 000 $ à Lévis. J'ai retiré la vieille annonce de 2021. À partir d'ici, l'agent ratisse Facebook/Kijiji à chaque passage."},
+  {date:"7 juin 2026", title:"🔌 Budget 35 k$ + le vrai volume est sur Facebook/Kijiji", body:"Yannick a raison : il y a bien plus de roulottes sur terrain (et de chalets) que ce que je montre. Elles sont surtout sur <b>Facebook Marketplace, les groupes Facebook et Kijiji</b>, qui exigent un navigateur connecté. Les sites que je lis seul (TrouveTonVR, vehicule-recreatif) ont peu de roulottes de parc et parfois de vieilles annonces. <b>Vrai déblocage : brancher Chrome puis « Run now »</b> sur la tâche — l'agent récoltera alors ce volume frais. Budget roulotte monté à 35 k$."},
+  {date:"7 juin 2026", title:"💬 Sources Facebook + chalets jusqu'à 250 k$", body:"Tu avais raison : des chalets existent dans cette fourchette. J'ai monté le plafond à <b>250 k$</b> et ajouté des <b>groupes Facebook</b> de vente (roulottes ET chalets) plus <b>vendre.ca</b> (chalets de particuliers, avec photos et prix, lisible directement). Pistes chalet à confirmer : bord de l'eau rénové à <b>St-Léonard-de-Portneuf</b> et 4 saisons dans la <b>Vallée Bras-du-Nord</b> (St-Raymond). Note : les chalets ≤ 250 k$ du rayon sont surtout sur Centris/DuProprio/Kijiji (JavaScript) — un accès navigateur aiderait l'agent à les sortir avec prix et photos."},
+  {date:"7 juin 2026", title:"🏕️ Recentrage : roulottes sur terrain + photos + chalet 200 k$", body:"Le site ne montre plus que des <b>roulottes installées sur leur terrain de camping</b> (terrain inclus), jamais des roulottes voyageables. Ajout d'une <b>vraie photo</b> par annonce (visible en navigateur). Plafond chalet monté à <b>200 k$</b>. Confirmé sur-terrain : <b>INNBRUCK Conquest 2012 à 29 999 $</b> (Camping Aux Flambeaux, Château-Richer, « sur terrain de camping près du fleuve ») et Keystone Retreat (Camping Claire-Fontaine, St-Raymond). Chaque camping renvoie désormais vers « les roulottes à vendre sur place »."},
+  {date:"7 juin 2026", title:"🎯 Refonte : focus sur l'annonce et son prix", body:"Palmarès centré sur l'annonce avec prix en vedette ; le camping devient une caractéristique."},
+  {date:"7 juin 2026", title:"🚀 Lancement du site", body:"Rayon ≤1 h 30, 6 meilleurs secteurs de camping (avis), méthodologie et liste des sites surveillés."}
+];
+/* === DATA:JOURNAL END === */
+
+const RUBRIC = [
+  {label:"Prix / rapport qualité-prix", w:24},
+  {label:"État & couchage (famille)", w:20},
+  {label:"Camping : intimité & nature", w:18},
+  {label:"Distance (≤1 h 30)", w:16},
+  {label:"Eau & jeux (piscine/canoë/plage)", w:14},
+  {label:"4 saisons (bonus)", w:8}
+];
+
+/* ====================================================================
+   ILLUSTRATIONS (SVG intégrées — repli si la vraie photo est bloquée)
+   ==================================================================== */
+function treeSet(xs,y){return xs.map(x=>`<g transform="translate(${x},${y})"><path d="M0 0 L8 -18 L16 0 Z" fill="#5E7256"/><path d="M2 -9 L8 -24 L14 -9 Z" fill="#6E8062"/><rect x="6.5" y="0" width="3" height="6" fill="#7A5C3E"/></g>`).join("");}
+function roulotteArt(x,y){return `<g transform="translate(${x},${y})"><path d="M-6 8 L44 8 L44 1 L0 1 Z" fill="#B5764B" opacity=".92"/><line x1="-6" y1="8" x2="-6" y2="24" stroke="#94623a" stroke-width="2"/><rect x="0" y="8" width="80" height="32" rx="6" fill="#FAF6EE" stroke="#C9BBA0" stroke-width="1.5"/><rect x="0" y="8" width="80" height="10" rx="6" fill="#8FA383"/><rect x="11" y="22" width="15" height="11" rx="2" fill="#BBD3DB" stroke="#fff"/><rect x="31" y="22" width="15" height="11" rx="2" fill="#BBD3DB" stroke="#fff"/><rect x="54" y="20" width="17" height="20" fill="#6E6C5F"/><circle cx="57" cy="31" r="1.4" fill="#C9A84C"/></g>`;}
+function chaletArt(x,y){return `<g transform="translate(${x},${y})"><rect x="8" y="16" width="64" height="28" fill="#C89B6E" stroke="#9b7a55"/><path d="M-2 18 L40 -6 L82 18 Z" fill="#6E4A33"/><rect x="50" y="0" width="9" height="16" fill="#6E4A33"/><rect x="16" y="24" width="14" height="14" fill="#BBD3DB" stroke="#fff"/><rect x="48" y="24" width="15" height="20" fill="#5E4632"/><circle cx="51" cy="34" r="1.3" fill="#C9A84C"/></g>`;}
+function birdArt(x,y){return `<g transform="translate(${x},${y})"><circle cx="0" cy="0" r="5" fill="#5E7256"/><circle cx="0" cy="-1" r="2.7" fill="#33352E"/><path d="M5 -1 l6 -1 -5 4z" fill="#C9A84C"/><path d="M-5 0 q-7 1 -10 -3 q5 6 10 5z" fill="#3E5C4B"/></g>`;}
+function sceneSVG(setting,kind){
+  const water = setting==="lac"||setting==="fleuve";
+  const forest = setting==="foret";
+  const sun = `<circle cx="272" cy="32" r="15" fill="#E9D08A" opacity=".75"/>`;
+  const hills = `<path d="M0 96 Q80 70 160 92 T320 86 V150 H0 Z" fill="#CBD8C0"/><path d="M0 110 Q90 88 200 108 T320 104 V150 H0 Z" fill="#B9CBAE"/>`;
+  const ground = water?`<rect y="116" width="320" height="34" fill="url(#waterGrad)"/><rect y="116" width="320" height="3" fill="#fff" opacity=".25"/>`:`<rect y="120" width="320" height="30" fill="#DDD2B8"/>`;
+  const baseY = water?96:104;
+  const trees = treeSet(forest?[14,34,250,286,306]:[20,290], baseY);
+  let structure;
+  if(kind==="chalet") structure = chaletArt(118,70);
+  else if(kind==="veille") structure = `<g transform="translate(132,58)"><circle cx="22" cy="22" r="19" fill="none" stroke="#3E5C4B" stroke-width="4.5"/><line x1="36" y1="36" x2="55" y2="55" stroke="#3E5C4B" stroke-width="6" stroke-linecap="round"/></g>`;
+  else structure = roulotteArt(116,72);
+  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="150" fill="url(#skyGrad)"/>${sun}${hills}${ground}${trees}${structure}${birdArt(40,38)}</svg>`;
+}
+
+/* ====================================================================
+   ÉTAT UTILISATEUR (localStorage, persistant)
+   ==================================================================== */
+const LS_KEY = "agentRoulotte.v1";
+function loadState(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){return {};}}
+function saveState(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s));}catch(e){}}
+let STATE = loadState();
+function us(id){if(!STATE[id])STATE[id]={fav:false,rating:0,visited:false,rejected:false,notes:""};return STATE[id];}
+function commit(){saveState(STATE);renderStats();}
+
+const $ = s=>document.querySelector(s);
+const kindBadge = {roulotte:["b-roulotte","Roulotte"],chalet:["b-chalet","Chalet"],ref:["b-ref","Réf. prix"],veille:["b-veille","Veille"]};
+function scoreClass(s,kind){if(kind==="ref")return "s-ref";if(s>=85)return "s-top";if(s>=78)return "s-good";return "s-mid";}
+
+function getFilters(){return {type:$("#fType").value,sort:$("#fSort").value,max:$("#fMax").value?+$("#fMax").value:null,fav:$("#fFav").checked,showRej:$("#fRej").checked,radiusOnly:$("#fRadius").checked};}
+function filtered(){
+  const f=getFilters();
+  let list=LISTINGS.filter(x=>{
+    const u=us(x.id);
+    if(!f.showRej&&u.rejected)return false;
+    if(f.fav&&!u.fav)return false;
+    if(f.type&&x.kind!==f.type)return false;
+    if(f.max&&x.price!=null&&x.price>f.max)return false;
+    if(f.radiusOnly&&x.inRadius===false)return false;
+    return true;
+  });
+  const S={
+    score:(a,b)=>b.score-a.score,
+    rating:(a,b)=>us(b.id).rating-us(a.id).rating||b.score-a.score,
+    priceAsc:(a,b)=>(a.price??1e9)-(b.price??1e9),
+    priceDesc:(a,b)=>(b.price??-1)-(a.price??-1),
+    recent:(a,b)=>String(b.date).localeCompare(String(a.date))||b.score-a.score
+  };
+  list.sort(S[f.sort]||S.score);
+  return list;
+}
+
+function cardHTML(f){
+  const u=us(f.id);
+  const kb=kindBadge[f.kind]||["b-roulotte",""];
+  const badges=[`<span class="badge ${kb[0]}">${kb[1]}</span>`];
+  if(f.deal)badges.unshift(`<span class="badge b-deal">★ Coup de cœur</span>`);
+  if(f.terrainInclus)badges.push(`<span class="badge b-terrain">🏕️ Terrain inclus</span>`);
+  if(f.fourSeason===true)badges.push(`<span class="badge b-4s">❄️ 4 saisons</span>`);
+  if(f.inRadius===false)badges.push(`<span class="badge b-radius">Hors rayon</span>`);
+  const priceCls = f.price==null?"pricetag watch":"pricetag";
+  const photo = f.photo?`<img class="photo" src="${f.photo}" alt="Photo réelle — ${f.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();var t=document.getElementById('pt-${f.id}');if(t)t.remove();">`:"";
+  const phototag = f.photo?`<div class="phototag" id="pt-${f.id}">📷 photo réelle</div>`:`<div class="phototag illus">✎ illustration</div>`;
+  const stars=[1,2,3,4,5].map(n=>`<span class="star ${u.rating>=n?'on':''}" data-act="star" data-id="${f.id}" data-val="${n}">★</span>`).join("");
+  const flags=(f.flags||[]).map(fl=>`<div class="flag ${/hors rayon|inspection|déjà vendue|1989|2011|aucune/i.test(fl)?'bad':''}">⚠︎ ${fl}</div>`).join("");
+  const specs=(f.specs||[]).map(s=>`<span>${s}</span>`).join(" · ");
+  const camp = f.camping&&f.camping.known
+    ? `<div class="camprow"><span class="cn">🏕️ ${f.camping.name}</span><span>${f.camping.place} · ${f.camping.driveLabel}</span>${f.camping.perks&&f.camping.perks.length?`<div class="campchips">${f.camping.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>`:""}</div>`
+    : `<div class="camprow muted">📍 ${f.camping&&f.camping.place?f.camping.place:"Emplacement à confirmer"} · ${f.region}${f.camping&&f.camping.perks&&f.camping.perks.length?`<div class="campchips">${f.camping.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>`:""}</div>`;
+  return `<article class="card ${u.fav?'fav':''} ${u.rejected?'rejected':''}" id="card-${f.id}">
+    <div class="banner">${sceneSVG(f.setting,f.kind)}${photo}
+      <div class="${priceCls}">${f.priceLabel}${f.price!=null?` <small>négo.</small>`:""}</div>
+      <div class="banner-badges">${badges.join("")}</div>
+      ${phototag}
+    </div>
+    <div class="cardbody">
+      <div class="titlerow">
+        <div><h3>${f.title}</h3><div class="specs">${specs}</div></div>
+        <div class="score ${scoreClass(f.score,f.kind)}"><span class="v">${f.score}</span><span class="s">/100</span></div>
+      </div>
+      ${camp}
+      <div class="why">${f.why}</div>
+      ${flags?`<div class="flags">${flags}</div>`:""}
+      <div class="srcline"><span>Source : ${f.source}</span><a href="${f.link}" target="_blank" rel="noopener">${f.linkLabel} ↗</a></div>
+      <div class="controls">
+        <button class="ctl fav ${u.fav?'on':''}" data-act="fav" data-id="${f.id}">♥ Favori</button>
+        <span class="stars">${stars}</span>
+        <button class="ctl visited ${u.visited?'on':''}" data-act="visited" data-id="${f.id}">✓ À visiter</button>
+        <button class="ctl" data-act="togglenote" data-id="${f.id}">📝 Notes${u.notes?' •':''}</button>
+        <button class="ctl rej ${u.rejected?'on':''}" data-act="reject" data-id="${f.id}">🗑 ${u.rejected?'Rejeté':'Rejeter'}</button>
+      </div>
+      <div class="notebox ${u.notes?'open':''}" id="note-${f.id}">
+        <textarea data-act="note" data-id="${f.id}" placeholder="Questions au vendeur, frais de terrain, à montrer à Patricia…">${u.notes||""}</textarea>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderCards(){
+  const list=filtered();
+  $("#cards").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">Aucune annonce avec ces filtres. 🐦<br>Essayez de retirer le filtre de rayon ou de prix.</div>`;
+}
+function median(arr){if(!arr.length)return null;const s=[...arr].sort((a,b)=>a-b);const m=Math.floor(s.length/2);return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2);}
+function renderStats(){
+  const inR=LISTINGS.filter(f=>f.inRadius!==false&&f.kind==="roulotte");
+  const favs=LISTINGS.filter(f=>us(f.id).fav).length;
+  const prices=LISTINGS.filter(f=>f.kind==="roulotte"&&f.price!=null).map(f=>f.price);
+  const med=median(prices);
+  const deals=LISTINGS.filter(f=>f.price!=null&&f.price<=35000&&f.kind==="roulotte").length;
+  $("#stats").innerHTML=`
+    <div class="stat"><div class="n">${inR.length}</div><div class="l">roulottes sur terrain (rayon)</div></div>
+    <div class="stat"><div class="n">${deals}</div><div class="l">≤ 35 k$</div></div>
+    <div class="stat"><div class="n">${med?Math.round(med/1000)+' k$':'–'}</div><div class="l">prix médian (roulottes)</div></div>
+    <div class="stat"><div class="n">${favs}</div><div class="l">vos favoris ♥</div></div>`;
+}
+
+$("#cards").addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const id=t.dataset.id,act=t.dataset.act,u=us(id);
+  if(act==="fav"){u.fav=!u.fav;commit();renderCards();}
+  else if(act==="visited"){u.visited=!u.visited;commit();renderCards();}
+  else if(act==="reject"){u.rejected=!u.rejected;commit();renderCards();}
+  else if(act==="star"){const v=+t.dataset.val;u.rating=(u.rating===v?0:v);commit();renderCards();}
+  else if(act==="togglenote"){$("#note-"+id).classList.toggle("open");}
+});
+$("#cards").addEventListener("input",e=>{const t=e.target.closest("[data-act='note']");if(!t)return;us(t.dataset.id).notes=t.value;saveState(STATE);});
+["fType","fSort","fMax","fFav","fRej","fRadius"].forEach(id=>$("#"+id).addEventListener("change",renderCards));
+
+$("#btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-roulotte-mes-notes.json";a.click();URL.revokeObjectURL(a.href);});
+$("#btnImport").addEventListener("click",()=>$("#fileImport").click());
+$("#fileImport").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);STATE=Object.assign({},STATE,d);saveState(STATE);renderCards();renderStats();alert("Notes importées ✓");}catch(err){alert("Fichier invalide.");}};r.readAsText(file);});
+
+function renderMap(){
+  $("#pinsSectors").innerHTML=SECTORS.filter(s=>s.mapx!=null).map(s=>{
+    const col=s.score>=85?"#C9A84C":(s.score>=78?"#5E7256":"#7C8A82");
+    return `<g class="pin sector" data-id="${s.id}"><circle class="dot" cx="${s.mapx}" cy="${s.mapy}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${s.mapx}" y="${s.mapy-13}" text-anchor="middle">${s.title.replace(/^Camping (Plage )?/,'').replace(' (Parkbridge)','')}</text></g>`;
+  }).join("");
+  $("#pinsListings").innerHTML=LISTINGS.filter(f=>f.mapx!=null&&(f.kind==="roulotte"||f.kind==="chalet")).map(f=>{
+    return `<g class="pin listing" data-id="${f.id}"><rect class="dot" x="${f.mapx-13}" y="${f.mapy-9}" width="26" height="18" rx="5" fill="#C9A84C" stroke="#fff" stroke-width="2"/><text x="${f.mapx}" y="${f.mapy+3.5}" text-anchor="middle">${Math.round(f.price/1000)}k</text></g>`;
+  }).join("");
+  document.querySelectorAll(".pin.listing").forEach(p=>p.addEventListener("click",()=>jumpToCard(p.dataset.id)));
+  document.querySelectorAll(".pin.sector").forEach(p=>p.addEventListener("click",()=>{switchView("secteurs");const el=$("#g-"+p.dataset.id);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});}}));
+}
+function jumpToCard(id){
+  switchView("palmares");
+  $("#fRadius").checked=false;$("#fType").value="";$("#fFav").checked=false;$("#fMax").value="";
+  renderCards();
+  const c=$("#card-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");}
+}
+
+function renderGuide(){
+  $("#guide").innerHTML=[...SECTORS].sort((a,b)=>b.score-a.score).map(s=>`
+    <div class="gcard" id="g-${s.id}">
+      <div class="gbanner">${sceneSVG(s.setting,'roulotte')}<div class="gscore score ${scoreClass(s.score,'sector')}"><span class="v">${s.score}</span><span class="s">/100</span></div></div>
+      <div class="gbody">
+        <h3>${s.title}</h3>
+        <div class="gmeta"><span>📍 ${s.place}</span><span>🚗 ${s.driveLabel}</span>${s.fourSeason===true?'<span>❄️ 4 saisons</span>':(s.fourSeason===false?'<span>☀️ 3 saisons</span>':'')}<span>${'🌲'.repeat(s.intimacy||1)} intimité</span></div>
+        <div class="campchips">${s.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>
+        <div class="why" style="margin-top:10px">${s.why}</div>
+        <div class="proscons">
+          <div class="pc pros"><h4>✓ Pour</h4><ul>${s.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+          <div class="pc cons"><h4>✕ Contre</h4><ul>${s.cons.map(c=>`<li>${c}</li>`).join("")}</ul></div>
+        </div>
+        ${s.reviewNote?`<div class="reviewq">« ${s.reviewNote} »</div>`:""}
+        <div class="srcline" style="margin-top:10px"><a href="${s.listingsLink}" target="_blank" rel="noopener">🚐 Roulottes à vendre ici ↗</a><a href="${s.link}" target="_blank" rel="noopener">${s.linkLabel} ↗</a></div>
+      </div>
+    </div>`).join("");
+}
+
+function renderRubric(){const max=Math.max(...RUBRIC.map(r=>r.w));$("#rubric").innerHTML=RUBRIC.map(r=>`<div class="row"><span class="rl">${r.label}</span><span class="bar" style="width:${(r.w/max)*100}%"></span><span class="rn">${r.w} pts</span></div>`).join("");}
+function renderSites(){$("#sitelist").innerHTML=SITES.map(s=>`<div class="site ${s.prime?'prime':''}"><h4>${s.icon} ${s.name}</h4><div class="u"><a href="${s.url}" target="_blank" rel="noopener">${s.url.replace(/^https?:\/\//,'').slice(0,44)}…</a></div><div class="note">${s.note}</div><div class="freq">Vérifié : ${s.freq}</div></div>`).join("");}
+function renderJournal(){$("#timeline").innerHTML=JOURNAL.map(j=>`<div class="tl"><div class="d">${j.date}</div><h4>${j.title}</h4><p>${j.body}</p></div>`).join("");}
+
+function switchView(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id===v));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchView(t.dataset.view)));
+
+$("#lastUpd").textContent=LAST_UPDATED;
+renderStats();renderCards();renderMap();renderGuide();renderRubric();renderSites();renderJournal();
+</script>
+</body>
+</html>
