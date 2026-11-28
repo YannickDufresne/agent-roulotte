@@ -366,10 +366,94 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
 /* ====================================================================
    DONNÉES — mises à jour par l'agent (lun & jeu). Bornes à NE PAS renommer.
    ==================================================================== */
-const LAST_UPDATED = "27 novembre 2026";
+const LAST_UPDATED = "28 novembre 2026";
 
 /* === DATA:LISTINGS START === */
 const LISTINGS = [
+  {
+    id:"centris-17470142-chalet-1126-rangsaguenay-straymond", kind:"chalet", terrainInclus:true,
+    title:"Chalet 1979 au cœur de la Vallée Bras-du-Nord, foyer ET poêle à bois — 1126, rang Saguenay, Saint-Raymond", year:1979, length:"1 176 pi²", sleeps:"2 chambres",
+    price:274900, priceLabel:"274 900 $", setting:"foret", score:73, inRadius:true, fourSeason:true,
+    region:"Portneuf (Saint-Raymond)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA4218C2DDDDDDDDDDF&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Saint-Raymond", driveLabel:"≈50 min", driveMin:50,
+      perks:[{i:"🔥",t:"Foyer + poêle à bois"},{i:"🥾",t:"Vallée Bras-du-Nord"},{i:"🛶",t:"Rivière à proximité"},{i:"🌲",t:"Terrain boisé intime"}]},
+    why:"<b>Un vrai chalet en bois dans le terrain de jeu de la Vallée Bras-du-Nord</b> (rando, vélo de montagne, canot, raquette, ski de fond), sous les 300 k$. Plain-pied de 1979, 2 chambres, 1 176 pi² habitables, sur un <b>terrain boisé et intime de 21 635 pi²</b>, avec <b>foyer ET poêle à bois</b>. Allée pour 4 autos, lave-vaisselle et frigo inclus. Évaluation municipale 2026 : 181 500 $.<br><b>Drapeaux rouges :</b> <b>vente avec exclusion de garantie légale</b> → inspection complète (toiture, fondation, isolation d’un chalet de 1979). Sur le marché depuis juillet : marge de négociation probable. Puits, fosse et chauffage d’appoint à faire préciser. Pas de lac sur le terrain (la rivière est « à quelques minutes »). 2 chambres seulement : la mezzanine ou un divan-lit pour la visite des amies?",
+    specs:["1979, plain-pied","2 ch., 1 s.d.b., 1 176 pi²","Terrain 21 635 pi²","Foyer + poêle à bois","Éval. 2026 : 181 500 $","Centris 17470142"],
+    flags:["Exclusion de garantie légale","Sur le marché depuis juillet","Pas d’eau sur le terrain","Puits / fosse à vérifier"],
+    mapx:315, mapy:240,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~saint-raymond/17470142", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (Via Capitale Sélect)", date:"2026-11-28"
+  },
+  {
+    id:"centris-15674375-chalet-295-domainealouette-stechristine", kind:"chalet", terrainInclus:true,
+    title:"Chalet 2005 à 3 CHAMBRES, plafond cathédrale, terrain de 71 000 pi² — 295, 1re rue du Domaine-Alouette, Sainte-Christine-d’Auvergne", year:2005, length:null, sleeps:"3 chambres",
+    price:284000, priceLabel:"284 000 $", setting:"foret", score:72, inRadius:true, fourSeason:true,
+    region:"Portneuf (Sainte-Christine-d’Auvergne)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA235776DDDDDDDDDD2&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Sainte-Christine-d’Auvergne", driveLabel:"≈55 min", driveMin:55,
+      perks:[{i:"🛏️",t:"3 chambres"},{i:"🌲",t:"Terrain 71 275 pi²"},{i:"🛷",t:"VTT / motoneige"},{i:"🔥",t:"Place pour un feu"}]},
+    why:"<b>Le plus récent des chalets abordables : construit en 2005, avec une chambre pour chaque fille.</b> Plain-pied style chalet, <b>3 chambres</b> (dont 2 au sous-sol, qui a une hauteur de plafond surdimensionnée), <b>plafond cathédrale au salon</b>, sur un <b>terrain de 71 275 pi²</b> (≈1,6 acre) : de la place pour un foyer extérieur, un BBQ et des jeux. Sentiers VTT et motoneige tout près; Sainte-Christine est au bord de la rivière Sainte-Anne, à côté de Saint-Raymond.<br><b>Drapeaux rouges :</b> la fiche est courte — <b>chauffage, puits/fosse, taxes et accès à l’eau non précisés</b>. Deux chambres au sous-sol : vérifier les fenêtres (sortie d’urgence) et l’humidité. ≈55 min de Québec.",
+    specs:["2005, plain-pied","3 ch. (2 au sous-sol), 1 s.d.b.","Terrain 71 275 pi²","Plafond cathédrale","Centris 15674375"],
+    flags:["Chauffage / puits / fosse non précisés","Chambres au sous-sol : fenêtres, humidité","Pas d’accès à l’eau annoncé"],
+    mapx:300, mapy:272,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~sainte-christine-d-auvergne/15674375", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (courtier)", date:"2026-11-28"
+  },
+  {
+    id:"centris-10956659-domaine-13acres-lac-sttitedescaps-279k", kind:"chalet", terrainInclus:true,
+    title:"Petit chalet sur un domaine de 13 acres avec PETIT LAC, ruisseau et sentiers — 758-21, boul. 138, Saint-Tite-des-Caps", year:1992, length:null, sleeps:"1 chambre + étage",
+    price:279900, priceLabel:"279 900 $", setting:"lac", score:70, inRadius:true, fourSeason:false,
+    region:"Côte-de-Beaupré (Saint-Tite-des-Caps)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA1FBAE3DDDDDDDDDDB&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Saint-Tite-des-Caps", driveLabel:"≈50 min", driveMin:50,
+      perks:[{i:"🛶",t:"Petit lac privé"},{i:"💧",t:"Cours d’eau"},{i:"🥾",t:"Sentiers"},{i:"🔥",t:"Poêle à bois"}]},
+    why:"<b>Son propre petit lac et 562 586 pi² (≈13 acres) de nature</b> à 50 minutes, à l’entrée de Charlevoix : un cours d’eau, un petit lac, des sentiers, et un chaleureux chalet d’un étage et demi (1992) avec <b>poêle à bois</b>. Vendu avec presque tout ce qui est sur place. Pour des filles qui aiment explorer, c’est un terrain de jeu immense.<br><b>Drapeaux rouges majeurs :</b> <b>chalet enclavé</b>, accès par le chemin des Beaudoin (130 $/an) puis une servitude de passage, et <b>le chemin n’est pas déneigé l’hiver</b> → usage 3 saisons en auto (motoneige ou raquette l’hiver). <b>Salle d’eau seulement</b> (pas de douche annoncée), 1 chambre. Vente avec exclusion de garantie légale. Eau, électricité et fosse à faire préciser.",
+    specs:["Terrain 562 586 pi² (≈13 acres)","Petit lac + cours d’eau + sentiers","1 ch., salle d’eau","Poêle à bois","Éval. 2026 : 168 200 $","Centris 10956659"],
+    flags:["Enclavé, chemin non déneigé l’hiver","Salle d’eau seulement","Exclusion de garantie légale","Services (eau, élec., fosse) à préciser"],
+    mapx:590, mapy:255,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~saint-tite-des-caps/10956659", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (courtier)", date:"2026-11-28"
+  },
+  {
+    id:"centris-24802601-chalet-talayarde-zecbatiscan-297k", kind:"chalet", terrainInclus:false,
+    title:"Chalet en bois avec vue sur la rivière Talayarde, Zec Batiscan-Neilson — garage et grande terrasse (Saint-Raymond)", year:1976, length:null, sleeps:"1 chambre + aire de couchage",
+    price:297000, priceLabel:"297 000 $", setting:"foret", score:67, inRadius:true, fourSeason:null,
+    region:"Portneuf (Zec Batiscan-Neilson)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA260EBADDDDDDDDDDD&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Saint-Raymond (Zec Batiscan-Neilson)", driveLabel:"≈1 h 20", driveMin:80,
+      perks:[{i:"🌊",t:"Vue sur la rivière"},{i:"🔥",t:"Poêle à bois"},{i:"🎣",t:"Zec (pêche, canot)"},{i:"🏚️",t:"Garage + dépendance"}]},
+    why:"<b>Le chalet de bois « carte postale » en pleine zec</b> : boiseries, poutres apparentes, <b>grandes fenêtres sur la forêt et vue sur la rivière Talayarde</b>, un coin détente vitré avec <b>poêle à bois</b> et une aire de couchage, plus une chambre et une salle de bain avec douche. Dehors : <b>vaste terrasse surélevée</b>, garage et dépendance, sur 38 750 pi².<br><b>Drapeaux rouges :</b> l’évaluation municipale ne compte <b>que le bâtiment (106 100 $)</b>, sans terrain → c’est très probablement un <b>bail de villégiature sur une terre publique</b> (comme le Lac Miroir) : loyer annuel et transfert à faire confirmer. Accès l’hiver, électricité, eau et fosse non précisés. À ≈1 h 20, à la limite du rayon; prix élevé par rapport à l’évaluation.",
+    specs:["1976, 1 ½ étage","1 ch. + aire de couchage, 1 s.d.b.","Lot 38 750 pi²","Garage + dépendance","Éval. bâtiment : 106 100 $","Centris 24802601"],
+    flags:["Probable bail de terre publique","Accès hiver / électricité non précisés","Prix ≈ 3× l’évaluation","≈1 h 20 de Québec"],
+    mapx:290, mapy:200,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~saint-raymond/24802601", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (courtier)", date:"2026-11-28"
+  },
+  {
+    id:"centris-19889954-chalet-906-avstebrigitte-stebrigittedelaval", kind:"chalet", terrainInclus:true,
+    title:"Petit chalet boisé « coup de cœur Airbnb » (≈45 000 $/an de revenus) — 906, av. Sainte-Brigitte, Sainte-Brigitte-de-Laval", year:1976, length:"652 pi²", sleeps:"1 chambre",
+    price:319900, priceLabel:"319 900 $ + TPS/TVQ", setting:"foret", score:64, inRadius:true, fourSeason:true,
+    region:"Sainte-Brigitte-de-Laval", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA248CA7DDDDDDDDDDD&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Sainte-Brigitte-de-Laval", driveLabel:"≈35 min", driveMin:35,
+      perks:[{i:"🔥",t:"Foyer au bois"},{i:"🌲",t:"Terrain 52 041 pi²"},{i:"💰",t:"Revenus Airbnb"},{i:"🚗",t:"5 min du village"}]},
+    why:"<b>Le chalet qui peut se payer en partie tout seul</b> : déjà « coup de cœur » sur Airbnb, avec <b>plus de 45 000 $ de revenus</b> selon le courtier, sur un <b>terrain boisé et intime de 52 041 pi²</b> à 5 min du village et ≈35 min de Québec. Planchers de bois, <b>foyer au bois</b>, aire ouverte.<br><b>Drapeaux rouges :</b> <b>« + TPS/TVQ » : le prix réel est 375 393 $</b> (les taxes s’appliquent à cause de l’usage commercial — à faire confirmer selon votre usage). <b>Une seule chambre, 652 pi²</b> : trop petit pour une famille de 4 sans dortoir. Vendu sans garantie légale. Il faudrait garder le permis de location (CITQ) pour profiter des revenus.",
+    specs:["1976, plain-pied, 652 pi²","1 ch., 1 s.d.b.","Terrain 52 041 pi²","Foyer au bois","Revenus Airbnb > 45 000 $","Centris 19889954"],
+    flags:["Prix réel avec taxes : 375 393 $","1 chambre seulement","Sans garantie légale","Permis CITQ à valider"],
+    mapx:470, mapy:272,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~sainte-brigitte-de-laval/19889954", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (courtier)", date:"2026-11-28"
+  },
+  {
+    id:"centris-12675963-chalet-351-rangstgeorges-stechristine-225k", kind:"chalet", terrainInclus:true,
+    title:"Chalet sans voisin au bord d’un ruisseau, poêle à bois, sans électricité — 351, rang Saint-Georges, Sainte-Christine-d’Auvergne", year:1965, length:null, sleeps:"1 chambre",
+    price:225000, priceLabel:"225 000 $", setting:"foret", score:61, inRadius:true, fourSeason:false,
+    region:"Portneuf (Sainte-Christine-d’Auvergne)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DA26A1D9DDDDDDDDDDF&t=pi&w=1260&h=1024&sm=c",
+    camping:{known:false, name:null, place:"Sainte-Christine-d’Auvergne", driveLabel:"≈55 min", driveMin:55,
+      perks:[{i:"💧",t:"Bord d’un ruisseau"},{i:"🔥",t:"Poêle à bois"},{i:"🌲",t:"Terrain 76 800 pi²"},{i:"🚗",t:"Accessible à l’année"}]},
+    why:"<b>Le « camp » le plus sauvage du lot</b> : aucun voisin, le son de la rivière depuis le patio, un <b>terrain de 76 800 pi²</b> en bordure d’un ruisseau, un <b>poêle à bois</b>, et un accès par chemin public <b>à l’année</b>.<br><b>Drapeaux rouges :</b> <b>pas d’électricité du tout</b> (solaire/génératrice à prévoir), 1 seule chambre, construit en 1965. Eau et toilette non précisées. Plus un camp de chasse qu’un chalet familial, mais intéressant si vous voulez un projet à rénover.",
+    specs:["1965, plain-pied","1 ch., 1 s.d.b.","Terrain 76 800 pi², bord de ruisseau","Poêle à bois","Sans électricité","Centris 12675963"],
+    flags:["Aucune électricité","1 chambre","Eau / fosse non précisées","Chalet de 1965"],
+    mapx:304, mapy:282,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~sainte-christine-d-auvergne/12675963", linkLabel:"Voir l'annonce & photos",
+    source:"Centris (courtier)", date:"2026-11-28"
+  },
   {
     id:"fb-camp-tawachiche-terrain63-lacauxsables-18k", kind:"roulotte", terrainInclus:true,
     title:"Roulotte avec devanture sur GRAND terrain (n° 63) — Camping de la Rivière Tawachiche, Lac-aux-Sables · moitié de la saison 2027 payée", year:null, length:null, sleeps:null,
@@ -2707,6 +2791,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {date:"28 novembre 2026", title:"🏡 Passage spécial chalets du 28 novembre — Centris enfin relu : 6 nouveaux chalets entre 225 000 $ et 320 000 $, dont un 3 chambres de 2005 à Sainte-Christine", body:"<b>Le côté technique :</b> passage demandé par Yannick, centré sur les chalets. <b>Centris lu municipalité par municipalité</b> grâce au navigateur intégré de l’app Claude : les 6 municipalités de l’Île d’Orléans, Château-Richer, Saint-Ferréol, Beaupré, Stoneham, Lac-Beauport, Sainte-Brigitte-de-Laval, Saint-Tite-des-Caps, Saint-Raymond, Sainte-Christine-d’Auvergne, Rivière-à-Pierre et Lac-aux-Sables. Les fiches Centris donnent maintenant aussi <b>une vraie photo</b>. Facebook Marketplace (Chrome, connecté) : rien de neuf depuis le 26 novembre, côté chalets comme côté roulottes.<br><br><b>Île d’Orléans :</b> rien de nouveau sous 400 000 $. Ce qui reste dans le budget est déjà au palmarès (341 rue Lemelin à 191 000 $, chalet du 108 chemin Blancharles à 298 000 $, 1394 chemin Royal à 395 000 $, 4587 chemin Royal à 396 000 $). Le reste de l’île est entre 450 000 $ et 2,7 M$.<br><br><b>Nouveaux chalets :</b> (1) <b>1126 rang Saguenay, Saint-Raymond, 274 900 $</b> : chalet de 1979 dans la Vallée Bras-du-Nord, foyer et poêle à bois, 2 chambres; (2) <b>295 Domaine-Alouette, Sainte-Christine, 284 000 $</b> : construit en 2005, <b>3 chambres</b>, plafond cathédrale, 71 000 pi²; (3) <b>Saint-Tite-des-Caps, 279 900 $</b> : 13 acres avec <b>son propre petit lac</b>, mais chalet enclavé et chemin non déneigé l’hiver; (4) <b>rivière Talayarde (Zec Batiscan-Neilson), 297 000 $</b> : beau chalet de bois avec vue sur l’eau, probablement sur une terre publique en bail; (5) <b>Sainte-Brigitte-de-Laval, 319 900 $ + taxes (375 393 $)</b> : chalet Airbnb qui rapporte 45 000 $/an, mais une seule chambre; (6) <b>rang Saint-Georges, Sainte-Christine, 225 000 $</b> : bord de ruisseau, sans voisin et sans électricité.<br><br><b>Coup de cœur à montrer à Patricia :</b> le <b>Domaine-Alouette à Sainte-Christine (284 000 $)</b> — récent, une chambre par fille, grand terrain — à visiter en même temps que le <b>Lac Miroir à 279 000 $</b> pour comparer « chalet récent en forêt » et « chalet sur le lac ».<br><br><b>Avant d’acheter :</b> 4 saisons et isolation, chauffage, taxes, déneigement et accès l’hiver, puits et fosse, et attention aux ventes sans garantie légale (presque tous ces chalets en sont)."},
   {date:"27 novembre 2026", title:"🧹 Règle des vendus : gardés un mois, puis retirés", body:"À la demande de Yannick, les annonces vendues ou retirées restent visibles <b>un mois</b> (date notée dans chaque fiche), puis l’agent les enlève du site. J’ai retiré tout de suite le chalet au bord du fleuve de l’Île d’Orléans (330 000 $), vendu en septembre. Les 30 annonces Kijiji retirées aujourd’hui disparaîtront vers le 27 décembre. Côté <b>Centris</b> : le site se lit bien avec le navigateur intégré de l’app Claude; c’est l’extension Chrome qui bloquait la lecture. Les prochains passages passeront par là."},
   {date:"27 novembre 2026", title:"🏡 Accent sur les chalets + ménage des liens Kijiji", body:"À la demande de Yannick : <b>les chalets passent en premier</b> dans le palmarès (et dans le menu Type), avec leur propre compteur et prix médian en haut de page. J’ai aussi <b>vérifié tous les liens Kijiji</b> : <b>30 annonces sur 33 ont été retirées</b> par Kijiji (le lien renvoyait vers une page générale). Elles sont maintenant marquées <b>« retirée / probablement vendue »</b> et masquées par défaut — décoche « Masquer les vendus » pour les revoir comme repères de prix. Les 3 encore en ligne : set-up 2016 à St-Gervais, roulotte 1998 à la Plage St-Raymond et Cougar 2013 à St-Étienne. Les prochains passages vérifieront aussi que chaque lien mène encore à l’annonce."},
   {date:"26 novembre 2026", title:"🔻 Passage du 26 novembre — le chalet du Lac Miroir BAISSE à 279 000 $ (-46 000 $), une roulotte « mini-chalet » à 18 000 $ ouverte l’hiver à Tawachiche, et un 4 saisons à 199 000 $ à Stoneham", body:"<b>Le côté technique :</b> Chrome branché et Facebook Marketplace lisible en $CA sur la région de Québec. J’ai lu Marketplace (« roulotte terrain camping », « roulotte saisonnière », « roulotte sur terrain », « chalet à vendre », « chalet île d’Orléans ») et la liste <b>Kijiji</b> « roulottes sur terrains camping » (4 annonces, aucune dans le rayon). <b>Centris a refusé la lecture</b> dans le navigateur ce coup-ci, les filtres de région de DuProprio renvoient encore l’Abitibi, et les publications du groupe « La Saison du Camping » ne se sont pas chargées. <b>Rien de neuf sur l’Île d’Orléans</b> sur Marketplace.<br><br><b>La grosse nouvelle :</b> le <b>chalet bord de lac avec quai du Lac Miroir</b> (Rivière-à-Pierre), qui devait se vendre par offres le 23 novembre, est <b>republié à 279 000 $ au lieu de 325 000 $</b>, présenté comme 4 saisons, « toutes les offres sérieuses considérées ». Le bail de terrain de l’État, le solaire seul et le déneigement non garanti restent les gros points à valider, mais la négociation semble ouverte.<br><br><b>Nouveautés :</b> (1) <b>roulotte avec devanture sur un grand terrain au Camping de la Rivière Tawachiche, 18 000 $</b>, chauffage propane + bois, gazebo, cabanon, moitié de la saison 2027 payée, rivière baignable + piscine, <b>saison d’hiver possible</b> (1 200 $), mais année et couchage non indiqués; (2) <b>fifth wheel 34 pi à 3 extensions sur 2 terrains au Camping Guilmette (Beaumont, 25 min), 25 000 $</b>, kart de golf, laveuse-sécheuse, toiture refaite, mais pas de bunks annoncés; (3) <b>plain-pied 1969 sur 95 000 pi² à Stoneham, 199 000 $</b>, poêle à bois, puits artésien, vendu sans garantie légale; (4) <b>chalet suisse sur 19 acres le long de la rivière aux Chiens près du Mont-Sainte-Anne, 399 000 $</b>, mais l’hiver le chemin devient une piste de motoneige. Écartés : deux roulottes de Pont-Rouge et St-Apollinaire (voyageables, pas sur un terrain) et un « 5 chambres » à St-Léonard qui est en fait un terrain à bâtir au lac Simon (179 999 $).<br><br><b>⚠️ Publication :</b> ce passage roulait depuis le nuage, et <b>l’artéfact Cowork « agent-roulotte » ne peut être mis à jour que depuis l’app de bureau</b>. Le fichier à jour est dans ton dossier AgentRoulotte (index.html et agent-roulotte-2026-11-26.html). Pour que le site se publie automatiquement, on peut migrer l’artéfact vers un artéfact claude.ai : dis-le-moi.<br><br><b>Coup de cœur à montrer à Patricia :</b> le <b>Lac Miroir à 279 000 $</b> pour le rêve « chalet sur le lac avec chaloupe »; côté petit budget, <b>Tawachiche à 18 000 $</b>, à condition qu’il y ait assez de lits pour les filles.<br><br><b>Avant d’acheter :</b> inspection, toiture, plomberie, frais de terrain et transfert de bail pour une roulotte; isolation 4 saisons, chauffage, taxes, déneigement, puits et fosse pour un chalet."},
