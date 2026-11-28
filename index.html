@@ -98,6 +98,11 @@ select{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(
 .b-4s{background:#DCEAF0;color:#3F7186}
 .b-radius{background:#FBE6DE;color:var(--bad)}
 .b-deal{background:var(--gold);color:#3a2f00}
+.b-hot{background:#D9480F;color:#fff}
+.b-drop{background:#1F6F8B;color:#fff}
+.b-new{background:#2F9E44;color:#fff}
+.hotline{font-size:13px;margin:8px 0 2px;padding:6px 10px;border-radius:9px;background:rgba(217,72,15,.07);color:#8a3a12}
+.hotline.on{background:rgba(217,72,15,.14);font-weight:600}
 .b-terrain{background:#E2EDDA;color:var(--sage-deep)}
 .b-sold{background:var(--bad);color:#fff}
 .phototag{position:absolute;right:10px;bottom:10px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(51,53,46,.55);border-radius:6px;padding:2px 7px}
@@ -241,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
 <main class="wrap">
 
   <section class="view active" id="palmares">
-    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les chalets d’abord, puis les roulottes sur terrain</h2></div>
+    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les aubaines 🔥 d’abord — chalets et roulottes sur terrain</h2></div>
     <p class="lead">Le focus du site : des <b>roulottes (ou maisons mobiles) déjà posées sur leur emplacement de camping</b>, terrain inclus — le genre qu'on utilise juste pour être là. Prix bien en vue, photo réelle quand disponible, et le camping comme caractéristique. ♥, note ★, commentaires, rejets et statut « vendu » sont sauvegardés sur votre appareil. Les annonces vendues restent visibles (repère de ce qui part vite) mais grisées et descendues au bas — cochez « Masquer les vendus » pour les cacher.</p>
     <div class="note-banner">🏕️ <b>Seulement du « sur-terrain »</b> : des roulottes vendues avec leur site (souvent la saison payée), pas à remorquer. 📷 Les vraies photos s'affichent à l'ouverture du fichier dans un navigateur. <br>⚠️ <b>Le gros du volume frais est sur Facebook Marketplace, les groupes Facebook et Kijiji</b> — qui exigent un navigateur connecté. Une fois Chrome branché (puis « Run now » sur la tâche), l'agent y récoltera bien plus d'annonces que les quelques sites lisibles en direct.</div>
 
@@ -259,6 +264,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
       </div>
       <div class="fld"><label>Trier par</label>
         <select id="fSort">
+          <option value="hot" selected>🔥 Aubaines d’abord</option>
+          <option value="drops">📉 Baisses de prix</option>
           <option value="score">Score de l'agent</option>
           <option value="rating">Ma note ★</option>
           <option value="priceAsc">Prix ↑</option>
@@ -332,6 +339,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
       <p>Je scrute les sources <b>tous les lundis et jeudis matin</b>. Je garde le palmarès et vos notes, j'ajoute les nouveautés sur-terrain, je les analyse et j'écris pourquoi. Le <b>Journal</b> résume chaque passage.</p>
       <h3>Le rayon &amp; le budget</h3>
       <p>≤ 1 h 30 de Québec (Côte-de-Beaupré, Île d'Orléans, Portneuf, St-Raymond, Stoneham/Lac-Beauport, rive-sud, nord de la Mauricie, entrée de Charlevoix). Roulotte sur terrain ≈ 30–35 k$. <b>Chalet jusqu'à 400 k$</b> — si je vois un vrai <b>steal</b> exceptionnel qui dépasse un peu, je le signale avec mon analyse. Les annonces hors rayon servent de <b>référence de prix</b> et sont marquées.</p>
+      <h3>🔥 L’indice aubaine (le tri par défaut)</h3>
+      <p>Le palmarès met d’abord les annonces <b>du type qui part vite</b>. L’indice (/100) additionne : la <b>valeur</b> (de combien le prix est sous la médiane des annonces du même type dans le rayon, jusqu’à 40 pts), une <b>baisse de prix</b> (jusqu’à 25 pts), la <b>fraîcheur</b> (15 pts la première semaine, 8 la deuxième) et un <b>profil « part vite »</b> appris des annonces vendues (jusqu’à 20 pts). Une annonce faible (score de l’agent sous 60) voit son indice coupé de moitié. La valeur est <b>ajustée à la qualité</b> (prix relatif divisé par le score relatif : une roulotte pas chère mais faible n’est pas une aubaine), et une annonce de plus de 2 mois qui n’a pas été revérifiée voit son indice coupé de moitié. À 50 et plus : <b>🔥 Aubaine</b>.</p>
+      <p><b>Comment il apprend.</b> Chaque annonce vendue ou retirée est gardée dans une petite mémoire (même après son retrait du palmarès) avec son nombre de jours sur le marché. Le site calcule quels profils (type, gamme de prix, bord de l’eau ou non, 4 saisons ou non) partent en moins de 30 jours plus souvent que la moyenne, et donne des points aux annonces actives qui leur ressemblent. Tant qu’il y a moins de 3 ventes par profil, ce volet reste neutre (10/20) : l’indice s’améliore à chaque passage, à mesure que l’agent vérifie les liens deux fois par semaine.</p>
       <h3>La grille de pointage (/100)</h3>
       <div class="rubric" id="rubric"></div>
       <h3>Le filon principal</h3>
@@ -665,7 +675,7 @@ const LISTINGS = [
     source:"Facebook Marketplace", date:"2026-11-16"
   },
   {
-    id:"fb-chalet-lacmiroir-rivierealapierre-325k", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-lacmiroir-rivierealapierre-325k", priceWas:325000, priceChanged:"2026-11-24", kind:"chalet", terrainInclus:true,
     title:"Chalet BORD DE L’EAU avec quai — Lac Miroir, Rivière-à-Pierre (3 chambres, chaloupe incluse) · PRIX RÉDUIT à 279 000 $", year:null, length:null, sleeps:"3 chambres",
     price:279000, priceLabel:"279 000 $ (était 325 000 $)", setting:"lac", score:78, inRadius:true, fourSeason:true, deal:true,
     region:"Portneuf (Rivière-à-Pierre / Zec Batiscan-Neilson)", photo:null,
@@ -1291,7 +1301,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — Steve Roberge / Michel)", date:"2026-08-31"
   },
   {
-    id:"fb-northlender-2004-campingturmel-langegardien", kind:"roulotte", terrainInclus:true,
+    id:"fb-northlender-2004-campingturmel-langegardien", priceWas:12000, kind:"roulotte", terrainInclus:true,
     title:"North Lender 2004 — Camping Turmel, terrain 128 près de la piscine (toiture refaite 2023) — baisse de prix", year:2004, length:null, sleeps:null,
     price:10000, priceLabel:"10 000 $ (↓ de 12 000 $)", setting:"parc", score:68, inRadius:true, fourSeason:false,
     region:"L’Ange-Gardien (Côte-de-Beaupré)",
@@ -1606,7 +1616,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — Valérie T.)", date:"2026-08-06"
   },
   {
-    id:"fb-parc1994-33pi-plage-straymond", kind:"roulotte", terrainInclus:true,
+    id:"fb-parc1994-33pi-plage-straymond", priceWas:10000, kind:"roulotte", terrainInclus:true,
     title:"Roulotte de parc 33 pi 1994 — saison payée, Camping Plage Saint-Raymond (Lac Sept-Îles)", year:1994, length:"33 pi", sleeps:4,
     price:7000, priceLabel:"7 000 $ (baissé)", setting:"lac", score:71, inRadius:true, fourSeason:false, deal:true,
     region:"Saint-Raymond (Lac Sept-Îles)", photo:null,
@@ -1620,7 +1630,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — André P.)", date:"2026-08-06"
   },
   {
-    id:"fb-dutchmen-2005-lacgeorge-valalain-terrain235", kind:"roulotte", terrainInclus:true,
+    id:"fb-dutchmen-2005-lacgeorge-valalain-terrain235", priceWas:25000, kind:"roulotte", terrainInclus:true,
     title:"Dutchmen 2005, 28 pi — chambre fermée + lits superposés, Camping Lac George (Val-Alain), terrain 235", year:2005, length:"28 pi", sleeps:"7-8",
     price:21000, priceLabel:"21 000 $ (négo)", setting:"lac", score:80, inRadius:true, fourSeason:false, deal:true,
     region:"Val-Alain (Lotbinière, rive-sud)",
@@ -1753,20 +1763,6 @@ const LISTINGS = [
     mapx:478, mapy:262,
     link:"https://www.kijiji.ca/v-rv-motorhome/ville-de-quebec/roulotte-salem-29-bhbs-2010/1740758963", linkLabel:"Annonce retirée (lien mort)",
     source:"Kijiji (particulier — Jason F.)", date:"2026-07-20"
-  },
-  {
-    id:"chalet-cottage-116pecheur-stfrancois-ileorleans", kind:"chalet", terrainInclus:false,
-    title:"Chalet (bungalow) 1976 sur le fleuve navigable — 116 Chemin du Pêcheur, Île d'Orléans", year:1976, length:null, sleeps:null,
-    price:330000, priceLabel:"330 000 $ (baissé)", setting:"fleuve", score:88, inRadius:true, fourSeason:null, deal:true,
-    region:"Île d'Orléans (Saint-François)", photo:"https://mspublic.centris.ca/media.ashx?id=ADDD250DEF9FEDEDDDDDDDDDDC&t=pi&w=1260&h=1024&sm=c",
-    camping:{known:false, name:null, place:"St-François-de-l'Île-d'Orléans", driveLabel:"≈35 min", driveMin:35,
-      perks:[{i:"🔥",t:"Foyer au bois"},{i:"🛶",t:"Fleuve navigable"},{i:"🌲",t:"Terrain 15 595 pi²"}]},
-    why:"<b>LE COUP DE CŒUR DU PASSAGE — le 116 Chemin du Pêcheur vient de baisser de 49 000 $.</b> Il était affiché 379 000 $ depuis juillet; Centris le montre maintenant à <b>330 000 $</b> avec la mention « nouveau prix ». À ce prix-là, le dossier devient difficile à battre : bungalow détaché de 1976, <b>6 pièces, 3 chambres</b>, sur un terrain de <b>15 595 pi²</b> à <b>Saint-François-de-l’Île-d’Orléans (~35 min)</b>, accessible par un <b>chemin privé</b>. Il coche tes trois envies d’un coup : <b>foyer au bois</b> (les feux), <b>bord du fleuve avec plan d’eau navigable</b> (le canot) et une nature vraiment tranquille. Les services lourds sont déjà là : <b>système Bionest, puits artésien, électricité</b>. Les <b>taxes totalisent 1 979 $/an</b> — très raisonnable pour du riverain sur l’île — et l’écart avec l’évaluation municipale (293 200 $, dont 199 900 $ pour le seul terrain) s’est refermé de moitié. Le vendeur assume que c’est une <b>« toile blanche »</b> : la valeur est dans l’emplacement, pas dans le bâtiment. Courtière RE/MAX Horizon (Diane Couture). <b>C’est celui à montrer à Patricia en premier.</b>",
-    specs:["1976","3 ch. · 1 sdb","Foyer au bois","Bord du fleuve navigable","Terrain 15 595 pi²","Bionest + puits artésien"],
-    flags:["Le vendeur parle d’une « toile blanche » : prévoir un budget travaux en plus du prix d’achat","Bâtiment de 1976 — inspection sérieuse (structure, toit, isolation, électricité)","4 saisons à confirmer : foyer au bois oui, isolation hivernale non précisée","<b>Chemin privé</b> : valider qui l’entretient, le déneigement et les frais partagés","Bionest et puits artésien : demander l’âge, l’entretien et les analyses d’eau récentes","Bord du fleuve : valider la bande riveraine, l’érosion et les règles municipales avant tout projet"],
-    mapx:556, mapy:349,
-    link:"https://www.centris.ca/en/cottages~for-sale~saint-francois-de-l-ile-d-orleans/15995314", linkLabel:"Voir l'annonce & photos",
-    source:"Centris (RE/MAX Horizon — D. Couture)", date:"2026-08-27"
   },
   {
     id:"chalet-maison-341lemelin-stfrancois-ileorleans", kind:"chalet", terrainInclus:false,
@@ -2303,7 +2299,7 @@ const LISTINGS = [
     source:"Kijiji (particulier — Claudette)", date:"2026-06-10"
   },
   {
-    id:"fb-veranda-lacflambeaux-chateauricher", kind:"roulotte", terrainInclus:true,
+    id:"fb-veranda-lacflambeaux-chateauricher", priceWas:14000, kind:"roulotte", terrainInclus:true,
     title:"Roulotte avec véranda, gazebo, patio — Lac aux Flambeaux", year:null, length:null, sleeps:null,
     price:11000, priceLabel:"11 000 $ (baisse au 5 oct.)", setting:"fleuve", score:74, inRadius:true, fourSeason:false,
     region:"Côte-de-Beaupré", photo:null,
@@ -2686,6 +2682,14 @@ const LISTINGS = [
 ];
 /* === DATA:LISTINGS END === */
 
+/* === DATA:SOLDSTATS START === */
+/* Mémoire des annonces vendues/retirées, gardée pour apprendre ce qui part vite (même après qu'on les enlève du palmarès).
+   dom = jours entre la 1re observation et la vente/retrait (borne haute : on ne vérifie que 2 fois/semaine). */
+const SOLD_STATS = [
+  {id:"chalet-cottage-116pecheur-stfrancois-ileorleans", kind:"chalet", price:330000, priceWas:379000, setting:"fleuve", fourSeason:null, region:"Île d’Orléans", firstSeen:"2026-07-16", soldDate:"2026-09-21", dom:67, domAfterDrop:21}
+];
+/* === DATA:SOLDSTATS END === */
+
 /* === DATA:SECTORS START === */
 const SECTORS = [
   {
@@ -2791,6 +2795,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {date:"28 novembre 2026", title:"🔥 Nouveau : l’indice aubaine — les aubaines et les baisses de prix passent en premier", body:"À la demande de Yannick, le palmarès est maintenant trié par défaut par <b>🔥 indice aubaine</b> plutôt que par le score de l’agent. Il combine la <b>valeur</b> (prix sous la médiane de son type), les <b>baisses de prix</b> (📉, avec le montant), la <b>fraîcheur</b> (🆕 la première semaine) et un <b>profil « part vite »</b> appris des annonces vendues. Les annonces à 50 et plus portent une flamme <b>🔥 Aubaine</b>. Un nouveau tri <b>📉 Baisses de prix</b> est aussi disponible, et chaque fiche explique son indice en une ligne. <b>Honnêtement :</b> le volet « part vite » a encore peu de données fiables (les liens n’étaient pas vérifiés avant le 27 novembre), donc il reste neutre pour l’instant; il va s’aiguiser à chaque passage. Ménage : le chalet du 116 chemin du Pêcheur (Île d’Orléans), vendu en septembre, est retiré du palmarès mais gardé dans la mémoire des ventes (il est parti 3 semaines après une baisse de 49 000 $ — un bel exemple d’aubaine qui part vite)."},
   {date:"28 novembre 2026", title:"🏡 Passage spécial chalets du 28 novembre — Centris enfin relu : 6 nouveaux chalets entre 225 000 $ et 320 000 $, dont un 3 chambres de 2005 à Sainte-Christine", body:"<b>Le côté technique :</b> passage demandé par Yannick, centré sur les chalets. <b>Centris lu municipalité par municipalité</b> grâce au navigateur intégré de l’app Claude : les 6 municipalités de l’Île d’Orléans, Château-Richer, Saint-Ferréol, Beaupré, Stoneham, Lac-Beauport, Sainte-Brigitte-de-Laval, Saint-Tite-des-Caps, Saint-Raymond, Sainte-Christine-d’Auvergne, Rivière-à-Pierre et Lac-aux-Sables. Les fiches Centris donnent maintenant aussi <b>une vraie photo</b>. Facebook Marketplace (Chrome, connecté) : rien de neuf depuis le 26 novembre, côté chalets comme côté roulottes.<br><br><b>Île d’Orléans :</b> rien de nouveau sous 400 000 $. Ce qui reste dans le budget est déjà au palmarès (341 rue Lemelin à 191 000 $, chalet du 108 chemin Blancharles à 298 000 $, 1394 chemin Royal à 395 000 $, 4587 chemin Royal à 396 000 $). Le reste de l’île est entre 450 000 $ et 2,7 M$.<br><br><b>Nouveaux chalets :</b> (1) <b>1126 rang Saguenay, Saint-Raymond, 274 900 $</b> : chalet de 1979 dans la Vallée Bras-du-Nord, foyer et poêle à bois, 2 chambres; (2) <b>295 Domaine-Alouette, Sainte-Christine, 284 000 $</b> : construit en 2005, <b>3 chambres</b>, plafond cathédrale, 71 000 pi²; (3) <b>Saint-Tite-des-Caps, 279 900 $</b> : 13 acres avec <b>son propre petit lac</b>, mais chalet enclavé et chemin non déneigé l’hiver; (4) <b>rivière Talayarde (Zec Batiscan-Neilson), 297 000 $</b> : beau chalet de bois avec vue sur l’eau, probablement sur une terre publique en bail; (5) <b>Sainte-Brigitte-de-Laval, 319 900 $ + taxes (375 393 $)</b> : chalet Airbnb qui rapporte 45 000 $/an, mais une seule chambre; (6) <b>rang Saint-Georges, Sainte-Christine, 225 000 $</b> : bord de ruisseau, sans voisin et sans électricité.<br><br><b>Coup de cœur à montrer à Patricia :</b> le <b>Domaine-Alouette à Sainte-Christine (284 000 $)</b> — récent, une chambre par fille, grand terrain — à visiter en même temps que le <b>Lac Miroir à 279 000 $</b> pour comparer « chalet récent en forêt » et « chalet sur le lac ».<br><br><b>Avant d’acheter :</b> 4 saisons et isolation, chauffage, taxes, déneigement et accès l’hiver, puits et fosse, et attention aux ventes sans garantie légale (presque tous ces chalets en sont)."},
   {date:"27 novembre 2026", title:"🧹 Règle des vendus : gardés un mois, puis retirés", body:"À la demande de Yannick, les annonces vendues ou retirées restent visibles <b>un mois</b> (date notée dans chaque fiche), puis l’agent les enlève du site. J’ai retiré tout de suite le chalet au bord du fleuve de l’Île d’Orléans (330 000 $), vendu en septembre. Les 30 annonces Kijiji retirées aujourd’hui disparaîtront vers le 27 décembre. Côté <b>Centris</b> : le site se lit bien avec le navigateur intégré de l’app Claude; c’est l’extension Chrome qui bloquait la lecture. Les prochains passages passeront par là."},
   {date:"27 novembre 2026", title:"🏡 Accent sur les chalets + ménage des liens Kijiji", body:"À la demande de Yannick : <b>les chalets passent en premier</b> dans le palmarès (et dans le menu Type), avec leur propre compteur et prix médian en haut de page. J’ai aussi <b>vérifié tous les liens Kijiji</b> : <b>30 annonces sur 33 ont été retirées</b> par Kijiji (le lien renvoyait vers une page générale). Elles sont maintenant marquées <b>« retirée / probablement vendue »</b> et masquées par défaut — décoche « Masquer les vendus » pour les revoir comme repères de prix. Les 3 encore en ligne : set-up 2016 à St-Gervais, roulotte 1998 à la Plage St-Raymond et Cougar 2013 à St-Étienne. Les prochains passages vérifieront aussi que chaque lien mène encore à l’annonce."},
@@ -2905,18 +2910,87 @@ function filtered(){
     return true;
   });
   const S={
+    hot:(a,b)=>hotInfo(b).hot-hotInfo(a).hot||b.score-a.score,
+    drops:(a,b)=>((hotInfo(b).drop||{pct:-1}).pct-(hotInfo(a).drop||{pct:-1}).pct)||hotInfo(b).hot-hotInfo(a).hot,
     score:(a,b)=>b.score-a.score,
     rating:(a,b)=>us(b.id).rating-us(a.id).rating||b.score-a.score,
     priceAsc:(a,b)=>(a.price??1e9)-(b.price??1e9),
     priceDesc:(a,b)=>(b.price??-1)-(a.price??-1),
     recent:(a,b)=>String(b.date).localeCompare(String(a.date))||b.score-a.score
   };
-  const base=S[f.sort]||S.score;
+  const base=S[f.sort]||S.hot;
   /* Les annonces vendues restent visibles mais descendent au bas de la liste. */
   const kRank=x=>x.kind==="chalet"?0:x.kind==="roulotte"?1:2;
-  list.sort((a,b)=>(isSold(a)-isSold(b))||(kRank(a)-kRank(b))||base(a,b));
+  const grouped=!(f.sort==="hot"||f.sort==="drops"||f.sort==="recent");
+  list.sort((a,b)=>(isSold(a)-isSold(b))||(grouped?(kRank(a)-kRank(b)):0)||base(a,b));
   return list;
 }
+
+
+/* ===================== INDICE AUBAINE 🔥 =====================
+   Objectif : mettre en premier les annonces du type qui part vite.
+   hot (0-100) = valeur (prix vs médiane de son type, 0-40)
+               + baisse de prix (0-25)
+               + fraîcheur (0-15)
+               + profil « part vite » appris des ventes passées (0-20, neutre = 10 tant qu'on a peu de données)
+   Annonce de qualité faible (score < 60) : indice divisé par 2.  🔥 = indice ≥ 45. */
+const DAY_MS=86400000;
+function daysBetween(a,b){const x=new Date(a),y=new Date(b);return (isNaN(x)||isNaN(y))?null:Math.round((y-x)/DAY_MS);}
+function todayISO(){return new Date().toISOString().slice(0,10);}
+function prevPrice(f){if(f.priceWas)return f.priceWas;const m=/était\s*([\d\s  ]+)\s*\$/.exec(f.priceLabel||"");return m?+m[1].replace(/\D/g,""):null;}
+function activeComparable(kind){return LISTINGS.filter(x=>x.kind===kind&&x.price!=null&&x.inRadius!==false&&!isSold(x));}
+const _medCache={};
+function medianFor(kind){if(!(kind in _medCache)){_medCache[kind]=median(activeComparable(kind).map(x=>x.price));}return _medCache[kind];}
+function priceBand(kind,price){const m=medianFor(kind);if(!m||price==null)return "?";const r=price/m;return r<0.8?"bas":r>1.2?"haut":"moyen";}
+function featuresOf(x){
+  const water=/fleuve|lac/.test(x.setting||"")?"eau":"terre";
+  return {kind:x.kind, band:x.kind+":"+priceBand(x.kind,x.price), water:x.kind+":"+water, fs:x.kind+":"+(x.fourSeason===true?"4s":"autre")};
+}
+function soldPool(){
+  const fromList=LISTINGS.filter(x=>x.sold===true&&x.soldDate&&x.date&&!x.expired).map(x=>Object.assign({},x,{dom:daysBetween(x.date,x.soldDate)}));
+  return (typeof SOLD_STATS!=="undefined"?SOLD_STATS:[]).concat(fromList).filter(x=>x.dom!=null&&x.dom>=0);
+}
+let _learn=null;
+function learned(){
+  if(_learn)return _learn;
+  const pool=soldPool(), FAST=30;
+  const base=pool.length?pool.filter(x=>x.dom<=FAST).length/pool.length:0.5;
+  const tab={};
+  pool.forEach(x=>{const fe=featuresOf(x);Object.values(fe).forEach(v=>{tab[v]=tab[v]||{n:0,fast:0};tab[v].n++;if(x.dom<=FAST)tab[v].fast++;});});
+  _learn={pool,base,tab,FAST};return _learn;
+}
+function fastProfile(f){
+  const L=learned();const lifts=[];
+  Object.values(featuresOf(f)).forEach(v=>{const t=L.tab[v];if(t&&t.n>=3){const rate=(t.fast+L.base*2)/(t.n+2);lifts.push(rate/(L.base||0.5));}});
+  if(!lifts.length)return {pts:10,known:false};
+  const avg=lifts.reduce((a,b)=>a+b,0)/lifts.length;
+  return {pts:Math.max(0,Math.min(20,10+(avg-1)*20)),known:true};
+}
+function medianScore(kind){const k="s:"+kind;if(!(k in _medCache)){_medCache[k]=median(activeComparable(kind).map(x=>x.score||0));}return _medCache[k];}
+function hotInfo(f){
+  const out={hot:0,why:[],drop:null,fresh:false,flame:false,stale:false};
+  if(isSold(f)||(f.kind!=="chalet"&&f.kind!=="roulotte")||f.price==null)return out;
+  /* 1) Valeur ajustée à la qualité : un prix bas pour une annonce faible n'est pas une aubaine. */
+  const m=medianFor(f.kind),ms=medianScore(f.kind)||70;let v=0;
+  if(m){const rel=(f.price/m)/Math.max(0.5,(f.score||0)/ms);const pct=(1-rel)*100;v=Math.max(0,Math.min(40,pct*0.8));
+    if(f.kind==="roulotte"&&f.year&&f.year<2008)v*=0.5;
+    const raw=Math.round((m-f.price)/m*100);if(v>=12&&raw>0)out.why.push(raw+" % sous le prix médian des "+(f.kind==="chalet"?"chalets":"roulottes")+", pour un score de "+f.score);}
+  /* 2) Baisse de prix */
+  const pp=prevPrice(f);let d=0;
+  if(pp&&pp>f.price){const pct=(pp-f.price)/pp*100;d=Math.max(0,Math.min(25,pct*2.5));out.drop={amount:pp-f.price,pct:Math.round(pct)};out.why.push("baisse de "+Math.round(pct)+" %");}
+  /* 3) Fraîcheur */
+  const age=f.date?daysBetween(f.date,todayISO()):null;let fr=0;
+  if(age!=null&&age<=7){fr=15;out.fresh=true;out.why.push("nouvelle cette semaine");}else if(age!=null&&age<=14){fr=8;}
+  /* 4) Profil « part vite » appris */
+  const fp=fastProfile(f);if(fp.known&&fp.pts>=13)out.why.push("profil qui part vite");
+  let h=v+d+fr+fp.pts;
+  if((f.score||0)<60)h*=0.5;
+  /* Une vieille annonce non revérifiée est probablement vendue : on la fait descendre. */
+  const last=f.checked||f.priceChanged||f.date;const since=last?daysBetween(last,todayISO()):null;
+  if(since!=null&&since>60){h*=0.5;out.stale=true;out.why.push("annonce de plus de 2 mois, à reconfirmer");}else if(since!=null&&since>30){h*=0.8;}
+  out.hot=Math.round(Math.min(100,h));out.flame=out.hot>=50;return out;
+}
+const fmtMoney=n=>n.toLocaleString("fr-CA").replace(/,/g," ")+" $";
 
 function cardHTML(f){
   const u=us(f.id);
@@ -2927,6 +3001,10 @@ function cardHTML(f){
   if(f.terrainInclus)badges.push(`<span class="badge b-terrain">🏕️ Terrain inclus</span>`);
   if(f.fourSeason===true)badges.push(`<span class="badge b-4s">❄️ 4 saisons</span>`);
   if(f.inRadius===false)badges.push(`<span class="badge b-radius">Hors rayon</span>`);
+  const H=hotInfo(f);
+  if(H.fresh)badges.unshift(`<span class="badge b-new">🆕 Nouveau</span>`);
+  if(H.drop)badges.unshift(`<span class="badge b-drop">📉 −${fmtMoney(H.drop.amount)}</span>`);
+  if(H.flame)badges.unshift(`<span class="badge b-hot">🔥 Aubaine</span>`);
   if(sold)badges.unshift(`<span class="badge b-sold">✔ Vendu</span>`);
   const priceCls = (f.price==null?"pricetag watch":"pricetag")+(sold?" soldp":"");
   const photo = f.photo?`<img class="photo" src="${f.photo}" alt="Photo réelle — ${f.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();var t=document.getElementById('pt-${f.id}');if(t)t.remove();">`:"";
@@ -2949,6 +3027,7 @@ function cardHTML(f){
         <div class="score ${scoreClass(f.score,f.kind)}"><span class="v">${f.score}</span><span class="s">/100</span></div>
       </div>
       ${camp}
+      ${H.hot>0?`<div class="hotline ${H.flame?'on':''}" title="Indice aubaine : valeur ajustée à la qualité (40) + baisse de prix (25) + fraîcheur (15) + profil qui part vite (20)">🔥 Indice aubaine <b>${H.hot}</b>/100${H.why.length?' — '+H.why.join(' · '):''}</div>`:""}
       <div class="why">${f.why}</div>
       ${flags?`<div class="flags">${flags}</div>`:""}
       <div class="srcline"><span>Source : ${f.source}</span><a href="${f.link}" target="_blank" rel="noopener">${f.linkLabel} ↗</a></div>
@@ -2982,6 +3061,8 @@ function renderStats(){
   const chMed=median(chDispo.filter(f=>f.price!=null).map(f=>f.price));
   const deals=LISTINGS.filter(f=>f.price!=null&&f.price<=35000&&f.kind==="roulotte"&&!isSold(f)).length;
   $("#stats").innerHTML=`
+    <div class="stat"><div class="n">${LISTINGS.filter(x=>hotInfo(x).flame).length}</div><div class="l">🔥 aubaines</div></div>
+    <div class="stat"><div class="n">${LISTINGS.filter(x=>hotInfo(x).drop).length}</div><div class="l">📉 baisses de prix</div></div>
     <div class="stat"><div class="n">${chDispo.length}</div><div class="l">chalets dispo (rayon)</div></div>
     <div class="stat"><div class="n">${chMed?Math.round(chMed/1000)+' k$':'–'}</div><div class="l">prix médian chalets</div></div>
     <div class="stat"><div class="n">${inRdispo.length}</div><div class="l">roulottes dispo (rayon)</div></div>
