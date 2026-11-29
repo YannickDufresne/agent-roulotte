@@ -256,7 +256,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
 <main class="wrap">
 
   <section class="view active" id="palmares">
-    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les aubaines 🔥 d’abord — chalets et roulottes sur terrain</h2></div>
+    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les coups de cœur de Patricia 💗 d’abord — chalets et roulottes sur terrain</h2></div>
     <p class="lead">Le focus du site : des <b>roulottes (ou maisons mobiles) déjà posées sur leur emplacement de camping</b>, terrain inclus — le genre qu'on utilise juste pour être là. Prix bien en vue, photo réelle quand disponible, et le camping comme caractéristique. ♥, note ★, commentaires, rejets et statut « vendu » sont sauvegardés sur votre appareil. Les annonces vendues restent visibles (repère de ce qui part vite) mais grisées et descendues au bas — cochez « Masquer les vendus » pour les cacher.</p>
     <div class="note-banner">🏕️ <b>Seulement du « sur-terrain »</b> : des roulottes vendues avec leur site (souvent la saison payée), pas à remorquer. 📷 Les vraies photos s'affichent à l'ouverture du fichier dans un navigateur. <br>⚠️ <b>Le gros du volume frais est sur Facebook Marketplace, les groupes Facebook et Kijiji</b> — qui exigent un navigateur connecté. Une fois Chrome branché (puis « Run now » sur la tâche), l'agent y récoltera bien plus d'annonces que les quelques sites lisibles en direct.</div>
 
@@ -275,7 +275,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
       </div>
       <div class="fld"><label>Trier par</label>
         <select id="fSort">
-          <option value="hot" selected>🔥 Aubaines d’abord</option>
+          <option value="patricia" selected>💗 Coup de cœur Patricia</option>
+          <option value="hot">🔥 Aubaines d’abord</option>
           <option value="drops">📉 Baisses de prix</option>
           <option value="score">Score de l'agent</option>
           <option value="rating">Ma note ★</option>
@@ -351,8 +352,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
       <h3>Le rayon &amp; le budget</h3>
       <p>≤ 1 h 30 de Québec (Côte-de-Beaupré, Île d'Orléans, Portneuf, St-Raymond, Stoneham/Lac-Beauport, rive-sud, nord de la Mauricie, entrée de Charlevoix). Roulotte sur terrain ≈ 30–35 k$. <b>Chalet jusqu'à 400 k$</b> — si je vois un vrai <b>steal</b> exceptionnel qui dépasse un peu, je le signale avec mon analyse. Les annonces hors rayon servent de <b>référence de prix</b> et sont marquées.</p>
       <h3>💗 Le coup de cœur de Patricia (en tout premier)</h3>
-      <p>Le rêve de Patricia : <b>faire de la raquette l’hiver</b>, <b>manger une fondue au fromage devant un feu de foyer</b>, <b>faire du canot l’été</b>, <b>marcher dans les feuilles l’automne</b> et <b>cueillir des champignons au printemps</b> — à <b>bon prix</b>, avec <b>de la place pour la famille</b>. Chaque fiche reçoit un pointage « Rêve de Patricia » (/100) : hiver et raquette 20 (4 saisons, sentiers, accès l’hiver), feu de foyer 20 (foyer ou poêle à bois intérieur), canot 25 (lac, rivière, quai, chaloupe), forêt 10 (terrain boisé, sentiers, zec), bon prix 15 (sous la médiane, baisse, aubaine 🔥) et famille 10 (3 chambres ou lits superposés); une annonce hors budget perd 10 points. Comme la raquette fait partie du rêve, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 60</b> : il n’a pas de contour rose et ne peut pas être le coup de cœur. À <b>65 et plus</b>, la fiche a un <b>contour rose 💗</b>; la meilleure est affichée tout en haut.</p>
-      <h3>🔥 L’indice aubaine (le tri par défaut)</h3>
+      <p>Le rêve de Patricia : <b>faire de la raquette l’hiver</b>, <b>manger une fondue au fromage devant un feu de foyer</b>, <b>faire du canot l’été</b>, <b>marcher dans les feuilles l’automne</b> et <b>cueillir des champignons au printemps</b> — à <b>bon prix</b>, avec <b>de la place pour la famille</b>. Chaque fiche reçoit un pointage « Rêve de Patricia » (/100) : hiver et raquette 20 (4 saisons, sentiers, accès l’hiver), feu de foyer 20 (foyer ou poêle à bois intérieur), canot 25 (lac, rivière, quai, chaloupe), forêt 10 (terrain boisé, sentiers, zec), bon prix 15 (sous la médiane, baisse, aubaine 🔥) et famille 10 (3 chambres ou lits superposés); une annonce hors budget perd 10 points. Comme la raquette fait partie du rêve, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 60</b> : il n’a pas de contour rose et ne peut pas être le coup de cœur. À <b>65 et plus</b>, la fiche a un <b>contour rose 💗</b>; la meilleure est affichée tout en haut, et le palmarès est <b>trié par défaut selon ce pointage</b> (les fiches roses d’abord). Les autres tris (🔥 aubaines, 📉 baisses de prix, score, prix, récent) restent dans le menu.</p>
+      <h3>🔥 L’indice aubaine</h3>
       <p>Le palmarès met d’abord les annonces <b>du type qui part vite</b>. L’indice (/100) additionne : la <b>valeur</b> (de combien le prix est sous la médiane des annonces du même type dans le rayon, jusqu’à 40 pts), une <b>baisse de prix</b> (jusqu’à 25 pts), la <b>fraîcheur</b> (15 pts la première semaine, 8 la deuxième) et un <b>profil « part vite »</b> appris des annonces vendues (jusqu’à 20 pts). Une annonce faible (score de l’agent sous 60) voit son indice coupé de moitié. La valeur est <b>ajustée à la qualité</b> (prix relatif divisé par le score relatif : une roulotte pas chère mais faible n’est pas une aubaine), et une annonce de plus de 2 mois qui n’a pas été revérifiée voit son indice coupé de moitié. À 50 et plus : <b>🔥 Aubaine</b>.</p>
       <p><b>Comment il apprend.</b> Chaque annonce vendue ou retirée est gardée dans une petite mémoire (même après son retrait du palmarès) avec son nombre de jours sur le marché. Le site calcule quels profils (type, gamme de prix, bord de l’eau ou non, 4 saisons ou non) partent en moins de 30 jours plus souvent que la moyenne, et donne des points aux annonces actives qui leur ressemblent. Tant qu’il y a moins de 3 ventes par profil, ce volet reste neutre (10/20) : l’indice s’améliore à chaque passage, à mesure que l’agent vérifie les liens deux fois par semaine.</p>
       <h3>La grille de pointage (/100)</h3>
@@ -2808,6 +2809,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {date:"29 novembre 2026", title:"💗 Le palmarès est maintenant trié par coup de cœur de Patricia", body:"À la demande de Yannick, le tri par défaut est maintenant <b>💗 Coup de cœur Patricia</b> : les fiches à contour rose d’abord, de la plus haute à la plus basse note « Rêve de Patricia », puis les autres. Le tri <b>🔥 Aubaines d’abord</b> et les autres restent offerts dans le menu « Trier par »."},
   {date:"29 novembre 2026", title:"💗 Correction : le coup de cœur de Patricia doit être utilisable l’hiver", body:"Yannick l’a bien vu : le coup de cœur de Patricia était un chalet <b>3 saisons</b> (Lac-d’Argent), alors que la raquette l’hiver fait partie de son rêve. Le calcul compensait l’absence d’hiver par le lac, le poêle et le prix. Désormais, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 60/100</b> : pas de contour rose, et il ne peut plus être en vedette."},
   {date:"29 novembre 2026", title:"💗 Nouveau : le coup de cœur de Patricia, tout en haut", body:"À la demande de Yannick, le site affiche maintenant <b>en tout premier le coup de cœur de Patricia</b> : l’annonce qui coche le plus de cases de son rêve — <b>raquette l’hiver, fondue devant le foyer, canot l’été, feuilles et champignons, bon prix et place pour la famille</b>. Chaque fiche montre son pointage « Rêve de Patricia » avec les cases cochées, et celles à 65/100 et plus ont un <b>contour rose 💗</b>. La méthode est expliquée dans Méthodologie."},
   {date:"28 novembre 2026", title:"🔥 Nouveau : l’indice aubaine — les aubaines et les baisses de prix passent en premier", body:"À la demande de Yannick, le palmarès est maintenant trié par défaut par <b>🔥 indice aubaine</b> plutôt que par le score de l’agent. Il combine la <b>valeur</b> (prix sous la médiane de son type), les <b>baisses de prix</b> (📉, avec le montant), la <b>fraîcheur</b> (🆕 la première semaine) et un <b>profil « part vite »</b> appris des annonces vendues. Les annonces à 50 et plus portent une flamme <b>🔥 Aubaine</b>. Un nouveau tri <b>📉 Baisses de prix</b> est aussi disponible, et chaque fiche explique son indice en une ligne. <b>Honnêtement :</b> le volet « part vite » a encore peu de données fiables (les liens n’étaient pas vérifiés avant le 27 novembre), donc il reste neutre pour l’instant; il va s’aiguiser à chaque passage. Ménage : le chalet du 116 chemin du Pêcheur (Île d’Orléans), vendu en septembre, est retiré du palmarès mais gardé dans la mémoire des ventes (il est parti 3 semaines après une baisse de 49 000 $ — un bel exemple d’aubaine qui part vite)."},
@@ -2925,6 +2927,7 @@ function filtered(){
     return true;
   });
   const S={
+    patricia:(a,b)=>(patInfo(b).pink-patInfo(a).pink)||patInfo(b).score-patInfo(a).score||hotInfo(b).hot-hotInfo(a).hot,
     hot:(a,b)=>hotInfo(b).hot-hotInfo(a).hot||b.score-a.score,
     drops:(a,b)=>((hotInfo(b).drop||{pct:-1}).pct-(hotInfo(a).drop||{pct:-1}).pct)||hotInfo(b).hot-hotInfo(a).hot,
     score:(a,b)=>b.score-a.score,
@@ -2933,10 +2936,10 @@ function filtered(){
     priceDesc:(a,b)=>(b.price??-1)-(a.price??-1),
     recent:(a,b)=>String(b.date).localeCompare(String(a.date))||b.score-a.score
   };
-  const base=S[f.sort]||S.hot;
+  const base=S[f.sort]||S.patricia;
   /* Les annonces vendues restent visibles mais descendent au bas de la liste. */
   const kRank=x=>x.kind==="chalet"?0:x.kind==="roulotte"?1:2;
-  const grouped=!(f.sort==="hot"||f.sort==="drops"||f.sort==="recent");
+  const grouped=!(f.sort==="patricia"||f.sort==="hot"||f.sort==="drops"||f.sort==="recent");
   list.sort((a,b)=>(isSold(a)-isSold(b))||(grouped?(kRank(a)-kRank(b)):0)||base(a,b));
   return list;
 }
