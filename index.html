@@ -107,6 +107,9 @@ footer .btn{margin-right:6px}
 .ss{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;font-size:12px}
 .ss input{grid-column:1/3;width:100%;accent-color:var(--gris);margin:0 0 3px}
 .ss span[title]{cursor:help}
+.ii{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:6px;border:1px solid rgba(255,255,255,.75);border-radius:50%;font:italic 600 10px/1 Georgia,serif;color:#fff;cursor:help;vertical-align:1px;opacity:.85}
+.ii:hover,.ii:focus{opacity:1;background:rgba(255,255,255,.18);outline:none}
+.pop{position:fixed;z-index:50;background:var(--blanc);color:var(--encre);border:1px solid var(--pale);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:12.5px;line-height:1.45;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -796,9 +799,22 @@ function prixSous(f,S){
   if(f.kind!=="chalet"||f.price==null)return "";
   const ev=S.c.eval,pc=prixCible(f,S.c);if(!ev&&!pc)return "";
   const k=n=>Math.round(n/1000).toLocaleString("fr-CA")+" k$";
-  const tip=(ev?"Évaluation municipale : "+fmt(ev)+". ":"Évaluation municipale inconnue. ")+(pc?"Prix cible ≈ "+fmt(pc.v)+" (−"+(pc.m*100).toFixed(1).replace(".",",")+" %) : "+pc.why.join(" ; ")+". Repère de négociation, pas une évaluation.":"");
-  return `<small title="${tip}">${ev?"éval. "+k(ev)+(pc?` <i>(cible ≈ ${k(pc.v)})</i>`:""):(pc?`cible ≈ ${k(pc.v)}`:"")}</small>`;
+  const esc=x=>String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const tip=(ev?"Évaluation municipale : "+fmt(ev)+" (rôle foncier; souvent 1 à 3 ans en retard sur le marché).":"Évaluation municipale : inconnue.")
+    +(pc?"\n\nPrix cible ≈ "+fmt(pc.v)+" : une première offre raisonnable, "+(pc.m*100).toFixed(1).replace(".",",")+" % sous le prix demandé.\n• "+pc.why.join("\n• ")+"\n\nRepère de négociation, pas une évaluation : un courtier et des ventes comparables restent la référence.":"");
+  const line=ev?"éval. "+k(ev)+(pc?` <i>(cible ≈ ${k(pc.v)})</i>`:""):(pc?`cible ≈ ${k(pc.v)}`:"");
+  return `<small>${line}<span class="ii" role="button" tabindex="0" aria-label="Comment c’est calculé" data-tip="${esc(tip)}">i</span></small>`;
 }
+/* Bulle d'explication (ⓘ) */
+const POP=document.createElement("div");POP.className="pop";POP.hidden=true;document.body.appendChild(POP);
+function showPop(el){POP.textContent=el.dataset.tip;POP.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);POP.style.width=w+"px";
+  let x=Math.max(12,Math.min(r.left-20,window.innerWidth-w-12));POP.style.left=x+"px";const h=POP.offsetHeight;let y=r.top-h-8;if(y<8)y=r.bottom+8;POP.style.top=y+"px";POP._el=el;}
+function hidePop(){POP.hidden=true;POP._el=null;}
+document.addEventListener("click",e=>{const i=e.target.closest(".ii");if(i){e.preventDefault();e.stopPropagation();POP._el===i&&!POP.hidden&&!matchMedia("(hover:hover)").matches?hidePop():showPop(i);return;}if(!e.target.closest(".pop"))hidePop();},true);
+document.addEventListener("mouseover",e=>{const i=e.target.closest(".ii");if(i&&matchMedia("(hover:hover)").matches)showPop(i);});
+document.addEventListener("mouseout",e=>{const i=e.target.closest(".ii");if(i&&matchMedia("(hover:hover)").matches&&!i.contains(e.relatedTarget))hidePop();});
+document.addEventListener("keydown",e=>{const i=e.target.closest&&e.target.closest(".ii");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showPop(i);}if(e.key==="Escape")hidePop();});
+window.addEventListener("scroll",hidePop,{passive:true});
 /* Rendu : cartes */
 function ageLine(f){const t=todayISO(),p=[];
   if(isSold(f)&&f.soldDate)p.push("retirée après "+jours(daysBetween(f.listed||f.date,f.soldDate)));
