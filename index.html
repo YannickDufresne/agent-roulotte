@@ -113,6 +113,9 @@ select{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(
 .pathero-h p{margin:0 0 14px;font-size:14px;opacity:.85}
 .pathero .grid{grid-template-columns:minmax(0,1fr);max-width:720px}
 .b-drop{background:#1F6F8B;color:#fff}
+.pricetag s.was{font-size:.7em;opacity:.75;font-weight:500}
+.dropline{margin:8px 0;padding:7px 10px;border-radius:8px;background:#e6f1f5;border-left:4px solid #1F6F8B;font-size:13px;color:#1b3f4d}
+.dropline b{color:#0f3442}
 .b-new{background:#2F9E44;color:#fff}
 .hotline{font-size:13px;margin:8px 0 2px;padding:6px 10px;border-radius:9px;background:rgba(217,72,15,.07);color:#8a3a12}
 .hotline.on{background:rgba(217,72,15,.14);font-weight:600}
@@ -355,7 +358,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft
       <h3>Le rayon &amp; le budget</h3>
       <p>≤ 1 h 30 de Québec (Côte-de-Beaupré, Île d'Orléans, Portneuf, St-Raymond, Stoneham/Lac-Beauport, rive-sud, nord de la Mauricie, entrée de Charlevoix). Roulotte sur terrain ≈ 30–35 k$. <b>Chalet jusqu'à 400 k$</b> — si je vois un vrai <b>steal</b> exceptionnel qui dépasse un peu, je le signale avec mon analyse. Les annonces hors rayon servent de <b>référence de prix</b> et sont marquées.</p>
       <h3>💗 Le coup de cœur de Patricia (en tout premier)</h3>
-      <p>Le rêve de Patricia : <b>faire de la raquette l’hiver</b>, <b>manger une fondue au fromage devant un feu de foyer</b>, <b>faire du canot l’été</b>, <b>marcher dans les feuilles l’automne</b> et <b>cueillir des champignons au printemps</b> — à <b>bon prix</b>, avec <b>de la place pour la famille</b>. Chaque fiche reçoit un pointage « Rêve de Patricia » (/100) : hiver et raquette 20 (4 saisons, sentiers, accès l’hiver), feu de foyer 20 (foyer ou poêle à bois intérieur), canot 25 (lac, rivière, quai, chaloupe), forêt 10 (terrain boisé, sentiers, zec), bon prix 15 (sous la médiane, baisse, aubaine 🔥) et famille 10 (3 chambres ou lits superposés); une annonce hors budget perd 10 points. Comme la raquette fait partie du rêve, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 60</b> : il n’a pas de contour rose et ne peut pas être le coup de cœur. À <b>65 et plus</b>, la fiche a un <b>contour rose 💗</b>; la meilleure est affichée tout en haut, et le palmarès est <b>trié par défaut selon ce pointage</b> (les fiches roses d’abord). Les autres tris (🔥 aubaines, 📉 baisses de prix, score, prix, récent) restent dans le menu.</p>
+      <p>Le rêve de Patricia : <b>faire de la raquette l’hiver</b>, <b>manger une fondue au fromage devant un feu de foyer</b>, <b>faire du canot l’été</b>, <b>marcher dans les feuilles l’automne</b> et <b>cueillir des champignons au printemps</b> — à <b>bon prix</b>, avec <b>de la place pour la famille</b>. Chaque fiche reçoit un pointage « Rêve de Patricia » (/100), pondéré selon ce qui compte le plus pour elle : <b>4 saisons et raquette l’hiver 30</b> (habitable l’hiver, accès en auto, sentiers), <b>place pour inviter la famille 20</b> (3 chambres, lits superposés, ou 2 chambres plus mezzanine ou sous-sol), <b>feu de foyer 20</b> (foyer ou poêle à bois intérieur), <b>bon prix 15</b> (sous la médiane, baisse, aubaine 🔥), <b>canot 10</b> (un plus : lac, rivière, quai) et <b>forêt 5</b> (terrain boisé, sentiers); une annonce hors budget perd 10 points. Comme le 4 saisons est sa condition n° 1, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 40</b> : il n’a pas de contour rose et ne peut pas être le coup de cœur. À <b>65 et plus</b>, la fiche a un <b>contour rose 💗</b>; la meilleure est affichée tout en haut, et le palmarès est <b>trié par défaut selon ce pointage</b> (les fiches roses d’abord). Les autres tris (🔥 aubaines, 📉 baisses de prix, score, prix, récent) restent dans le menu.</p>
       <h3>🔥 L’indice aubaine</h3>
       <p>Le palmarès met d’abord les annonces <b>du type qui part vite</b>. L’indice (/100) additionne : la <b>valeur</b> (de combien le prix est sous la médiane des annonces du même type dans le rayon, jusqu’à 40 pts), une <b>baisse de prix</b> (jusqu’à 25 pts), la <b>fraîcheur</b> (15 pts la première semaine, 8 la deuxième) et un <b>profil « part vite »</b> appris des annonces vendues (jusqu’à 20 pts). Une annonce faible (score de l’agent sous 60) voit son indice coupé de moitié. La valeur est <b>ajustée à la qualité</b> (prix relatif divisé par le score relatif : une roulotte pas chère mais faible n’est pas une aubaine), et une annonce de plus de 2 mois qui n’a pas été revérifiée voit son indice coupé de moitié. À 50 et plus : <b>🔥 Aubaine</b>.</p>
       <p><b>Comment il apprend.</b> Chaque annonce vendue ou retirée est gardée dans une petite mémoire (même après son retrait du palmarès) avec son nombre de jours sur le marché. Le site calcule quels profils (type, gamme de prix, bord de l’eau ou non, 4 saisons ou non) partent en moins de 30 jours plus souvent que la moyenne, et donne des points aux annonces actives qui leur ressemblent. Tant qu’il y a moins de 3 ventes par profil, ce volet reste neutre (10/20) : l’indice s’améliore à chaque passage, à mesure que l’agent vérifie les liens deux fois par semaine.</p>
@@ -398,7 +401,105 @@ const LAST_UPDATED = "28 novembre 2026";
 /* === DATA:LISTINGS START === */
 const LISTINGS = [
   {
-    id:"centris-17470142-chalet-1126-rangsaguenay-straymond", listed:"2026-07-16", kind:"chalet", terrainInclus:true,
+    id:"centris-maison-2149royale-stferreol-10051357", listed:"2026-11-26", kind:"chalet", terrainInclus:true,
+    title:"Jumelé 3 chambres avec foyer au bois et vue sur le fleuve, à 4 min du Mont-Sainte-Anne — 2149, avenue Royale, Saint-Ferréol-les-Neiges", year:1972, length:"1 464 pi² · terrain 15 936 pi²", sleeps:"3 chambres",
+    price:300000, priceLabel:"300 000 $", setting:"foret", score:82, inRadius:true, fourSeason:true,
+    region:"Côte-de-Beaupré (Saint-Ferréol-les-Neiges)", photo:"photos/centris-maison-2149royale-stferreol-10051357.jpg",
+    camping:{known:false, name:null, place:"Saint-Ferréol-les-Neiges", driveLabel:"≈45 min (à valider)", driveMin:45,
+      perks:[{i:"🔥",t:"Foyer au bois"},{i:"⛷️",t:"Mont-Sainte-Anne à 4 min"},{i:"🥾",t:"Ski de fond · raquette"},{i:"🌅",t:"Vue sur le fleuve"}]},
+    why:"<b>Nouveau sur Centris le 26 novembre, affiché 21 % sous l’évaluation municipale.</b> Plain-pied jumelé de 1972, <b>3 chambres au même niveau</b>, <b>foyer au bois</b>, vastes pièces, rez-de-jardin à aménager (chambres ou 2e logement, à valider avec la Ville), <b>vue panoramique sur le fleuve</b>, à <b>4 minutes des pistes du Mont-Sainte-Anne</b> (ski de fond et sentiers à proximité). Ça coche fort le rêve de Patricia : <b>4 saisons, place pour la famille, fondue devant le foyer, raquette l’hiver</b>. Ce qui manque : pas d’accès à l’eau pour le canot, et c’est une maison de village plutôt qu’un chalet en forêt.",
+    specs:["1972, plain-pied jumelé","3 ch. + rez-de-jardin","Foyer au bois","Terrain 15 936 pi²","Évaluation 381 000 $","Centris 10051357"],
+    flags:["<b>Jumelé</b> : mur mitoyen avec un voisin","Vente avec exclusion de garantie légale : inspection obligatoire","Pas d’accès à l’eau","Sur l’avenue Royale (route du village) : bruit à vérifier"],
+    mapx:560, mapy:258,
+    link:"https://www.centris.ca/fr/maison~a-vendre~saint-ferreol-les-neiges/10051357", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 10051357", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-lacjeannot-armagh-9153879", listed:"2026-08-09", kind:"chalet", terrainInclus:true,
+    title:"Maison-chalet avec vue sur le lac Jeannot, bordée par la rivière, poêle, sous-sol et garage — 6, rue Thibault, Armagh", year:null, length:"terrain 37 152 pi²", sleeps:"2 ch. + boudoir",
+    price:274900, priceLabel:"274 900 $", setting:"lac", score:78, inRadius:true, fourSeason:true,
+    region:"Bellechasse (Armagh)", photo:"photos/centris-chalet-lacjeannot-armagh-9153879.jpg",
+    camping:{known:false, name:null, place:"Armagh", driveLabel:"≈1 h (à valider)", driveMin:60,
+      perks:[{i:"🛶",t:"Vue sur le lac, bord de rivière"},{i:"🔥",t:"Poêle"},{i:"🏠",t:"Sous-sol + garage"}]},
+    why:"<b>Rive-Sud, Bellechasse : un secteur qu’on couvrait mal.</b> La fiche la présente comme « une maison ou un chalet » : <b>vue sur le lac Jeannot</b>, bordée par la rivière, <b>2 chambres à l’étage + un boudoir utilisé en 3e chambre</b>, <b>poêle « pour vos hivers au chaud »</b>, grande terrasse face au lac, <b>sous-sol avec entrée indépendante</b> (de la place pour la visite), garage détaché, terrain de 37 000 pi². Habitable à l’année d’après la description.",
+    specs:["Âge inconnu","2 ch. + boudoir","Poêle","Sous-sol 6 pi+","Garage","Centris 9153879"],
+    flags:["Affiché 274 900 $ pour une évaluation de <b>168 900 $</b> (+63 %) : bonne marge de négo","Âge du bâtiment inconnu : inspection","Accès réel au lac (droit de passage, quai?) à confirmer"],
+    mapx:610, mapy:455,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~armagh/9153879", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 9153879", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-falaisedelamaree-lotbiniere-26708059", listed:"2026-08-18", kind:"chalet", terrainInclus:true,
+    title:"Plain-pied isolé 4 saisons avec vue et accès au fleuve, poêle au bois, terrain boisé — 38, rue Falaise-de-la-Marée, Lotbinière", year:1970, length:"terrain 20 209 pi²", sleeps:"2 chambres",
+    price:249000, priceLabel:"249 000 $", setting:"fleuve", score:76, inRadius:true, fourSeason:true,
+    region:"Lotbinière (rive-sud)", photo:"photos/centris-chalet-falaisedelamaree-lotbiniere-26708059.jpg",
+    camping:{known:false, name:null, place:"Lotbinière", driveLabel:"≈55 min (à valider)", driveMin:55,
+      perks:[{i:"🛶",t:"Accès au fleuve navigable"},{i:"🔥",t:"Poêle au bois"},{i:"🌲",t:"Terrain boisé 20 000 pi²"}]},
+    why:"<b>Un vrai 4 saisons sur la Rive-Sud, au bord du fleuve.</b> Plain-pied isolé, <b>accessible à l’année</b>, vue et accès au Saint-Laurent, terrain boisé avec cour intime, <b>poêle au bois</b>. Investissements récents : puits (2023), lampe UV et adoucisseur (2024), <b>panneau électrique et isolation (2025)</b>. Seulement 2 chambres : pour la famille, ce sera serré.",
+    specs:["1970, plain-pied","2 ch., 1 s.d.b.","Poêle au bois","Isolation 2025","Centris 26708059"],
+    flags:["2 chambres seulement","Puits de surface : faire analyser l’eau","Évaluation 175 200 $ (+42 %)","Bord de fleuve : zone inondable et érosion à vérifier"],
+    mapx:300, mapy:400,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~lotbiniere/26708059", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 26708059", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-lacapaul-capstignace-15096483", listed:"2026-11-11", kind:"chalet", terrainInclus:true,
+    title:"Chalet impeccable au bord du Lac à Paul, plan d’eau navigable, poêle au bois, 4,5 acres — 459, Lac à Paul, Cap-Saint-Ignace", year:1985, length:"terrain 196 420 pi²", sleeps:"2 chambres",
+    price:259900, priceLabel:"259 900 $", setting:"lac", score:72, inRadius:true, fourSeason:null,
+    region:"Montmagny (Cap-Saint-Ignace)", photo:"photos/centris-chalet-lacapaul-capstignace-15096483.jpg",
+    camping:{known:false, name:null, place:"Cap-Saint-Ignace", driveLabel:"≈1 h 05 (à valider)", driveMin:65,
+      perks:[{i:"🛶",t:"Lac navigable (kayak)"},{i:"🔥",t:"Poêle au bois"},{i:"🌲",t:"4,5 acres"},{i:"🚗",t:"Garage"}]},
+    why:"<b>Mis en marché le 11 novembre.</b> Chalet de 1985 décrit comme « accueillant et impeccable », <b>au bord d’un lac navigable</b> à parcourir en kayak, sur un immense terrain de <b>196 420 pi² (≈4,5 acres)</b>, poêle au bois, garage. Le canot de Patricia est servi; <b>le 4 saisons n’est pas précisé</b> : c’est la première question à poser.",
+    specs:["1985, plain-pied","2 ch., 1 s.d.b.","Poêle au bois","Garage","Évaluation 198 100 $","Centris 15096483"],
+    flags:["<b>4 saisons non précisé</b> : isolation, chauffage et déneigement du chemin à confirmer","2 chambres seulement"],
+    mapx:690, mapy:380,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~cap-saint-ignace/15096483", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 15096483", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-grandepointe-stegenevievedebatiscan-11843030", listed:"2026-09-21", kind:"chalet", terrainInclus:true,
+    title:"Maison-chalet de 1992 au bord de la rivière Batiscan, 3 chambres, garage, face à un boisé — 265, route de la Grande-Pointe, Sainte-Geneviève-de-Batiscan", year:1992, length:"1 178 pi² · terrain 35 749 pi²", sleeps:"3 chambres",
+    price:295000, priceLabel:"295 000 $", setting:"lac", score:72, inRadius:true, fourSeason:true,
+    region:"Mauricie (Sainte-Geneviève-de-Batiscan)", photo:"photos/centris-chalet-grandepointe-stegenevievedebatiscan-11843030.jpg",
+    camping:{known:false, name:null, place:"Sainte-Geneviève-de-Batiscan", driveLabel:"≈1 h 05 (à valider)", driveMin:65,
+      perks:[{i:"🛶",t:"Bord de la rivière Batiscan"},{i:"🌲",t:"Face à un boisé"},{i:"🚗",t:"Garage"}]},
+    why:"Propriété de 1992 <b>au bord de la rivière Batiscan</b>, aire ouverte, <b>3 chambres</b> « idéales pour recevoir vos proches », grande fenestration face au boisé, garage. Présentée comme résidence principale ou chalet, donc habitable à l’année. <b>Pas de foyer mentionné.</b>",
+    specs:["1992, à étages","3 ch., 1 s.d.b.","1 178 pi²","Garage","Évaluation 201 900 $","Centris 11843030"],
+    flags:["Aucun foyer ni poêle mentionné","Rivière Batiscan : historique d’inondations et d’embâcles à vérifier (zone inondable?)","Évaluation 201 900 $ (+46 %)"],
+    mapx:195, mapy:355,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~sainte-genevieve-de-batiscan/11843030", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 11843030", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-7erang-stleondestandon-17531476", listed:"2026-10-12", kind:"chalet", terrainInclus:true,
+    title:"Chalet 4 saisons au calme, foyer et poêle au bois, loué l’été (10 000 à 22 000 $) — 58, 7e Rang, Saint-Léon-de-Standon", year:1979, length:"terrain 55 780 pi²", sleeps:"2 chambres",
+    price:184900, priceLabel:"184 900 $", setting:"foret", score:68, inRadius:true, fourSeason:true,
+    region:"Bellechasse (Saint-Léon-de-Standon)", photo:"photos/centris-chalet-7erang-stleondestandon-17531476.jpg",
+    camping:{known:false, name:null, place:"Saint-Léon-de-Standon", driveLabel:"≈1 h (à valider)", driveMin:60,
+      perks:[{i:"🔥",t:"Foyer + poêle au bois"},{i:"🌌",t:"Sans pollution lumineuse"},{i:"💵",t:"Loué l’été"}]},
+    why:"Petit chalet de 1979 décrit comme <b>4 saisons</b>, au calme et loin de la pollution lumineuse, <b>foyer et poêle au bois</b>, terrain de 55 780 pi². <b>Déjà loué à court terme l’été : 10 000 à 22 000 $ par saison</b> selon la fiche. Le moins cher des nouveaux, mais petit.",
+    specs:["1979, plain-pied","2 ch., 1 s.d.b.","Foyer + poêle au bois","Centris 17531476"],
+    flags:["La fiche dit qu’une occupation à l’année demande des <b>travaux d’isolation aux sorties d’égout</b>","Évaluation <b>79 100 $</b> : affiché à plus du double","2 chambres seulement"],
+    mapx:600, mapy:490,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~saint-leon-de-standon/17531476", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 17531476", date:"2026-11-29"
+  },
+  {
+    id:"centris-chalet-29eav-stprosper-11365551", listed:"2026-09-01", kind:"chalet", terrainInclus:true,
+    title:"Chalet accessible à l’année face à une rivière, 3 chambres, poêle à bois, vendu meublé, 4 acres — 5115, 29e Avenue, Saint-Prosper", year:1981, length:"terrain 173 530 pi²", sleeps:"3 chambres",
+    price:195000, priceLabel:"195 000 $", setting:"foret", score:68, inRadius:true, fourSeason:true,
+    region:"Etchemins (Saint-Prosper)", photo:"photos/centris-chalet-29eav-stprosper-11365551.jpg",
+    camping:{known:false, name:null, place:"Saint-Prosper", driveLabel:"≈1 h 20 (à valider)", driveMin:80,
+      perks:[{i:"🔥",t:"Poêle à bois"},{i:"🌲",t:"4 acres"},{i:"🛋️",t:"Vendu meublé"}]},
+    why:"Chalet <b>accessible à l’année</b>, <b>3 chambres</b>, aire ouverte lumineuse avec <b>poêle à bois</b>, face à une rivière, sur <b>4 acres</b> zonés agricoles, <b>vendu meublé et équipé</b>. Bon rapport chambres-prix, mais au bout du rayon.",
+    specs:["1981, à étages","3 ch., 1 s.d.b.","Poêle à bois","Meublé","Centris 11365551"],
+    flags:["Au bout du rayon (≈1 h 20, à valider)","Évaluation 116 300 $ (+68 %)","Zonage agricole : limites à vérifier"],
+    mapx:null, mapy:null,
+    link:"https://www.centris.ca/fr/chalet~a-vendre~saint-prosper/11365551", linkLabel:"Voir la fiche & photos",
+    source:"Centris — Nº 11365551", date:"2026-11-29"
+  },
+  {
+    id:"centris-17470142-chalet-1126-rangsaguenay-straymond", patricia:true, listed:"2026-07-16", kind:"chalet", terrainInclus:true,
     title:"Chalet 1979 au cœur de la Vallée Bras-du-Nord, foyer ET poêle à bois — 1126, rang Saguenay, Saint-Raymond", year:1979, length:"1 176 pi²", sleeps:"2 chambres",
     price:274900, priceLabel:"274 900 $", setting:"foret", score:73, inRadius:true, fourSeason:true,
     region:"Portneuf (Saint-Raymond)", photo:"photos/centris-17470142-chalet-1126-rangsaguenay-straymond.jpg",
@@ -1507,13 +1608,13 @@ const LISTINGS = [
     source:"DuProprio (particulier \u2014 fiche 1138212)", date:"2026-08-24"
   },
   {
-    id:"dp-chalet-4saisons-laccroche-stethecle", listed:"2026-06-01", listedApprox:true, priceWas:295000, priceChanged:"2026-11-29", checked:"2026-11-29", kind:"chalet", terrainInclus:true,
+    id:"dp-chalet-4saisons-laccroche-stethecle", patricia:true, priceHistory:[{date:"2026-06-01",price:295000},{date:"2026-11-29",price:275000}], listed:"2026-06-01", listedApprox:true, priceWas:295000, priceChanged:"2026-11-29", checked:"2026-11-29", kind:"chalet", terrainInclus:true,
     title:"Chalet 4 SAISONS bord du Lac-Croche — quai privé, canot inclus, poêle à bois (Sainte-Thècle)", year:1986, length:"453 pi² · terrain 3 556 pi²", sleeps:4,
     price:275000, priceLabel:"275 000 $ (était 295 000 $)", setting:"lac", score:84, inRadius:true, fourSeason:true, deal:true,
     region:"Sainte-Thècle (Mékinac, nord Mauricie)", photo:"photos/dp-chalet-4saisons-laccroche-stethecle.jpg",
     camping:{known:true, name:"Bord du Lac-Croche (village de Sainte-Thècle)", place:"Sainte-Thècle", driveLabel:"≈1 h 33 (Google Maps)", driveMin:93,
       perks:[{i:"🛶",t:"Quai privé + canot inclus"},{i:"🔥",t:"Poêle à bois"},{i:"❄️",t:"Isolé 4 saisons"}]},
-    why:"<b>Le coup de cœur du jour — et le premier vrai chalet QUATRE SAISONS bord de l'eau sous 300 000 $ qu'on voit dans le rayon.</b> Petit chalet de 1986 <b>directement sur le bord du Lac-Croche</b>, un plan d'eau navigable de 3,9 km, à <b>1 h 15 de Québec</b> (le vendeur le dit lui-même). Il coche presque toute ta liste d'un coup : <b>isolation quatre saisons</b>, <b>poêle à bois</b> (les feux !), <b>quai privé</b> et un <b>canot inclus dans la vente</b>, rive sablonneuse et bonne eau pour la baignade, terrasse en dalles, espace hamac et emplacement prévu pour une balançoire. <b>Toiture en tôle refaite il y a environ 5 ans</b>, revêtement en bardeaux de cèdre. À l'intérieur : aire ouverte cuisine-salon, salle de bain complète, une grande chambre (lit queen) et une pièce mansardée qui sert de coin nuit — <b>confortable pour une famille de quatre</b>. Et pour les filles, le village est à <b>10 minutes à pied</b> : parc municipal avec <b>plage surveillée, jeux d'eau</b>, volleyball, débarcadère, épicerie et casse-croûte, plus le <b>Camping Lac et Forêt et sa piscine à vagues</b> juste à côté. Affiché à 295 000 $ pour une évaluation municipale de 196 800 $.",
+    why:"<b>Le coup de cœur du jour — et le premier vrai chalet QUATRE SAISONS bord de l'eau sous 300 000 $ qu'on voit dans le rayon.</b> Petit chalet de 1986 <b>directement sur le bord du Lac-Croche</b>, un plan d'eau navigable de 3,9 km, à <b>1 h 33 de Québec</b> (Google Maps; le vendeur dit 1 h 15). Il coche presque toute ta liste d'un coup : <b>isolation quatre saisons</b>, <b>poêle à bois</b> (les feux !), <b>quai privé</b> et un <b>canot inclus dans la vente</b>, rive sablonneuse et bonne eau pour la baignade, terrasse en dalles, espace hamac et emplacement prévu pour une balançoire. <b>Toiture en tôle refaite il y a environ 5 ans</b>, revêtement en bardeaux de cèdre. À l'intérieur : aire ouverte cuisine-salon, salle de bain complète, une grande chambre (lit queen) et une pièce mansardée qui sert de coin nuit — <b>confortable pour une famille de quatre</b>. Et pour les filles, le village est à <b>10 minutes à pied</b> : parc municipal avec <b>plage surveillée, jeux d'eau</b>, volleyball, débarcadère, épicerie et casse-croûte, plus le <b>Camping Lac et Forêt et sa piscine à vagues</b> juste à côté. Affiché à 295 000 $ pour une évaluation municipale de 196 800 $.",
     specs:["1986","4 saisons · bord de l'eau","2 ch. · couche 4","Quai privé + canot","Toiture tôle ~2021"],
     flags:["<b>Petit</b> : 453 pi² habitables, couche 4 — ça sera serré quand les filles grandiront","<b>Fosse septique et champ d'épuration PARTAGÉS avec le chalet voisin</b> — configuration acceptée par la municipalité, mais elle <b>interdit tout agrandissement</b>. À faire valider par un inspecteur et un notaire","Puits privé (les voisins sont sur l'aqueduc municipal) — faire analyser l'eau","Stationnement à ~40 m du chalet, sur un espace partagé en servitude (3 cases)","Affiché ~50 % au-dessus de l'évaluation municipale (196 800 $) — normal pour du riverain, mais à comparer aux ventes récentes","<b>1 h 33 depuis le condo</b> (135 km, Google Maps) — l’annonce dit 1 h 15 : au-delà du rayon de 1 h 30"],
     mapx:130, mapy:340,
@@ -2858,6 +2959,8 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {date:"29 novembre 2026", title:"🧭 Balayage des zones oubliées : 7 nouveaux chalets, dont un 4 saisons à 300 000 $ près du Mont-Sainte-Anne, 21 % sous l’évaluation", body:"Yannick a demandé si on cherchait vraiment partout à 1 h 30. Réponse honnête : <b>non, pas assez</b>. Le palmarès penchait vers Portneuf parce que les recherches de départ (Lac-aux-Sables, Saint-Raymond) y étaient centrées et qu’on lisait surtout la catégorie « chalet » de Centris. Ce passage a balayé les chalets de <b>Chaudière-Appalaches</b> (72 fiches) et de la <b>Mauricie</b> (85), plus Facebook Marketplace. Retenus : <b>Saint-Ferréol-les-Neiges</b> (300 000 $, 3 ch., foyer au bois, nouveau le 26 nov., évaluation 381 000 $), <b>Armagh</b> (274 900 $, vue sur le lac Jeannot, 2 ch. + boudoir, sous-sol), <b>Lotbinière</b> (249 000 $, 4 saisons sur le fleuve), <b>Cap-Saint-Ignace</b> (259 900 $, lac navigable, 4 saisons à confirmer), <b>Sainte-Geneviève-de-Batiscan</b> (295 000 $, 3 ch., rivière), <b>Saint-Léon-de-Standon</b> (184 900 $) et <b>Saint-Prosper</b> (195 000 $, 3 ch.). Écartés : les chalets 3 saisons de Batiscan et de Saint-Michel-de-Bellechasse, une construction à compléter à Buckland. Les temps de route sont des estimés à valider sur Google Maps."},
+  {date:"29 novembre 2026", title:"💗 Le rêve de Patricia repondéré : le 4 saisons et la famille d’abord, le canot devient un plus — et les baisses de prix sont mieux affichées", body:"Patricia l’a précisé : elle veut <b>vraiment un 4 saisons</b> et <b>pouvoir inviter sa famille</b>; le canot est un plus. Le pointage devient : <b>4 saisons et raquette 30</b>, <b>famille 20</b>, <b>foyer 20</b>, <b>bon prix 15</b>, <b>canot 10</b>, <b>forêt 5</b>. Un 3 saisons est maintenant plafonné à 40. Ses deux coups de cœur déclarés (<b>Lac-Croche</b> et <b>1126, rang Saguenay</b>) sont épinglés en rose. Chaque baisse de prix affiche maintenant l’ancien prix barré, le montant, le pourcentage et la date, avec une lecture du signal (vendeur qui s’impatiente). Aussi : photos réelles pour 72 annonces, image cliquable vers l’annonce, et l’ancienneté de chaque annonce; 46 annonces retirées en ligne sont marquées « probablement vendues »."},
   {date:"29 novembre 2026", title:"📉 Le Lac-Croche baisse à 275 000 $ (−20 000 $) — et une note de breffage sur l’achat", body:"Patricia aime surtout deux chalets : le <b>Lac-Croche</b> (Sainte-Thècle) et le <b>1126, rang Saguenay</b> (Saint-Raymond). En revérifiant, le Lac-Croche a <b>baissé de 295 000 $ à 275 000 $</b> sur DuProprio. Une note de breffage sur ce que l’achat coûterait selon la mise de fonds (avec ou sans Airbnb) est dans le dossier du projet."},
   {date:"29 novembre 2026", title:"💗 Le palmarès est maintenant trié par coup de cœur de Patricia", body:"À la demande de Yannick, le tri par défaut est maintenant <b>💗 Coup de cœur Patricia</b> : les fiches à contour rose d’abord, de la plus haute à la plus basse note « Rêve de Patricia », puis les autres. Le tri <b>🔥 Aubaines d’abord</b> et les autres restent offerts dans le menu « Trier par »."},
   {date:"29 novembre 2026", title:"💗 Correction : le coup de cœur de Patricia doit être utilisable l’hiver", body:"Yannick l’a bien vu : le coup de cœur de Patricia était un chalet <b>3 saisons</b> (Lac-d’Argent), alors que la raquette l’hiver fait partie de son rêve. Le calcul compensait l’absence d’hiver par le lac, le poêle et le prix. Désormais, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 60/100</b> : pas de contour rose, et il ne peut plus être en vedette."},
@@ -3073,18 +3176,18 @@ function patInfo(f){
   if(isSold(f)||(f.kind!=="chalet"&&f.kind!=="roulotte")||f.inRadius===false)return out;
   const t=_txt(f),fl=_flagsTxt(f);let sc=0;const ck=(ok,label)=>{out.checks.push({ok,label});};
   /* ❄️ Hiver : raquette, accès l'hiver */
-  let w=0;if(f.fourSeason===true)w+=12;if(/raquette|ski de fond|motoneige|mont-sainte-anne|sentier/.test(t))w+=8;
-  if(/non déneigé|pas déneigé|pas d’auto l’hiver|pas d'auto l'hiver|chemin = piste|enclavé|déneigement non garanti/.test(t+" "+fl))w-=10;
-  w=Math.max(0,Math.min(20,w));sc+=w;ck(w>=12,"❄️ Raquette l’hiver");
+  let w=0;if(f.fourSeason===true)w+=20;if(/raquette|ski de fond|motoneige|mont-sainte-anne|sentier/.test(t))w+=10;
+  if(/non déneigé|pas déneigé|pas d’auto l’hiver|pas d'auto l'hiver|chemin = piste|enclavé|déneigement non garanti/.test(t+" "+fl))w-=15;
+  w=Math.max(0,Math.min(30,w));sc+=w;ck(w>=20,"❄️ 4 saisons, raquette l’hiver");
   /* 🔥 Feu de foyer (pour la fondue) */
   let fe=0;if(/foyer au bois|poêle à bois|poêle au bois|foyer \+|foyer et poêle|foyer bois|foyer\b(?! extérieur)/.test(t))fe=20;else if(/foyer extérieur|feux|feu de camp/.test(t))fe=8;
   sc+=fe;ck(fe>=20,"🔥 Fondue devant le foyer");
   /* 🛶 Canot l'été */
-  let e=0;if(/lac|fleuve/.test(f.setting||""))e+=12;if(/canot|kayak|quai|chaloupe|pédalo|rivière baignable|baignade|plage|petit lac|bord de l.eau|bord du lac|sur la rivière|vue sur la rivière/.test(t))e+=13;else if(/rivière|ruisseau/.test(t))e+=5;
-  e=Math.min(25,e);sc+=e;ck(e>=13,"🛶 Canot l’été");
+  let e=0;if(/lac|fleuve/.test(f.setting||""))e+=5;if(/canot|kayak|quai|chaloupe|pédalo|rivière baignable|baignade|plage|petit lac|bord de l.eau|bord du lac|sur la rivière|vue sur la rivière/.test(t))e+=5;else if(/rivière|ruisseau/.test(t))e+=3;
+  e=Math.min(10,e);sc+=e;ck(e>=5,"🛶 Canot l’été (un plus)");
   /* 🍂 Forêt : marches d'automne, champignons au printemps */
-  let fo=0;if(/boisé|forêt|sentier|zec|acres|érabl|nature|vallée/.test(t))fo+=7;if((f.setting||"")==="foret")fo+=3;fo=Math.min(10,fo);
-  sc+=fo;ck(fo>=7,"🍂 Feuilles & champignons");
+  let fo=0;if(/boisé|forêt|sentier|zec|acres|érabl|nature|vallée/.test(t))fo+=4;if((f.setting||"")==="foret")fo+=1;fo=Math.min(5,fo);
+  sc+=fo;ck(fo>=4,"🍂 Feuilles & champignons");
   /* 💰 Bon prix */
   let pr=0;const H=hotInfo(f),m=medianFor(f.kind);
   const over=f.price!=null&&((f.kind==="chalet"&&f.price>400000)||(f.kind==="roulotte"&&f.price>45000));
@@ -3092,11 +3195,11 @@ function patInfo(f){
   sc+=pr-(over?10:0);ck(pr>=8,"💰 Bon prix");
   /* 👨‍👩‍👧‍👧 Famille */
   let fa=0;const ch=/(\d)\s*(ch\.|chambres)/.exec(t+" "+String(f.sleeps||"").toLowerCase());const n=ch?+ch[1]:null;
-  if((n&&n>=3)||/bunk|superposé/.test(t)||(typeof f.sleeps==="number"&&f.sleeps>=6))fa=10;else if(n===2||/mezzanine/.test(t))fa=6;
-  sc+=fa;ck(fa>=10,"👨‍👩‍👧‍👧 Place pour la famille");
-  /* La raquette l'hiver fait partie du rêve : un chalet 3 saisons ou sans accès l'hiver est plafonné à 60 (pas de contour rose, jamais en vedette). */
+  if((n&&n>=3)||/bunk|superposé/.test(t)||(typeof f.sleeps==="number"&&f.sleeps>=6))fa=20;else if(n===2&&/mezzanine|sofa-lit|divan-lit|sous-sol/.test(t))fa=12;else if(n===2||/mezzanine/.test(t))fa=8;
+  sc+=fa;ck(fa>=12,"👨‍👩‍👧‍👧 Inviter la famille");
+  /* Le 4 saisons est la condition n° 1 de Patricia : un chalet 3 saisons ou sans accès l'hiver est plafonné à 40 (pas de contour rose, jamais en vedette). */
   out.noWinter=f.fourSeason===false||/3 saisons|trois saisons/.test(t)||/non déneigé|pas déneigé|chemin = piste|pas d’auto l’hiver|pas d'auto l'hiver/.test(t+" "+fl);
-  if(out.noWinter)sc=Math.min(sc,60);
+  if(out.noWinter)sc=Math.min(sc,40);
   out.score=Math.round(sc);
   out.pink=f.patricia===true||(f.patricia!==false&&out.score>=65);
   return out;
@@ -3107,6 +3210,25 @@ function patHero(){
   return c.length?c[0].f:null;
 }
 
+
+/* ===================== BAISSES DE PRIX ===================== */
+/* Une baisse = signal que le vendeur s'impatiente. priceHistory (optionnel) : [{date:"AAAA-MM-JJ",price:N}, ...] du plus ancien au plus récent. */
+function dropLine(f,H){
+  if(!H||!H.drop||isSold(f))return "";
+  const hist=(f.priceHistory||[]).filter(x=>x&&x.price);
+  let nDrops=0;for(let i=1;i<hist.length;i++)if(hist[i].price<hist[i-1].price)nDrops++;
+  const first=hist.length?hist[0].price:prevPrice(f);
+  const tot=first&&first>f.price?first-f.price:H.drop.amount, pct=Math.round(tot/(first||prevPrice(f))*100);
+  const quand=f.priceChanged?" le "+fmtDateFr(f.priceChanged):"";
+  const enVente=f.listed?daysBetween(f.listed,todayISO()):null;
+  let msg="📉 <b>Prix baissé"+quand+"</b> : "+fmtMoney(first||prevPrice(f))+" → "+fmtMoney(f.price)+" (<b>−"+fmtMoney(tot)+"</b>, −"+pct+" %)";
+  if(nDrops>=2)msg+=" · <b>"+nDrops+" baisses</b>";
+  const motive=nDrops>=2||pct>=7||(enVente!=null&&enVente>=90);
+  msg+=motive?". Le vendeur semble s’impatienter : bon levier pour négocier.":". Le vendeur bouge : à surveiller.";
+  if(enVente!=null&&enVente>=90)msg+=" En vente depuis "+joursLabel(enVente)+".";
+  return `<div class="dropline">${msg}</div>`;
+}
+function fmtDateFr(iso){const M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];const [y,m,d]=iso.split("-").map(Number);return d+" "+M[m-1]+(y!==new Date().getFullYear()?" "+y:"");}
 
 /* ===================== DEPUIS COMBIEN DE TEMPS ===================== */
 function joursLabel(n){if(n==null)return "";if(n<1)return "aujourd’hui";if(n<60)return n+" j";const m=Math.round(n/30.4);return m<24?m+" mois":(n/365).toFixed(1).replace(".",",")+" ans";}
@@ -3148,7 +3270,7 @@ function cardHTML(f){
     : `<div class="camprow muted">📍 ${f.camping&&f.camping.place?f.camping.place:"Emplacement à confirmer"} · ${f.region}${f.camping&&f.camping.perks&&f.camping.perks.length?`<div class="campchips">${f.camping.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>`:""}</div>`;
   return `<article class="card ${u.fav?'fav':''} ${u.rejected?'rejected':''} ${sold?'sold':''} ${P.pink?'pat':''}" id="card-${f.id}">
     <a class="banner" href="${f.link}" target="_blank" rel="noopener" title="Ouvrir l’annonce">${sceneSVG(f.setting,f.kind)}${photo}
-      <div class="${priceCls}">${f.priceLabel}${f.price!=null?` <small>négo.</small>`:""}</div>
+      <div class="${priceCls}">${H.drop?`<s class="was">${fmtMoney(prevPrice(f))}</s> `+f.priceLabel.replace(/\s*\((était|avant|baissé)[^)]*\)/i,""):f.priceLabel}${f.price!=null?` <small>négo.</small>`:""}</div>
       <div class="banner-badges">${badges.join("")}</div>
       ${phototag}
     </a>
@@ -3158,7 +3280,8 @@ function cardHTML(f){
         <div class="score ${scoreClass(f.score,f.kind)}"><span class="v">${f.score}</span><span class="s">/100</span></div>
       </div>
       ${camp}
-      ${P.score>0?`<div class="patline ${P.pink?'on':''}" title="Le rêve de Patricia : hiver 20 · foyer 20 · canot 25 · forêt 10 · prix 15 · famille 10">💗 Rêve de Patricia <b>${P.score}</b>/100 <span class="patchecks">${P.checks.map(c=>`<span class="${c.ok?'ok':'no'}">${c.label}</span>`).join("")}</span></div>`:""}
+      ${dropLine(f,H)}
+      ${P.score>0?`<div class="patline ${P.pink?'on':''}" title="Le rêve de Patricia : 4 saisons 30 · famille 20 · foyer 20 · prix 15 · canot 10 · forêt 5">💗 Rêve de Patricia <b>${P.score}</b>/100 <span class="patchecks">${P.checks.map(c=>`<span class="${c.ok?'ok':'no'}">${c.label}</span>`).join("")}</span></div>`:""}
       ${H.hot>0?`<div class="hotline ${H.flame?'on':''}" title="Indice aubaine : valeur ajustée à la qualité (40) + baisse de prix (25) + fraîcheur (15) + profil qui part vite (20)">🔥 Indice aubaine <b>${H.hot}</b>/100${H.why.length?' — '+H.why.join(' · '):''}</div>`:""}
       <div class="why">${f.why}</div>
       ${flags?`<div class="flags">${flags}</div>`:""}
