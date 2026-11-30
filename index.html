@@ -1,407 +1,153 @@
 <!DOCTYPE html>
-<script type="application/json" id="cowork-artifact-meta">
-{
-  "name": "Agent Roulotte",
-  "schemaVersion": 1,
-  "description": "Agent Roulotte — veille d'achat d'une roulotte/chalet « presque-chalet » à ≤1h30 de Québec. Palmarès centré sur l'ANNONCE avec prix proéminent, illustrations par type et lien vers les photos réelles; carte, guide des campings (atout), méthodologie, sites surveillés, journal. Favoris/notes/commentaires persistants (localStorage). Mis à jour automatiquement les lundis et jeudis."
-}
-</script>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Roulotte — Notre presque-chalet</title>
+<title>Agent Chalet — notre cocon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme: light;
-  --bg:#FAF6EE; --surface:#FFFFFF; --surface2:#F4EEE1; --sand:#EFE6D4;
-  --ink:#33352E; --ink-soft:#6E6C5F; --line:#E7DECB;
-  --sage:#8FA383; --sage-deep:#5E7256; --forest:#2F4A38;
-  --wood:#B5764B; --wood-soft:#E0B98C; --gold:#C9A84C;
-  --good:#6E8C5A; --warn:#C58A3D; --bad:#B06A5A; --sky:#6E9CB0;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --shadow:0 1px 2px rgba(51,53,46,.06),0 6px 20px rgba(51,53,46,.07);
-  --radius:16px;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:var(--sage-deep)}
-h1,h2,h3,h4{font-family:var(--serif);color:var(--forest);font-weight:600;line-height:1.18;margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-
-header.top{background:radial-gradient(120% 140% at 88% -20%, rgba(143,163,131,.28), transparent 60%),linear-gradient(180deg,#FBF8F1,#F6F0E3);border-bottom:1px solid var(--line)}
-.top-row{display:flex;align-items:center;gap:16px;padding:20px 0 16px}
-.brandtxt h1{font-size:30px;letter-spacing:.2px}
-.brandtxt .sub{color:var(--ink-soft);font-size:14.5px;margin-top:3px;max-width:64ch}
-.meta-pill{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow)}
-.meta-pill b{color:var(--forest);font-family:var(--serif)}
-
-nav.tabs{position:sticky;top:0;z-index:30;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs-inner{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
-.tab{flex:0 0 auto;border:none;background:transparent;font-family:var(--sans);font-size:14px;color:var(--ink-soft);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
-.tab:hover{color:var(--forest);background:var(--surface2)}
-.tab.active{background:var(--forest);color:#fff;box-shadow:var(--shadow)}
-.tab .ic{font-size:15px}
-
-section.view{display:none;padding:24px 0 64px}
-section.view.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-.lead{color:var(--ink-soft);font-size:15px;max-width:80ch}
-.eyebrow{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--wood);font-weight:700}
-.section-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.section-h h2{font-size:23px}
-.note-banner{background:#F0F4EC;border:1px solid #D9E4CF;border-left:4px solid var(--sage-deep);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--ink);margin:12px 0}
-
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);margin:14px 0 18px}
-.fld{display:flex;flex-direction:column;gap:3px}
-.fld label{font-size:11px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em}
-select{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
-.chkrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-left:auto}
-.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;user-select:none}
-.chk input{accent-color:var(--sage-deep);width:15px;height:15px}
-.btn{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--surface2);color:var(--forest);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{background:var(--sand)}
-.btn.ghost{background:transparent}
-
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.stat{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
-.stat .n{font-family:var(--serif);font-size:24px;color:var(--forest)}
-.stat .l{font-size:12px;color:var(--ink-soft)}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0 0 14px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s}
-.card:hover{box-shadow:0 2px 6px rgba(51,53,46,.08),0 14px 34px rgba(51,53,46,.12);transform:translateY(-2px)}
-.card.flash{animation:flash 1.6s ease}
-@keyframes flash{0%,100%{border-color:var(--line)}25%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.28)}}
-.card.fav{border-color:var(--wood)}
-.card.rejected{opacity:.5}
-.card.sold{opacity:.72;filter:saturate(.55)}
-.card.sold .banner{filter:grayscale(.35)}
-.cardbody{padding:13px 16px 0;display:flex;flex-direction:column;gap:9px}
-
-.banner{position:relative;height:166px;background:#E7EFE2;overflow:hidden;display:block;color:inherit;text-decoration:none;cursor:pointer}
-.banner:hover .photo{filter:brightness(1.06)}
-.ageline{font-size:12.5px;color:#5b6b60;margin-top:4px}
-.ageline b{color:#2f4a38}
-.banner svg{width:100%;height:100%;display:block;position:absolute;inset:0}
-.banner .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.pricetag{position:absolute;left:12px;bottom:11px;z-index:3;background:rgba(47,74,56,.95);color:#fff;font-family:var(--serif);font-size:27px;font-weight:700;padding:5px 15px;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.28);letter-spacing:.4px;line-height:1.05}
-.pricetag small{font-size:11.5px;font-weight:400;opacity:.85;font-family:var(--sans)}
-.pricetag.watch{background:rgba(181,118,75,.96);font-size:17px}
-.pricetag.soldp{text-decoration:line-through;text-decoration-thickness:2px;opacity:.9}
-.banner-badges{position:absolute;right:10px;top:10px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:66%}
-.badge{font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;text-transform:uppercase;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.b-roulotte{background:#F3E7D8;color:var(--wood)}
-.b-chalet{background:#E8E3F0;color:#6B5E8C}
-.b-ref{background:#EEE7DE;color:#8A7158}
-.b-veille{background:#FBF1D6;color:#9A7B1E}
-.b-4s{background:#DCEAF0;color:#3F7186}
-.b-radius{background:#FBE6DE;color:var(--bad)}
-.b-deal{background:var(--gold);color:#3a2f00}
-.b-hot{background:#D9480F;color:#fff}
-.b-pat{background:#D6336C;color:#fff}
-.card.pat{border:3px solid #E64980;box-shadow:0 0 0 4px rgba(230,73,128,.15),var(--shadow)}
-.patline{font-size:13px;margin:8px 0 2px;padding:6px 10px;border-radius:9px;background:rgba(230,73,128,.06);color:#8f1d4a}
-.patline.on{background:rgba(230,73,128,.13)}
-.patchecks{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12px}
-.patchecks .no{opacity:.38;text-decoration:line-through}
-.pathero{margin:6px 0 26px;padding:18px;border-radius:calc(var(--radius) + 6px);background:linear-gradient(135deg,rgba(230,73,128,.10),rgba(230,73,128,.03));border:1px dashed rgba(230,73,128,.45)}
-.pathero-h h2{margin:2px 0 4px;color:#a61e4d}
-.pathero-h p{margin:0 0 14px;font-size:14px;opacity:.85}
-.pathero .grid{grid-template-columns:minmax(0,1fr);max-width:720px}
-.b-drop{background:#1F6F8B;color:#fff}
-.pricetag s.was{font-size:.7em;opacity:.75;font-weight:500}
-.dropline{margin:8px 0;padding:7px 10px;border-radius:8px;background:#e6f1f5;border-left:4px solid #1F6F8B;font-size:13px;color:#1b3f4d}
-.dropline b{color:#0f3442}
-.b-new{background:#2F9E44;color:#fff}
-.hotline{font-size:13px;margin:8px 0 2px;padding:6px 10px;border-radius:9px;background:rgba(217,72,15,.07);color:#8a3a12}
-.hotline.on{background:rgba(217,72,15,.14);font-weight:600}
-.b-terrain{background:#E2EDDA;color:var(--sage-deep)}
-.b-sold{background:var(--bad);color:#fff}
-.phototag{position:absolute;right:10px;bottom:10px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(51,53,46,.55);border-radius:6px;padding:2px 7px}
-.phototag.illus{background:rgba(94,114,86,.6)}
-
-.titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.titlerow h3{font-size:18px;line-height:1.2}
-.score{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:var(--serif);line-height:1}
-.score .v{font-size:17px;font-weight:700}
-.score .s{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.9;font-family:var(--sans)}
-.s-top{background:linear-gradient(145deg,#C9A84C,#B5944A)}
-.s-good{background:linear-gradient(145deg,#7C9473,#5E7256)}
-.s-mid{background:linear-gradient(145deg,#9AA9A0,#7C8A82)}
-.s-ref{background:linear-gradient(145deg,#C0A48C,#A6886E)}
-
-.specs{font-size:12.5px;color:var(--ink-soft);display:flex;gap:8px;flex-wrap:wrap}
-.camprow{font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
-.camprow .cn{color:var(--forest);font-weight:700;font-family:var(--serif);font-size:14px}
-.camprow.muted{color:var(--ink-soft)}
-.campchips{display:flex;gap:5px;flex-wrap:wrap}
-.chip{font-size:11px;color:var(--sage-deep);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 7px;display:inline-flex;gap:4px;align-items:center}
-.why{font-size:13.5px;color:var(--ink);border-left:3px solid var(--sage);padding:2px 0 2px 11px}
-.why b{color:var(--forest)}
-.flags{display:flex;flex-direction:column;gap:3px}
-.flag{font-size:12px;color:var(--warn);display:flex;gap:6px;align-items:flex-start}
-.flag.bad{color:var(--bad)}
-.srcline{font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line)}
-.srcline a{font-weight:700;text-decoration:none;color:var(--wood)}
-.srcline a:hover{text-decoration:underline}
-
-.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
-.ctl{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:6px 9px;font-size:13px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;color:var(--ink-soft);font-family:var(--sans)}
-.ctl:hover{background:var(--sand);color:var(--forest)}
-.ctl.on{background:var(--forest);color:#fff;border-color:var(--forest)}
-.ctl.fav.on{background:var(--wood);border-color:var(--wood)}
-.ctl.rej.on{background:var(--bad);border-color:var(--bad)}
-.ctl.sold.on{background:var(--bad);border-color:var(--bad);color:#fff}
-.stars{display:inline-flex;gap:1px;margin-left:2px}
-.star{cursor:pointer;font-size:17px;color:#D8CDB8;line-height:1}
-.star.on{color:var(--gold)}
-.notebox{display:none;margin-top:4px}
-.notebox.open{display:block}
-.notebox textarea{width:100%;min-height:60px;font-family:var(--sans);font-size:13px;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--surface2);color:var(--ink);resize:vertical}
-
-.mapcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;overflow:hidden}
-svg.map{width:100%;height:auto;display:block;border-radius:12px}
-.pin{cursor:pointer}
-.pin .dot{transition:transform .15s}
-.pin:hover .dot{transform:scale(1.18);transform-origin:center}
-.pin text{font-family:var(--sans);font-size:11px;fill:var(--ink);font-weight:600}
-.pin.listing text{font-size:10.5px;font-weight:700;fill:#7a5a13}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-soft)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.dotleg{width:13px;height:13px;border-radius:50%;display:inline-block}
-
-.guide{display:flex;flex-direction:column;gap:16px}
-.gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:230px 1fr}
-.gcard .gbanner{position:relative;min-height:200px}
-.gcard .gbanner svg{width:100%;height:100%;display:block;position:absolute;inset:0}
-.gcard .gscore{position:absolute;left:10px;top:10px;z-index:2}
-.gbody{padding:16px 18px}
-.gcard h3{font-size:20px}
-.gmeta{font-size:13px;color:var(--ink-soft);margin:3px 0 8px;display:flex;gap:12px;flex-wrap:wrap}
-.proscons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.pc h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
-.pc ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
-.pc.pros h4{color:var(--good)} .pc.cons h4{color:var(--bad)}
-.reviewq{font-style:italic;color:var(--ink-soft);font-size:13px;border-left:3px solid var(--wood-soft);padding:6px 10px;margin-top:10px;background:var(--surface2);border-radius:0 8px 8px 0}
-@media(max-width:640px){.proscons{grid-template-columns:1fr}.gcard{grid-template-columns:1fr}.gcard .gbanner{min-height:150px}}
-
-.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;max-width:820px}
-.prose h3{font-size:18px;margin:18px 0 6px}
-.prose h3:first-child{margin-top:0}
-.prose p{font-size:14.5px;margin:8px 0}
-.rubric{display:flex;flex-direction:column;gap:8px;margin:10px 0}
-.rubric .row{display:flex;align-items:center;gap:10px}
-.rubric .bar{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--sage),var(--sage-deep))}
-.rubric .rl{flex:0 0 185px;font-size:13px}
-.rubric .rn{font-size:12px;color:var(--ink-soft)}
-
-.sitelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.site{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 14px}
-.site h4{font-size:15px;display:flex;align-items:center;gap:8px}
-.site.prime{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,168,76,.18),var(--shadow)}
-.site .u{font-size:12px;margin:4px 0 6px;word-break:break-all}
-.site .note{font-size:12.5px;color:var(--ink)}
-.site .freq{font-size:11px;color:var(--wood);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
-
-.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:18px}
-.tl{position:relative}
-.tl::before{content:"";position:absolute;left:-25px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--sage);border:2px solid var(--surface);box-shadow:0 0 0 2px var(--sage)}
-.tl .d{font-size:12px;color:var(--wood);font-weight:700;letter-spacing:.04em}
-.tl h4{font-size:15.5px;margin:2px 0 4px}
-.tl p{font-size:13.5px;color:var(--ink);margin:0}
-
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft);font-size:12.5px;text-align:center}
-.empty{text-align:center;color:var(--ink-soft);padding:50px 20px;font-size:14px}
-.heart{color:var(--wood)}
-@media(max-width:640px){.brandtxt h1{font-size:24px}.meta-pill{display:none}}
+:root{--encre:#111;--gris:#6b6b6b;--gris2:#9a9a9a;--pale:#ededed;--fond:#fafaf8;--blanc:#fff;--accent:#a8322a;--accent-pale:#f4e3e0;--ok:#2f5d3a;
+ --f:"Overpass",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fond);color:var(--encre);font-family:var(--f);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 6px;border-bottom:1px solid var(--pale);background:var(--blanc)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0}
+.sub{color:var(--gris);font-size:14px;margin-top:2px}
+.upd{font-size:12.5px;color:var(--gris);text-align:right}
+nav{display:flex;gap:22px;margin-top:16px}
+nav button{background:none;border:0;padding:8px 0;font:inherit;font-weight:600;color:var(--gris);cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--encre);border-color:var(--encre)}
+.view{display:none;padding:22px 0 40px}.view.on{display:block}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
+.panel{background:var(--blanc);border:1px solid var(--pale);border-radius:6px;padding:16px 18px;margin-bottom:18px}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.presets button,.btn{font:inherit;font-size:12.5px;border:1px solid var(--pale);background:var(--blanc);border-radius:4px;padding:3px 10px;cursor:pointer;color:var(--encre)}
+.presets button.on{background:var(--encre);color:#fff;border-color:var(--encre)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:4px 22px}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;padding:4px 0}
+.sl label{font-size:13.5px;font-weight:600}
+.sl .w{font-size:12px;color:var(--gris);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--encre);margin:2px 0 0}
+.sl .d{grid-column:1/3;font-size:11.5px;color:var(--gris);line-height:1.25}
+.sl.req label::after{content:" · exigé ≥ 60";color:var(--accent);font-weight:600;font-size:11px}
+.sl label{cursor:pointer}
+.hint{font-size:12px;color:var(--gris);margin-top:8px}
+#dist{width:100%;height:auto;display:block;margin-top:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px;font-size:13.5px}
+.toolbar select{font:inherit;font-size:13.5px;border:1px solid var(--pale);background:var(--blanc);padding:4px 6px;border-radius:4px}
+.toolbar label{display:flex;gap:6px;align-items:center;color:var(--gris)}
+.count{color:var(--gris);font-size:13px;margin-left:auto}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--blanc);border:1px solid var(--pale);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card.b5{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card.rej{opacity:.45}.card.sold{opacity:.6}
+.ph{position:relative;display:block;height:190px;background:var(--pale);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .noph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--gris2);font-size:13px}
+.price{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.82);color:#fff;font-weight:700;font-size:17px;padding:3px 9px;border-radius:3px}
+.price s{font-weight:400;font-size:13px;opacity:.7;margin-right:6px}
+.flag{position:absolute;right:10px;top:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}
+.flag.n{background:var(--encre)}
+.body{padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.top h3{font-size:16px;line-height:1.25;margin:0;font-weight:700}
+.meta{font-size:12.5px;color:var(--gris);margin-top:3px}
+.meta b{color:var(--encre);font-weight:600}
+.pat{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+.sc{width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--pale);font-weight:800;font-size:20px;line-height:1}
+.scw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px}.bl{font-size:10.5px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em;text-align:center}.bl.b5{color:var(--accent)}.bl.b4{color:var(--encre)}
+.sc.b0{border-color:#e6e6e6}.sc.b1{border-color:#cfcfcf}.sc.b2{border-color:#a9a9a9}.sc.b3{border-color:#6b6b6b}.sc.b4{border-color:#111}.sc.b5{border-color:var(--accent);background:var(--accent);color:#fff}
+.mult{font-size:12.5px;color:var(--accent);font-weight:600}
+.drop{font-size:12.5px;border-left:3px solid var(--encre);padding:1px 0 1px 8px}
+.inds{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:2px}
+.ind{display:grid;grid-template-columns:86px 1fr 22px;gap:6px;align-items:center;font-size:11.5px}
+.ind .n{color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ind .bar{height:5px;background:var(--pale);border-radius:3px;overflow:hidden}
+.ind .bar i{display:block;height:100%;background:var(--gris2)}
+.ind.hi .bar i{background:var(--encre)}.ind.lo .n{color:var(--gris2)}
+.ind .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--gris)}
+.ind.w0{opacity:.35}
+details{font-size:13px;border-top:1px solid var(--pale);padding-top:6px}
+summary{cursor:pointer;color:var(--gris);font-size:12.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";font-weight:700}
+details[open] summary::before{content:"－ "}
+.why{margin:8px 0}
+.why b{font-weight:700}
+.reasons{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;margin:8px 0;color:var(--gris)}
+.reasons span:nth-child(odd){color:var(--encre);font-weight:600}
+.warn{margin:6px 0 0;padding-left:16px;color:#5a3a35;font-size:12.5px}
+.warn li{margin:2px 0}
+.src{font-size:12px;color:var(--gris);margin-top:8px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px}
+.ctl button{font:inherit;font-size:12px;border:1px solid var(--pale);background:var(--blanc);border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--gris)}
+.ctl button.on{color:var(--encre);border-color:var(--encre);font-weight:700}
+.ctl .fav.on{color:var(--accent);border-color:var(--accent)}
+.ctl a{font-size:12px;margin-left:auto;font-weight:600;text-decoration:none;border-bottom:1px solid var(--encre)}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--pale);border-radius:4px;padding:6px;min-height:60px}
+.empty{color:var(--gris);padding:40px 0;text-align:center}
+.prose{max-width:760px}.prose h3{font-size:17px;margin:22px 0 6px}.prose p,.prose li{font-size:14.5px}
+table.t{border-collapse:collapse;font-size:13px;width:100%;max-width:760px}
+table.t td,table.t th{border-bottom:1px solid var(--pale);padding:5px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.jr{max-width:760px;border-left:2px solid var(--pale);padding-left:16px;margin-bottom:18px}
+.jr .d{font-size:12px;color:var(--gris);font-weight:700;letter-spacing:.04em}.jr h4{margin:2px 0 4px;font-size:15.5px}.jr p{margin:0;font-size:13.5px}
+footer{border-top:1px solid var(--pale);padding:18px 0 40px;font-size:12.5px;color:var(--gris)}
+footer .btn{margin-right:6px}
+@media(max-width:640px){h1{font-size:24px}.inds{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.ind{grid-template-columns:100px 1fr 22px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD6"/><stop offset="1" stop-color="#F6EFE0"/></linearGradient>
-  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AECDD4"/><stop offset="1" stop-color="#6E9CB0"/></linearGradient>
-</defs></svg>
-
-<header class="top">
-  <div class="wrap top-row">
-    <div aria-hidden="true">
-      <svg width="56" height="56" viewBox="0 0 64 64">
-        <ellipse cx="32" cy="58" rx="16" ry="3" fill="#E7DECB"/>
-        <path d="M20 30c0-9 6-15 13-15 8 0 14 6 14 15 0 11-7 19-14 19s-13-7-13-19z" fill="#F4EEE1" stroke="#5E7256" stroke-width="1.4"/>
-        <path d="M20 30c0-9 6-15 13-15 3 0 6 1 8 3-3-1-7 0-10 3-4 4-5 9-5 14 0 7 3 13 7 16-7-1-13-9-13-21z" fill="#5E7256" opacity=".9"/>
-        <circle cx="33" cy="22" r="9" fill="#33352E"/>
-        <path d="M24 30c2 3 6 5 9 5s7-2 9-5c-1 5-5 8-9 8s-8-3-9-8z" fill="#fff"/>
-        <circle cx="33" cy="24" r="2.3" fill="#fff"/>
-        <path d="M44 26l7-2-6 5z" fill="#C9A84C"/>
-        <path d="M19 33c-4 1-7 4-8 7 4-1 7-2 9-4z" fill="#B5764B"/>
-      </svg>
-    </div>
-    <div class="brandtxt">
-      <h1>Agent Roulotte</h1>
-      <div class="sub">Notre chasse à la <b>roulotte/maison mobile déjà installée sur son terrain de camping</b> (terrain inclus), à ≤ 1 h 30 de Québec. Le prix d'abord. Mis à jour les lundis et jeudis.</div>
-    </div>
-    <div class="meta-pill">Dernière mise à jour<br><b id="lastUpd">20 juillet 2026</b></div>
+<header><div class="wrap">
+  <div class="hrow">
+    <div><h1>Agent Chalet</h1><div class="sub">Un cocon à moins de 1 h 30 de Québec, pour s’évader souvent. Un seul score, pondéré par vous.</div></div>
+    <div class="upd">Mis à jour le <b id="lastUpd"></b><br><span id="nbAct"></span></div>
   </div>
-</header>
-
-<nav class="tabs">
-  <div class="wrap tabs-inner">
-    <button class="tab active" data-view="palmares"><span class="ic">🏆</span>Palmarès des annonces</button>
-    <button class="tab" data-view="carte"><span class="ic">🗺️</span>Carte</button>
-    <button class="tab" data-view="secteurs"><span class="ic">🌲</span>Campings (l'atout)</button>
-    <button class="tab" data-view="methodo"><span class="ic">🧭</span>Méthodologie</button>
-    <button class="tab" data-view="sites"><span class="ic">🔎</span>Sites surveillés</button>
-    <button class="tab" data-view="journal"><span class="ic">📔</span>Journal</button>
-  </div>
-</nav>
-
+  <nav><button class="on" data-v="annonces">Annonces</button><button data-v="journal">Journal</button><button data-v="methode">Méthode et sources</button></nav>
+</div></header>
 <main class="wrap">
-
-  <section class="view active" id="palmares">
-    <div class="section-h"><span class="eyebrow">Le classement</span><h2>Les coups de cœur de Patricia 💗 d’abord — chalets et roulottes sur terrain</h2></div>
-    <p class="lead">Le focus du site : des <b>roulottes (ou maisons mobiles) déjà posées sur leur emplacement de camping</b>, terrain inclus — le genre qu'on utilise juste pour être là. Prix bien en vue, photo réelle quand disponible, et le camping comme caractéristique. ♥, note ★, commentaires, rejets et statut « vendu » sont sauvegardés sur votre appareil. Les annonces vendues restent visibles (repère de ce qui part vite) mais grisées et descendues au bas — cochez « Masquer les vendus » pour les cacher.</p>
-    <div class="note-banner">🏕️ <b>Seulement du « sur-terrain »</b> : des roulottes vendues avec leur site (souvent la saison payée), pas à remorquer. 📷 Les vraies photos s'affichent à l'ouverture du fichier dans un navigateur. <br>⚠️ <b>Le gros du volume frais est sur Facebook Marketplace, les groupes Facebook et Kijiji</b> — qui exigent un navigateur connecté. Une fois Chrome branché (puis « Run now » sur la tâche), l'agent y récoltera bien plus d'annonces que les quelques sites lisibles en direct.</div>
-
-    <div id="patHero"></div>
-    <div class="stats" id="stats"></div>
-
-    <div class="toolbar">
-      <div class="fld"><label>Type</label>
-        <select id="fType">
-          <option value="">Tous</option>
-          <option value="chalet">🏡 Chalet</option>
-          <option value="roulotte">🚐 Roulotte sur terrain</option>
-          <option value="veille">🔭 Veille</option>
-          <option value="ref">💲 Référence de prix</option>
-        </select>
-      </div>
-      <div class="fld"><label>Trier par</label>
-        <select id="fSort">
-          <option value="patricia" selected>💗 Coup de cœur Patricia</option>
-          <option value="hot">🔥 Aubaines d’abord</option>
-          <option value="drops">📉 Baisses de prix</option>
-          <option value="score">Score de l'agent</option>
-          <option value="rating">Ma note ★</option>
-          <option value="priceAsc">Prix ↑</option>
-          <option value="priceDesc">Prix ↓</option>
-          <option value="recent">Plus récent</option>
-        </select>
-      </div>
-      <div class="fld"><label>Prix max</label>
-        <select id="fMax">
-          <option value="">Aucun</option>
-          <option value="30000">30 000 $</option>
-          <option value="35000">35 000 $</option>
-          <option value="50000">50 000 $</option>
-          <option value="80000">80 000 $</option>
-          <option value="400000">400 000 $ (chalet)</option>
-        </select>
-      </div>
-      <div class="chkrow">
-        <label class="chk"><input type="checkbox" id="fFav">Favoris ♥</label>
-        <label class="chk"><input type="checkbox" id="fRej">Afficher rejetés</label>
-        <label class="chk"><input type="checkbox" id="fHideSold" checked>Masquer les vendus</label>
-        <label class="chk"><input type="checkbox" id="fRadius" checked>Rayon ≤1 h 30</label>
-        <button class="btn ghost" id="btnExport" title="Sauvegarder vos ♥, notes et commentaires">⬇︎ Exporter</button>
-        <button class="btn ghost" id="btnImport">⬆︎ Importer</button>
-        <input type="file" id="fileImport" accept="application/json" hidden>
-      </div>
-    </div>
-
-    <div class="grid" id="cards"></div>
-  </section>
-
-  <section class="view" id="carte">
-    <div class="section-h"><span class="eyebrow">Le territoire</span><h2>Où se trouvent les annonces</h2></div>
-    <p class="lead">Anneaux ≈ 30 min / 1 h / 1 h 30 depuis Québec. Pastilles <b style="color:#b5944a">dorées</b> = roulottes sur terrain confirmées; vertes = secteurs de camping. Cliquez pour ouvrir.</p>
-    <div class="mapcard">
-      <svg class="map" viewBox="0 0 820 560" id="svgmap" role="img" aria-label="Carte de la région de Québec">
-        <defs><radialGradient id="land" cx="42%" cy="40%" r="75%"><stop offset="0" stop-color="#F2EEDF"/><stop offset="1" stop-color="#E8E1CD"/></radialGradient></defs>
-        <rect x="0" y="0" width="820" height="560" fill="url(#land)"/>
-        <polygon points="80,560 250,560 740,150 820,200 820,300 360,560" fill="url(#waterGrad)" opacity=".85"/>
-        <polygon points="80,560 250,560 740,150 760,160 290,560" fill="#fff" opacity=".10"/>
-        <text x="660" y="300" fill="#3F7186" font-size="13" font-style="italic" transform="rotate(-31 660 300)" opacity=".85">Fleuve Saint-Laurent</text>
-        <g fill="none" stroke="#8FA383" stroke-dasharray="5 6" opacity=".55"><ellipse cx="430" cy="330" rx="92" ry="74"/><ellipse cx="430" cy="330" rx="172" ry="134"/><ellipse cx="430" cy="330" rx="252" ry="194"/></g>
-        <text x="430" y="262" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">30 min</text>
-        <text x="430" y="202" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">1 h</text>
-        <text x="430" y="142" text-anchor="middle" fill="#5E7256" font-size="10" opacity=".8">1 h 30</text>
-        <g fill="#5E7256" opacity=".32"><path d="M150 470l9 16h-18z"/><path d="M150 460l7 13h-14z"/><path d="M690 120l9 16h-18z"/><path d="M690 110l7 13h-14z"/></g>
-        <g class="pin"><circle class="dot" cx="430" cy="330" r="9" fill="#33352E"/><circle cx="430" cy="330" r="3.4" fill="#fff"/><text x="430" y="354" text-anchor="middle" font-weight="700">Ville de Québec</text></g>
-        <g id="pinsSectors"></g>
-        <g id="pinsListings"></g>
-      </svg>
-      <div class="legend">
-        <span><i class="dotleg" style="background:#C9A84C"></i>Roulotte sur terrain</span>
-        <span><i class="dotleg" style="background:#5E7256"></i>Secteur de camping</span>
-        <span><i class="dotleg" style="background:#33352E"></i>Québec (repère)</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="view" id="secteurs">
-    <div class="section-h"><span class="eyebrow">L'atout, pas le but</span><h2>Les campings — où trouver des roulottes sur terrain</h2></div>
-    <p class="lead">Une roulotte vaut surtout par son prix et son état — mais le camping où elle est posée change tout le plaisir : feux, BBQ, nature, intimité, piscine/canoë, activités pour les filles. Pour chaque secteur : mon évaluation, des avis réels, et un lien pour <b>voir les roulottes à vendre sur place</b>.</p>
-    <div class="guide" id="guide"></div>
-  </section>
-
-  <section class="view" id="methodo">
-    <div class="section-h"><span class="eyebrow">Comment je travaille</span><h2>Méthodologie</h2></div>
-    <div class="prose">
-      <h3>L'unité d'analyse : la roulotte sur son terrain</h3>
-      <p>Le focus — presque l'unique but du site — c'est la <b>roulotte ou maison mobile déjà installée sur un emplacement de camping</b>, vendue avec son terrain (souvent avec la saison payée). Pas de roulottes voyageables à remorquer. Chaque fiche met le <b>prix en vedette</b>, une <b>photo réelle</b> quand elle existe, puis le camping comme caractéristique.</p>
-      <h3>Le rythme</h3>
-      <p>Je scrute les sources <b>tous les lundis et jeudis matin</b>. Je garde le palmarès et vos notes, j'ajoute les nouveautés sur-terrain, je les analyse et j'écris pourquoi. Le <b>Journal</b> résume chaque passage.</p>
-      <h3>Le rayon &amp; le budget</h3>
-      <p>≤ 1 h 30 de Québec (Côte-de-Beaupré, Île d'Orléans, Portneuf, St-Raymond, Stoneham/Lac-Beauport, rive-sud, nord de la Mauricie, entrée de Charlevoix). Roulotte sur terrain ≈ 30–35 k$. <b>Chalet jusqu'à 400 k$</b> — si je vois un vrai <b>steal</b> exceptionnel qui dépasse un peu, je le signale avec mon analyse. Les annonces hors rayon servent de <b>référence de prix</b> et sont marquées.</p>
-      <h3>💗 Le coup de cœur de Patricia (en tout premier)</h3>
-      <p>Le rêve de Patricia : <b>faire de la raquette l’hiver</b>, <b>manger une fondue au fromage devant un feu de foyer</b>, <b>faire du canot l’été</b>, <b>marcher dans les feuilles l’automne</b> et <b>cueillir des champignons au printemps</b> — à <b>bon prix</b>, avec <b>de la place pour la famille</b>. Chaque fiche reçoit un pointage « Rêve de Patricia » (/100), pondéré selon ce qui compte le plus pour elle : <b>4 saisons et raquette l’hiver 30</b> (habitable l’hiver, accès en auto, sentiers), <b>place pour inviter la famille 20</b> (3 chambres, lits superposés, ou 2 chambres plus mezzanine ou sous-sol), <b>feu de foyer 20</b> (foyer ou poêle à bois intérieur), <b>bon prix 15</b> (sous la médiane, baisse, aubaine 🔥), <b>canot 10</b> (un plus : lac, rivière, quai) et <b>forêt 5</b> (terrain boisé, sentiers); une annonce hors budget perd 10 points. Comme le 4 saisons est sa condition n° 1, <b>un chalet 3 saisons ou sans accès en auto l’hiver est plafonné à 40</b> : il n’a pas de contour rose et ne peut pas être le coup de cœur. À <b>65 et plus</b>, la fiche a un <b>contour rose 💗</b>; la meilleure est affichée tout en haut, et le palmarès est <b>trié par défaut selon ce pointage</b> (les fiches roses d’abord). Les autres tris (🔥 aubaines, 📉 baisses de prix, score, prix, récent) restent dans le menu.</p>
-      <h3>🔥 L’indice aubaine</h3>
-      <p>Le palmarès met d’abord les annonces <b>du type qui part vite</b>. L’indice (/100) additionne : la <b>valeur</b> (de combien le prix est sous la médiane des annonces du même type dans le rayon, jusqu’à 40 pts), une <b>baisse de prix</b> (jusqu’à 25 pts), la <b>fraîcheur</b> (15 pts la première semaine, 8 la deuxième) et un <b>profil « part vite »</b> appris des annonces vendues (jusqu’à 20 pts). Une annonce faible (score de l’agent sous 60) voit son indice coupé de moitié. La valeur est <b>ajustée à la qualité</b> (prix relatif divisé par le score relatif : une roulotte pas chère mais faible n’est pas une aubaine), et une annonce de plus de 2 mois qui n’a pas été revérifiée voit son indice coupé de moitié. À 50 et plus : <b>🔥 Aubaine</b>.</p>
-      <p><b>Comment il apprend.</b> Chaque annonce vendue ou retirée est gardée dans une petite mémoire (même après son retrait du palmarès) avec son nombre de jours sur le marché. Le site calcule quels profils (type, gamme de prix, bord de l’eau ou non, 4 saisons ou non) partent en moins de 30 jours plus souvent que la moyenne, et donne des points aux annonces actives qui leur ressemblent. Tant qu’il y a moins de 3 ventes par profil, ce volet reste neutre (10/20) : l’indice s’améliore à chaque passage, à mesure que l’agent vérifie les liens deux fois par semaine.</p>
-      <h3>La grille de pointage (/100)</h3>
-      <div class="rubric" id="rubric"></div>
-      <h3>Le filon principal</h3>
-      <p>Les meilleures roulottes sur-terrain ne sont pas sur les grands portails : ce sont les <b>listes de reventes internes des campings</b> (page « petites annonces » ou PDF — terrain et saison souvent inclus), les annonces « sur terrain de camping » de vehicule-recreatif / TrouveTonVR, les <b>groupes Facebook</b> de chaque camping, et le babillard du bureau d'accueil. Je fouille ces filons en priorité.</p>
-      <h3>Les photos</h3>
-      <p>Le panneau Cowork bloque les images externes pour des raisons de sécurité. J'ajoute donc, pour chaque annonce, la <b>vraie photo</b> via un lien d'image : elle s'affiche quand vous ouvrez le fichier <code>agent-roulotte.html</code> dans un navigateur (Chrome, Safari). Dans le panneau Cowork, une <b>illustration au style maison</b> prend le relais. Le bouton « Voir l'annonce & photos » ouvre toujours toutes les photos d'origine.</p>
-      <h3>Vos données</h3>
-      <p>Vos <span class="heart">♥</span>, notes ★ et commentaires sont stockés <b>localement</b> et reliés à chaque fiche par un identifiant stable : ils survivent aux mises à jour. <b>Exporter</b> crée un <code>.json</code> que Patricia ou vous pouvez réimporter ailleurs.</p>
-    </div>
-  </section>
-
-  <section class="view" id="sites">
-    <div class="section-h"><span class="eyebrow">Transparence</span><h2>Les sites que je vérifie</h2></div>
-    <p class="lead">Les sources passées au peigne fin chaque lundi et jeudi. Les <b style="color:#b5944a">encadrées en or</b> sont mes filons « sur-terrain » les plus fiables.</p>
-    <div class="sitelist" id="sitelist"></div>
-  </section>
-
-  <section class="view" id="journal">
-    <div class="section-h"><span class="eyebrow">L'historique</span><h2>Journal des mises à jour</h2></div>
-    <p class="lead">Ce que j'ai trouvé, passage par passage — et le pourquoi.</p>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
+<section class="view on" id="annonces">
+  <div class="panel">
+    <div class="panel-h"><h2>Nos critères — poids</h2>
+      <div class="presets"><button data-p="egal">Égal</button> <button data-p="patricia">Patricia</button> <button data-p="yannick">Yannick</button></div></div>
+    <div class="sliders" id="sliders"></div>
+    <div class="hint">Cliquez sur le nom d’un critère pour l’exiger (≥ 60). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible) en proportion du poids « Hiver ».</div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><h2>Distribution des scores</h2><span class="hint" id="distNote" style="margin:0"></span></div>
+    <svg id="dist" viewBox="0 0 1000 200" role="img" aria-label="Distribution des scores"></svg>
+  </div>
+  <div class="toolbar">
+    <label>Type <select id="fKind"><option value="chalet">Chalets</option><option value="roulotte">Roulottes sur terrain</option><option value="">Tous</option></select></label>
+    <label>Trier <select id="fSort"><option value="score">Score</option><option value="price">Prix ↑</option><option value="new">Nouveautés</option><option value="drop">Baisses de prix</option></select></label>
+    <label>Prix max <select id="fMax"><option value="">—</option><option>250000</option><option>300000</option><option>350000</option><option>400000</option></select></label>
+    <label><input type="checkbox" id="fFav"> Favoris</label>
+    <label><input type="checkbox" id="fRej"> Rejetés</label>
+    <label><input type="checkbox" id="fSold"> Vendus</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+<section class="view" id="journal"><h2>Journal des passages</h2><div id="jr"></div></section>
+<section class="view" id="methode"><div id="meth"></div></section>
 </main>
-
-<footer class="wrap">
-  Fait avec soin pour Yannick, Patricia &amp; les filles 🐦 — une roulotte sur son terrain, à nous.<br>
-  <span style="opacity:.7">Données vérifiées le 20 août 2026. Les annonces de tiers changent ou se vendent — confirmez auprès du vendeur, validez les frais de terrain annuels, et faites inspecter avant d'acheter.</span>
-</footer>
-
+<footer><div class="wrap">
+  <button class="btn" id="btnExport">Exporter nos notes</button><button class="btn" id="btnImport">Importer</button><input type="file" id="fileImport" accept="application/json" hidden>
+  <div style="margin-top:8px">Les annonces changent ou se vendent : confirmer auprès du vendeur et faire inspecter avant d’acheter. Les temps de route marqués « à valider » sont des estimations.</div>
+</div></footer>
 <script>
-/* ====================================================================
-   DONNÉES — mises à jour par l'agent (lun & jeu). Bornes à NE PAS renommer.
-   ==================================================================== */
-const LAST_UPDATED = "28 novembre 2026";
+
+/* DONNÉES — mises à jour par l'agent (lun & jeu). Bornes à NE PAS renommer. */
+const LAST_UPDATED = "30 novembre 2026";
 
 /* === DATA:LISTINGS START === */
 const LISTINGS = [
   {
-    id:"centris-maison-2149royale-stferreol-10051357", listed:"2026-11-26", kind:"chalet", terrainInclus:true,
+    id:"centris-maison-2149royale-stferreol-10051357", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"vue",ch:3,extra:true,sqft:1464,terrain:15936,voisins:"mitoyen",bruit:true,sports:"pied",eval:381000,etat:"moyen"}, listed:"2026-11-26", kind:"chalet", terrainInclus:true,
     title:"Jumelé 3 chambres avec foyer au bois et vue sur le fleuve, à 4 min du Mont-Sainte-Anne — 2149, avenue Royale, Saint-Ferréol-les-Neiges", year:1972, length:"1 464 pi² · terrain 15 936 pi²", sleeps:"3 chambres",
     price:300000, priceLabel:"300 000 $", setting:"foret", score:82, inRadius:true, fourSeason:true,
     region:"Côte-de-Beaupré (Saint-Ferréol-les-Neiges)", photo:"photos/centris-maison-2149royale-stferreol-10051357.jpg",
@@ -415,7 +161,7 @@ const LISTINGS = [
     source:"Centris — Nº 10051357", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-lacjeannot-armagh-9153879", listed:"2026-08-09", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-lacjeannot-armagh-9153879", crit:{saison:"4s",hiver:"auto",foyer:0.5,feuExt:1,eau:"bord",ch:2,extra:true,terrain:37152,voisins:"peu",sports:"moyen",eval:168900,etat:"moyen",atelier:true}, listed:"2026-08-09", kind:"chalet", terrainInclus:true,
     title:"Maison-chalet avec vue sur le lac Jeannot, bordée par la rivière, poêle, sous-sol et garage — 6, rue Thibault, Armagh", year:null, length:"terrain 37 152 pi²", sleeps:"2 ch. + boudoir",
     price:274900, priceLabel:"274 900 $", setting:"lac", score:78, inRadius:true, fourSeason:true,
     region:"Bellechasse (Armagh)", photo:"photos/centris-chalet-lacjeannot-armagh-9153879.jpg",
@@ -429,7 +175,7 @@ const LISTINGS = [
     source:"Centris — Nº 9153879", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-falaisedelamaree-lotbiniere-26708059", listed:"2026-08-18", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-falaisedelamaree-lotbiniere-26708059", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"acces",ch:2,terrain:20209,voisins:"peu",sports:"loin",eval:175200,etat:"bon"}, listed:"2026-08-18", kind:"chalet", terrainInclus:true,
     title:"Plain-pied isolé 4 saisons avec vue et accès au fleuve, poêle au bois, terrain boisé — 38, rue Falaise-de-la-Marée, Lotbinière", year:1970, length:"terrain 20 209 pi²", sleeps:"2 chambres",
     price:249000, priceLabel:"249 000 $", setting:"fleuve", score:76, inRadius:true, fourSeason:true,
     region:"Lotbinière (rive-sud)", photo:"photos/centris-chalet-falaisedelamaree-lotbiniere-26708059.jpg",
@@ -443,7 +189,7 @@ const LISTINGS = [
     source:"Centris — Nº 26708059", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-lacapaul-capstignace-15096483", listed:"2026-11-11", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-lacapaul-capstignace-15096483", crit:{saison:"?",hiver:"?",foyer:1,feuExt:1,eau:"bord-nav",ch:2,terrain:196420,voisins:"peu",sports:"site",eval:198100,etat:"bon",atelier:true}, listed:"2026-11-11", kind:"chalet", terrainInclus:true,
     title:"Chalet impeccable au bord du Lac à Paul, plan d’eau navigable, poêle au bois, 4,5 acres — 459, Lac à Paul, Cap-Saint-Ignace", year:1985, length:"terrain 196 420 pi²", sleeps:"2 chambres",
     price:259900, priceLabel:"259 900 $", setting:"lac", score:72, inRadius:true, fourSeason:null,
     region:"Montmagny (Cap-Saint-Ignace)", photo:"photos/centris-chalet-lacapaul-capstignace-15096483.jpg",
@@ -457,7 +203,7 @@ const LISTINGS = [
     source:"Centris — Nº 15096483", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-grandepointe-stegenevievedebatiscan-11843030", listed:"2026-09-21", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-grandepointe-stegenevievedebatiscan-11843030", crit:{saison:"4s",hiver:"auto",foyer:0,feuExt:1,eau:"bord",ch:3,sqft:1178,terrain:35749,voisins:"peu",sports:"loin",eval:201900,etat:"bon",atelier:true}, listed:"2026-09-21", kind:"chalet", terrainInclus:true,
     title:"Maison-chalet de 1992 au bord de la rivière Batiscan, 3 chambres, garage, face à un boisé — 265, route de la Grande-Pointe, Sainte-Geneviève-de-Batiscan", year:1992, length:"1 178 pi² · terrain 35 749 pi²", sleeps:"3 chambres",
     price:295000, priceLabel:"295 000 $", setting:"lac", score:72, inRadius:true, fourSeason:true,
     region:"Mauricie (Sainte-Geneviève-de-Batiscan)", photo:"photos/centris-chalet-grandepointe-stegenevievedebatiscan-11843030.jpg",
@@ -471,7 +217,7 @@ const LISTINGS = [
     source:"Centris — Nº 11843030", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-7erang-stleondestandon-17531476", listed:"2026-10-12", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-7erang-stleondestandon-17531476", crit:{saison:"4s?",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:2,terrain:55780,voisins:"aucun",sports:"proche",eval:79100,etat:"moyen"}, listed:"2026-10-12", kind:"chalet", terrainInclus:true,
     title:"Chalet 4 saisons au calme, foyer et poêle au bois, loué l’été (10 000 à 22 000 $) — 58, 7e Rang, Saint-Léon-de-Standon", year:1979, length:"terrain 55 780 pi²", sleeps:"2 chambres",
     price:184900, priceLabel:"184 900 $", setting:"foret", score:68, inRadius:true, fourSeason:true,
     region:"Bellechasse (Saint-Léon-de-Standon)", photo:"photos/centris-chalet-7erang-stleondestandon-17531476.jpg",
@@ -485,7 +231,7 @@ const LISTINGS = [
     source:"Centris — Nº 17531476", date:"2026-11-29"
   },
   {
-    id:"centris-chalet-29eav-stprosper-11365551", listed:"2026-09-01", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-29eav-stprosper-11365551", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"vue",ch:3,terrain:173530,voisins:"peu",sports:"loin",eval:116300,etat:"moyen"}, listed:"2026-09-01", kind:"chalet", terrainInclus:true,
     title:"Chalet accessible à l’année face à une rivière, 3 chambres, poêle à bois, vendu meublé, 4 acres — 5115, 29e Avenue, Saint-Prosper", year:1981, length:"terrain 173 530 pi²", sleeps:"3 chambres",
     price:195000, priceLabel:"195 000 $", setting:"foret", score:68, inRadius:true, fourSeason:true,
     region:"Etchemins (Saint-Prosper)", photo:"photos/centris-chalet-29eav-stprosper-11365551.jpg",
@@ -499,7 +245,7 @@ const LISTINGS = [
     source:"Centris — Nº 11365551", date:"2026-11-29"
   },
   {
-    id:"centris-17470142-chalet-1126-rangsaguenay-straymond", patricia:true, listed:"2026-07-16", kind:"chalet", terrainInclus:true,
+    id:"centris-17470142-chalet-1126-rangsaguenay-straymond", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"proche",ch:2,sqft:1176,terrain:21635,voisins:"peu",sports:"pied",eval:181500,etat:"moyen"}, patricia:true, listed:"2026-07-16", kind:"chalet", terrainInclus:true,
     title:"Chalet 1979 au cœur de la Vallée Bras-du-Nord, foyer ET poêle à bois — 1126, rang Saguenay, Saint-Raymond", year:1979, length:"1 176 pi²", sleeps:"2 chambres",
     price:274900, priceLabel:"274 900 $", setting:"foret", score:73, inRadius:true, fourSeason:true,
     region:"Portneuf (Saint-Raymond)", photo:"photos/centris-17470142-chalet-1126-rangsaguenay-straymond.jpg",
@@ -513,7 +259,7 @@ const LISTINGS = [
     source:"Centris (Via Capitale Sélect)", date:"2026-11-28"
   },
   {
-    id:"centris-15674375-chalet-295-domainealouette-stechristine", listed:"2026-09-24", kind:"chalet", terrainInclus:true,
+    id:"centris-15674375-chalet-295-domainealouette-stechristine", crit:{saison:"4s",hiver:"auto",foyer:0.5,feuExt:1,eau:"non",ch:3,terrain:71275,voisins:"peu",sports:"proche",etat:"bon"}, listed:"2026-09-24", kind:"chalet", terrainInclus:true,
     title:"Chalet 2005 à 3 CHAMBRES, plafond cathédrale, terrain de 71 000 pi² — 295, 1re rue du Domaine-Alouette, Sainte-Christine-d’Auvergne", year:2005, length:null, sleeps:"3 chambres",
     price:284000, priceLabel:"284 000 $", setting:"foret", score:72, inRadius:true, fourSeason:true,
     region:"Portneuf (Sainte-Christine-d’Auvergne)", photo:"photos/centris-15674375-chalet-295-domainealouette-stechristine.jpg",
@@ -527,7 +273,7 @@ const LISTINGS = [
     source:"Centris (courtier)", date:"2026-11-28"
   },
   {
-    id:"centris-10956659-domaine-13acres-lac-sttitedescaps-279k", listed:"2026-06-23", kind:"chalet", terrainInclus:true,
+    id:"centris-10956659-domaine-13acres-lac-sttitedescaps-279k", crit:{saison:"3s",hiver:"non",foyer:1,feuExt:1,eau:"bord-nav",ch:1,extra:true,terrain:562586,voisins:"aucun",sports:"proche",eval:168200,etat:"projet"}, listed:"2026-06-23", kind:"chalet", terrainInclus:true,
     title:"Petit chalet sur un domaine de 13 acres avec PETIT LAC, ruisseau et sentiers — 758-21, boul. 138, Saint-Tite-des-Caps", year:1992, length:null, sleeps:"1 chambre + étage",
     price:279900, priceLabel:"279 900 $", setting:"lac", score:70, inRadius:true, fourSeason:false,
     region:"Côte-de-Beaupré (Saint-Tite-des-Caps)", photo:"photos/centris-10956659-domaine-13acres-lac-sttitedescaps-279k.jpg",
@@ -541,7 +287,7 @@ const LISTINGS = [
     source:"Centris (courtier)", date:"2026-11-28"
   },
   {
-    id:"centris-24802601-chalet-talayarde-zecbatiscan-297k", listed:"2026-09-25", kind:"chalet", terrainInclus:false,
+    id:"centris-24802601-chalet-talayarde-zecbatiscan-297k", crit:{saison:"?",hiver:"?",foyer:1,feuExt:1,eau:"vue",ch:1,extra:true,terrain:38750,voisins:"aucun",sports:"site",etat:"moyen",atelier:true}, listed:"2026-09-25", kind:"chalet", terrainInclus:false,
     title:"Chalet en bois avec vue sur la rivière Talayarde, Zec Batiscan-Neilson — garage et grande terrasse (Saint-Raymond)", year:1976, length:null, sleeps:"1 chambre + aire de couchage",
     price:297000, priceLabel:"297 000 $", setting:"foret", score:67, inRadius:true, fourSeason:null,
     region:"Portneuf (Zec Batiscan-Neilson)", photo:"photos/centris-24802601-chalet-talayarde-zecbatiscan-297k.jpg",
@@ -555,7 +301,7 @@ const LISTINGS = [
     source:"Centris (courtier)", date:"2026-11-28"
   },
   {
-    id:"centris-19889954-chalet-906-avstebrigitte-stebrigittedelaval", listed:"2026-08-28", kind:"chalet", terrainInclus:true,
+    id:"centris-19889954-chalet-906-avstebrigitte-stebrigittedelaval", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:1,sqft:652,terrain:52041,voisins:"peu",sports:"proche",etat:"moyen",prixReel:375393}, listed:"2026-08-28", kind:"chalet", terrainInclus:true,
     title:"Petit chalet boisé « coup de cœur Airbnb » (≈45 000 $/an de revenus) — 906, av. Sainte-Brigitte, Sainte-Brigitte-de-Laval", year:1976, length:"652 pi²", sleeps:"1 chambre",
     price:319900, priceLabel:"319 900 $ + TPS/TVQ", setting:"foret", score:64, inRadius:true, fourSeason:true,
     region:"Sainte-Brigitte-de-Laval", photo:"photos/centris-19889954-chalet-906-avstebrigitte-stebrigittedelaval.jpg",
@@ -569,7 +315,7 @@ const LISTINGS = [
     source:"Centris (courtier)", date:"2026-11-28"
   },
   {
-    id:"centris-12675963-chalet-351-rangstgeorges-stechristine-225k", listed:"2026-09-25", kind:"chalet", terrainInclus:true,
+    id:"centris-12675963-chalet-351-rangstgeorges-stechristine-225k", crit:{saison:"conv",hiver:"auto",foyer:1,feuExt:1,eau:"ruisseau",ch:1,terrain:76800,voisins:"aucun",sports:"site",etat:"projet",internet:false}, listed:"2026-09-25", kind:"chalet", terrainInclus:true,
     title:"Chalet sans voisin au bord d’un ruisseau, poêle à bois, sans électricité — 351, rang Saint-Georges, Sainte-Christine-d’Auvergne", year:1965, length:null, sleeps:"1 chambre",
     price:225000, priceLabel:"225 000 $", setting:"foret", score:61, inRadius:true, fourSeason:false,
     region:"Portneuf (Sainte-Christine-d’Auvergne)", photo:"photos/centris-12675963-chalet-351-rangstgeorges-stechristine-225k.jpg",
@@ -611,7 +357,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier)", date:"2026-11-19"
   },
   {
-    id:"fb-maison-1969-2861-talbot-stoneham-199k", kind:"chalet", terrainInclus:true,
+    id:"fb-maison-1969-2861-talbot-stoneham-199k", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:2,extra:true,terrain:95214,voisins:"peu",bruit:true,sports:"pied",etat:"moyen"}, kind:"chalet", terrainInclus:true,
     title:"Plain-pied 1969 sur un terrain boisé de 95 000 pi², poêle à bois — 2861 boul. Talbot, Stoneham", year:1969, length:null, sleeps:"2 chambres",
     price:199000, priceLabel:"199 000 $", setting:"foret", score:74, inRadius:true, fourSeason:true, deal:true,
     region:"Stoneham-et-Tewkesbury", photo:"photos/fb-maison-1969-2861-talbot-stoneham-199k.jpg",
@@ -625,7 +371,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (courtier Via Capitale)", date:"2026-11-25"
   },
   {
-    id:"fb-chalet-suisse-19acres-chemintravers-steannebeaupre-399k", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-suisse-19acres-chemintravers-steannebeaupre-399k", crit:{saison:"4s?",hiver:"non",foyer:0.5,feuExt:1,eau:"bord",ch:1,extra:true,sqft:810,terrain:829000,voisins:"aucun",sports:"pied",etat:"moyen"}, kind:"chalet", terrainInclus:true,
     title:"Chalet suisse sur 19 acres longeant la rivière aux Chiens, près du Mont-Sainte-Anne — 640 ch. de Travers, Sainte-Anne-de-Beaupré", year:null, length:"810 pi²", sleeps:"1 chambre + mezzanine",
     price:399000, priceLabel:"399 000 $", setting:"foret", score:69, inRadius:true, fourSeason:null,
     region:"Côte-de-Beaupré (Sainte-Anne-de-Beaupré)", photo:"photos/fb-chalet-suisse-19acres-chemintravers-steannebeaupre-399k.jpg",
@@ -667,7 +413,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier)", date:"2026-11-23"
   },
   {
-    id:"centris-20526397-piecesurpiece-4587-chemin-royal-stjean", listed:"2026-11-04", kind:"chalet", terrainInclus:true,
+    id:"centris-20526397-piecesurpiece-4587-chemin-royal-stjean", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:0,eau:"proche",ch:2,extra:true,terrain:2686,voisins:"proches",bruit:true,sports:"moyen",eval:193200,etat:"moyen"}, listed:"2026-11-04", kind:"chalet", terrainInclus:true,
     title:"Maison pièce sur pièce (1858) au village de Saint-Jean-de-l’Île-d’Orléans — poêle à bois, permis CITQ de location court terme (prix baissé)", year:1858, length:null, sleeps:"2 ch. (3 possibles)",
     price:396000, priceLabel:"396 000 $ (baissé de 397 500 $)", setting:"fleuve", score:68, inRadius:true, fourSeason:true,
     region:"Île d'Orléans (Saint-Jean)", photo:"photos/centris-20526397-piecesurpiece-4587-chemin-royal-stjean.jpg",
@@ -681,7 +427,7 @@ const LISTINGS = [
     source:"Centris (RE/MAX 1er Choix)", date:"2026-11-23"
   },
   {
-    id:"centris-16568777-chalet-181-lacdargent-stferreol-109900", listed:"2026-07-06", kind:"chalet", terrainInclus:true,
+    id:"centris-16568777-chalet-181-lacdargent-stferreol-109900", crit:{saison:"conv",hiver:"auto",foyer:1,feuExt:1,eau:"bord-nav",ch:1,terrain:21818,voisins:"proches",sports:"pied",eval:72900,etat:"projet"}, listed:"2026-07-06", kind:"chalet", terrainInclus:true,
     title:"Petit chalet 3 saisons au Lac-d’Argent, Saint-Ferréol — lac en façade, ruisseau sur le terrain, 10 min du Mont-Sainte-Anne", year:1963, length:null, sleeps:"1 chambre",
     price:109900, priceLabel:"109 900 $", setting:"lac", score:66, inRadius:true, fourSeason:false, deal:true,
     region:"Côte-de-Beaupré (Saint-Ferréol-les-Neiges)", photo:"photos/centris-16568777-chalet-181-lacdargent-stferreol-109900.jpg",
@@ -723,7 +469,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier)", date:"2026-11-23"
   },
   {
-    id:"fb-maison-ancestrale-1906-stferreol-367k", kind:"chalet", terrainInclus:true,
+    id:"fb-maison-ancestrale-1906-stferreol-367k", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:2,extra:true,terrain:13125,voisins:"proches",sports:"pied",etat:"moyen",atelier:true}, kind:"chalet", terrainInclus:true,
     title:"Maison ancestrale 1906 à Saint-Ferréol-les-Neiges — poêle à combustion lente, grange, vendue meublée possible (prix baissé)", year:1906, length:null, sleeps:"2-3 chambres",
     price:367500, priceLabel:"367 500 $ (baissé)", setting:"chalet", score:70, inRadius:true, fourSeason:true,
     region:"Côte-de-Beaupré (Saint-Ferréol-les-Neiges)", photo:"photos/fb-maison-ancestrale-1906-stferreol-367k.jpg",
@@ -737,7 +483,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier)", date:"2026-11-19"
   },
   {
-    id:"centris-24181416-maison-ancestrale-1394-chemin-royal-stpierre", listed:"2026-09-22", kind:"chalet", terrainInclus:true,
+    id:"centris-24181416-maison-ancestrale-1394-chemin-royal-stpierre", crit:{saison:"4s",hiver:"auto",foyer:0,feuExt:1,eau:"proche",ch:5,voisins:"proches",bruit:true,sports:"moyen",eval:395200,etat:"projet",atelier:true}, listed:"2026-09-22", kind:"chalet", terrainInclus:true,
     title:"Maison ancestrale (1789) 5 chambres au cœur de Saint-Pierre-de-l’Île-d’Orléans — prix de l’évaluation, vacante", year:1789, length:null, sleeps:"5 chambres",
     price:395000, priceLabel:"395 000 $", setting:"chalet", score:63, inRadius:true, fourSeason:true,
     region:"Île d'Orléans (Saint-Pierre)", photo:"photos/centris-24181416-maison-ancestrale-1394-chemin-royal-stpierre.jpg",
@@ -793,7 +539,7 @@ const LISTINGS = [
     source:"Facebook Marketplace", date:"2026-11-16"
   },
   {
-    id:"fb-chalet-lacmiroir-rivierealapierre-325k", priceWas:325000, priceChanged:"2026-11-24", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-lacmiroir-rivierealapierre-325k", crit:{saison:"4s",hiver:"partiel",foyer:1,feuExt:1,eau:"bord-nav",ch:2,extra:true,terrain:43000,voisins:"peu",sports:"site",etat:"bon",internet:false,note:"Foyer au bois intérieur vu sur les photos (signalé par Yannick)."}, priceWas:325000, priceChanged:"2026-11-24", kind:"chalet", terrainInclus:true,
     title:"Chalet BORD DE L’EAU avec quai — Lac Miroir, Rivière-à-Pierre (3 chambres, chaloupe incluse) · PRIX RÉDUIT à 279 000 $", year:null, length:null, sleeps:"3 chambres",
     price:279000, priceLabel:"279 000 $ (était 325 000 $)", setting:"lac", score:78, inRadius:true, fourSeason:true, deal:true,
     region:"Portneuf (Rivière-à-Pierre / Zec Batiscan-Neilson)", photo:"photos/fb-chalet-lacmiroir-rivierealapierre-325k.jpg",
@@ -807,7 +553,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — fiche complète sur chaletlacmiroir.com)", date:"2026-11-24"
   },
   {
-    id:"fb-chalet-laretraite-rangstecroix-straymond-249k", listed:"2026-10-29", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-laretraite-rangstecroix-straymond-249k", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"ruisseau",ch:1,sqft:610,terrain:35071,voisins:"peu",sports:"proche",etat:"moyen"}, listed:"2026-10-29", kind:"chalet", terrainInclus:true,
     title:"Chalet « La Retraite » accessible à l’année, ruisseau et poêle à bois — 1055 rang Sainte-Croix, Saint-Raymond", year:null, length:"610 pi²", sleeps:"1 chambre",
     price:249000, priceLabel:"249 000 $ + taxes", setting:"foret", score:64, inRadius:true, fourSeason:true,
     region:"Portneuf (Saint-Raymond)", photo:"photos/fb-chalet-laretraite-rangstecroix-straymond-249k.jpg",
@@ -904,7 +650,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — Marguerite)", date:"2026-11-02"
   },
   {
-    id:"fb-chalet-410loisirs-straymond-209k", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-410loisirs-straymond-209k", crit:{saison:"3s",hiver:"auto",foyer:0,feuExt:1,eau:"acces",ch:1,terrain:19408,voisins:"peu",sports:"proche",etat:"projet"}, kind:"chalet", terrainInclus:true,
     title:"Chalet 3 saisons avec accès au lac privé, 1 chambre — 410 rue des Loisirs, Saint-Raymond (pour bricoleur)", year:null, length:null, sleeps:null,
     price:209000, priceLabel:"209 000 $", setting:"lac", score:66, inRadius:true, fourSeason:false,
     region:"Portneuf (Saint-Raymond)", photo:"photos/fb-chalet-410loisirs-straymond-209k.jpg",
@@ -964,7 +710,7 @@ const LISTINGS = [
     link:"https://www.facebook.com/marketplace/item/1584998552706651/", linkLabel:"Voir l'annonce & photos", source:"Facebook Marketplace", date:"2026-10-19"
   },
   {
-    id:"fb-chalet-3saisons-chutedu8-ndmontauban-139k", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-3saisons-chutedu8-ndmontauban-139k", crit:{saison:"3s",hiver:"auto",foyer:0,feuExt:1,eau:"acces",ch:2,terrain:4000,voisins:"proches",sports:"site",etat:"moyen"}, kind:"chalet", terrainInclus:true,
     title:"Chalet 3 saisons 20×20, 2 chambres, rivière Batiscan en face — Route de la Chute-du-Huit, Notre-Dame-de-Montauban", year:null, length:"20 × 20 pi", sleeps:null,
     price:139000, priceLabel:"139 000 $", setting:"lac", score:73, inRadius:true, fourSeason:false,
     region:"Portneuf / Mauricie (Notre-Dame-de-Montauban)", photo:"photos/fb-chalet-3saisons-chutedu8-ndmontauban-139k.jpg",
@@ -976,7 +722,7 @@ const LISTINGS = [
     link:"https://www.facebook.com/marketplace/item/1338251981580133/", linkLabel:"Voir l'annonce & photos", source:"Facebook Marketplace", date:"2026-10-19"
   },
   {
-    id:"dp-1141314-chalet-1665-chemin-therrien-buckland-415k", listed:"2026-09-01", listedApprox:true, kind:"chalet", terrainInclus:true,
+    id:"dp-1141314-chalet-1665-chemin-therrien-buckland-415k", crit:{saison:"?",hiver:"?",foyer:0.5,feuExt:1,eau:"bord",ch:2,voisins:"peu",sports:"proche",etat:"?"}, listed:"2026-09-01", listedApprox:true, kind:"chalet", terrainInclus:true,
     title:"Chalet au bord de l’eau, 2 chambres — 1665 chemin Therrien, Notre-Dame-Auxiliatrice-de-Buckland (près du Massif du Sud)", year:null, length:null, sleeps:null,
     price:415000, priceLabel:"415 000 $", setting:"lac", score:60, inRadius:true, fourSeason:null,
     region:"Chaudière-Appalaches (Buckland)", photo:"photos/dp-1141314-chalet-1665-chemin-therrien-buckland-415k.jpg",
@@ -1012,7 +758,7 @@ const LISTINGS = [
     link:"https://www.facebook.com/marketplace/item/2258950678292958/", linkLabel:"Annonce retirée (lien mort)", source:"Facebook Marketplace", date:"2026-10-08"
   },
   {
-    id:"fb-chalet-lachubert-zecriviereblanche-299k", kind:"chalet", terrainInclus:true,
+    id:"fb-chalet-lachubert-zecriviereblanche-299k", crit:{saison:"4s?",hiver:"partiel",foyer:1,feuExt:1,eau:"bord-nav",ch:2,extra:true,voisins:"peu",sports:"site",etat:"bon",atelier:true}, kind:"chalet", terrainInclus:true,
     title:"Chalet 30×30 directement sur le lac Hubert (ZEC Rivière-Blanche) — accessible à l’année, pédalo inclus", year:null, length:null, sleeps:"2 chambres (dont une pour 8 pers.)",
     price:299000, priceLabel:"299 000 $", setting:"lac", score:70, inRadius:true, fourSeason:null,
     region:"Portneuf (ZEC de la Rivière-Blanche)", photo:"photos/fb-chalet-lachubert-zecriviereblanche-299k.jpg",
@@ -1092,7 +838,7 @@ const LISTINGS = [
     source:"Facebook Marketplace", date:"2026-10-05"
   },
   {
-    id:"dp-140-lac-drolet-straymond-4saisons", listed:"2026-09-01", listedApprox:true, kind:"chalet", terrainInclus:true,
+    id:"dp-140-lac-drolet-straymond-4saisons", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:3,sqft:1054,terrain:124883,voisins:"peu",sports:"proche",eval:139800,etat:"moyen",atelier:true}, listed:"2026-09-01", listedApprox:true, kind:"chalet", terrainInclus:true,
     title:"140, chemin du Lac-Drolet — Saint-Raymond : chalet 4 saisons meublé, 3 chambres, poêle à bois, terrain boisé de 124 000 pi²", year:1978, length:"1 054 pi² habitables", sleeps:"3 ch.",
     price:239000, priceLabel:"239 000 $", setting:"chalet", score:79, inRadius:true, fourSeason:true, deal:true,
     region:"Saint-Raymond (Portneuf)", photo:"photos/dp-140-lac-drolet-straymond-4saisons.jpg",
@@ -1224,7 +970,7 @@ const LISTINGS = [
     source:"Kijiji (particulier — Eric)", date:"2026-09-17"
   },
   {
-    id:"dp-1014-philomene-thibodeau-stalban", kind:"chalet", terrainInclus:true,
+    id:"dp-1014-philomene-thibodeau-stalban", crit:{saison:"4s",hiver:"partiel",foyer:1,feuExt:1,eau:"bord-nav",ch:2,sqft:800,terrain:28000,voisins:"peu",sports:"site",eval:228400,etat:"bon"}, kind:"chalet", terrainInclus:true,
     title:"Chalet 4 SAISONS 2016 sur la rivière Ste-Anne, meublé, quai privé — 1014 route Philomène-Thibodeau, St-Alban", year:2016, length:"800 pi² habitables", sleeps:"2 ch.",
     price:350000, priceLabel:"350 000 $", setting:"lac", score:79, inRadius:true, fourSeason:true, deal:true,
     region:"St-Alban (Portneuf)",
@@ -1434,7 +1180,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulière — Annie Beaulieu)", date:"2026-08-31"
   },
   {
-    id:"centris-chalet-lacdargent-stferreol-12995802", listed:"2026-05-26", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-lacdargent-stferreol-12995802", crit:{saison:"conv",hiver:"auto",foyer:0,feuExt:0.5,eau:"acces",piscine:true,ch:1,extra:true,terrain:10732,voisins:"proches",sports:"pied",eval:91800,etat:"projet"}, listed:"2026-05-26", kind:"chalet", terrainInclus:true,
     title:"Chalet au Lac-d’Argent, Saint-Ferréol-les-Neiges — piscine creusée et accès au lac communautaires, 8 min du Mont-Sainte-Anne", year:1970, length:null, sleeps:null,
     price:124500, priceLabel:"124 500 $", setting:"lac", score:81, inRadius:true, fourSeason:false, deal:true,
     region:"Saint-Ferréol-les-Neiges (Côte-de-Beaupré)",
@@ -1449,7 +1195,7 @@ const LISTINGS = [
     source:"Centris — n° 12995802 (Kevin Strassburg, Royal LePage Inter Québec)", date:"2026-08-31"
   },
   {
-    id:"centris-chalet-49chapelle-deschambault-13642481", listed:"2026-08-06", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-49chapelle-deschambault-13642481", crit:{saison:"conv",hiver:"auto",foyer:1,feuExt:1,eau:"acces",ch:1,sqft:663,terrain:5600,voisins:"proches",sports:"loin",eval:88000,etat:"projet"}, listed:"2026-08-06", kind:"chalet", terrainInclus:true,
     title:"Chalet avec accès au fleuve à Deschambault-Grondines — poêle au bois, convertible 4 saisons", year:1950, length:null, sleeps:null,
     price:185000, priceLabel:"185 000 $", setting:"fleuve", score:78, inRadius:true, fourSeason:false,
     region:"Deschambault-Grondines (Portneuf)",
@@ -1464,7 +1210,7 @@ const LISTINGS = [
     source:"Centris — n° 13642481 (Gaston Fillion, RE/MAX Accès)", date:"2026-08-31"
   },
   {
-    id:"centris-chalet-vieuxmoulin-stalban-12343759", listed:"2026-08-27", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-vieuxmoulin-stalban-12343759", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"non",ch:2,terrain:27662,voisins:"peu",sports:"site",eval:139500,etat:"bon"}, listed:"2026-08-27", kind:"chalet", terrainInclus:true,
     title:"Chalet HABITABLE À L’ANNÉE à Saint-Alban — 2 chambres, poêle au bois, 27 662 pi², travaux majeurs depuis 2021", year:1967, length:null, sleeps:null,
     price:238999, priceLabel:"238 999 $ (nouveau prix)", setting:"foret", score:80, inRadius:true, fourSeason:true,
     region:"Saint-Alban (Portneuf)",
@@ -1479,7 +1225,7 @@ const LISTINGS = [
     source:"Centris — n° 12343759 (Donald Denis, Via Capitale Élite)", date:"2026-08-31"
   },
   {
-    id:"centris-chalet-cyprienpare-straymond-20160636", listed:"2026-08-03", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-cyprienpare-straymond-20160636", crit:{saison:"3s",hiver:"auto",foyer:0,feuExt:1,eau:"non",ch:2,sqft:432,terrain:22028,voisins:"peu",sports:"proche",etat:"projet"}, listed:"2026-08-03", kind:"chalet", terrainInclus:true,
     title:"Chalet 3 saisons sur 22 028 pi² boisés à Saint-Raymond — projet de rénovation ou de reconstruction", year:1970, length:null, sleeps:null,
     price:139000, priceLabel:"139 000 $", setting:"foret", score:69, inRadius:true, fourSeason:false,
     region:"Saint-Raymond (Portneuf)",
@@ -1524,7 +1270,7 @@ const LISTINGS = [
     source:"Kijiji (particulier — Lac-Etchemin)", date:"2026-08-27"
   },
   {
-    id:"dp-4534-chemin-royal-stjean-iledorleans", listed:"2026-06-01", listedApprox:true, kind:"chalet", terrainInclus:true,
+    id:"dp-4534-chemin-royal-stjean-iledorleans", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:1,eau:"vue",ch:4,sqft:1545,terrain:13647,voisins:"peu",sports:"moyen",etat:"bon",atelier:true}, listed:"2026-06-01", listedApprox:true, kind:"chalet", terrainInclus:true,
     title:"4534, chemin Royal \u2014 \u00cele d\u2019Orl\u00e9ans (Saint-Jean) : 4 chambres, vue sur le fleuve, garage 24\u00d726", year:1942, length:"1 545 pi\u00b2 habitables", sleeps:"4 ch.",
     price:429000, priceLabel:"429 000 $", setting:"fleuve", score:83, inRadius:true, fourSeason:true, deal:true,
     region:"\u00cele d\u2019Orl\u00e9ans (Saint-Jean)", photo:"photos/dp-4534-chemin-royal-stjean-iledorleans.jpg",
@@ -1608,7 +1354,7 @@ const LISTINGS = [
     source:"DuProprio (particulier \u2014 fiche 1138212)", date:"2026-08-24"
   },
   {
-    id:"dp-chalet-4saisons-laccroche-stethecle", patricia:true, priceHistory:[{date:"2026-06-01",price:295000},{date:"2026-11-29",price:275000}], listed:"2026-06-01", listedApprox:true, priceWas:295000, priceChanged:"2026-11-29", checked:"2026-11-29", kind:"chalet", terrainInclus:true,
+    id:"dp-chalet-4saisons-laccroche-stethecle", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:0.5,eau:"bord-nav",ch:2,sqft:453,terrain:3556,voisins:"proches",sports:"loin",eval:196800,etat:"bon"}, patricia:true, priceHistory:[{date:"2026-06-01",price:295000},{date:"2026-11-29",price:275000}], listed:"2026-06-01", listedApprox:true, priceWas:295000, priceChanged:"2026-11-29", checked:"2026-11-29", kind:"chalet", terrainInclus:true,
     title:"Chalet 4 SAISONS bord du Lac-Croche — quai privé, canot inclus, poêle à bois (Sainte-Thècle)", year:1986, length:"453 pi² · terrain 3 556 pi²", sleeps:4,
     price:275000, priceLabel:"275 000 $ (était 295 000 $)", setting:"lac", score:84, inRadius:true, fourSeason:true, deal:true,
     region:"Sainte-Thècle (Mékinac, nord Mauricie)", photo:"photos/dp-chalet-4saisons-laccroche-stethecle.jpg",
@@ -1636,7 +1382,7 @@ const LISTINGS = [
     source:"Facebook Marketplace (particulier — Caroline B.)", date:"2026-08-20"
   },
   {
-    id:"centris-chalet-lachardy-stechristine-27086562", priceWas:248900, priceChanged:"2026-11-29", listed:"2026-08-14", kind:"chalet", terrainInclus:true,
+    id:"centris-chalet-lachardy-stechristine-27086562", crit:{saison:"conv",hiver:"?",foyer:1,feuExt:1,eau:"bord-nav",ch:2,extra:true,sqft:1231,terrain:10700,voisins:"peu",sports:"moyen",eval:150300,etat:"projet",atelier:true}, priceWas:248900, priceChanged:"2026-11-29", listed:"2026-08-14", kind:"chalet", terrainInclus:true,
     title:"Chalet bord du Lac-Hardy — poêle à bois, garage, agrandissement 2022 (Sainte-Christine-d'Auvergne)", year:1961, length:"1 231 pi² · terrain 10 700 pi²", sleeps:"4-6",
     price:246000, priceLabel:"246 000 $ (était 248 900 $)", setting:"lac", score:80, inRadius:true, fourSeason:false, deal:true,
     region:"Sainte-Christine-d'Auvergne (Portneuf)", photo:"photos/centris-chalet-lachardy-stechristine-27086562.jpg",
@@ -1883,7 +1629,7 @@ const LISTINGS = [
     source:"Kijiji (particulier — Jason F.)", date:"2026-07-20"
   },
   {
-    id:"chalet-maison-341lemelin-stfrancois-ileorleans", listed:"2025-09-25", kind:"chalet", terrainInclus:false,
+    id:"chalet-maison-341lemelin-stfrancois-ileorleans", crit:{saison:"4s",hiver:"auto",foyer:1,feuExt:0.5,eau:"non",ch:2,terrain:6505,voisins:"proches",sports:"moyen",eval:137200,etat:"projet"}, listed:"2025-09-25", kind:"chalet", terrainInclus:false,
     title:"Petite maison 1957 avec poêle à bois — 341 Rue Lemelin, Île d'Orléans (prix baissé)", year:1957, length:null, sleeps:null,
     price:191000, priceLabel:"191 000 $ (re-baissé)", setting:"chalet", score:66, inRadius:true, fourSeason:null,
     region:"Île d'Orléans (Saint-François)", photo:"photos/chalet-maison-341lemelin-stfrancois-ileorleans.jpg",
@@ -1897,7 +1643,7 @@ const LISTINGS = [
     source:"Centris (RE/MAX Horizon — Y. Emond / D. M. Leclerc)", date:"2026-07-20"
   },
   {
-    id:"chalet-cottage-108blancharles-stfrancois-ileorleans", listed:"2026-05-22", kind:"chalet", terrainInclus:false,
+    id:"chalet-cottage-108blancharles-stfrancois-ileorleans", crit:{saison:"3s",hiver:"auto",foyer:1,feuExt:1,eau:"acces",ch:2,terrain:18979,voisins:"peu",sports:"moyen",eval:197500,etat:"moyen"}, listed:"2026-05-22", kind:"chalet", terrainInclus:false,
     title:"Chalet (bungalow) 1960 avec accès au fleuve — 108 Chemin Blancharles, Île d'Orléans", year:1960, length:null, sleeps:null,
     price:298000, priceLabel:"298 000 $", setting:"fleuve", score:72, inRadius:true, fourSeason:false, deal:true,
     region:"Île d'Orléans (Saint-François)", photo:"photos/chalet-cottage-108blancharles-stfrancois-ileorleans.jpg",
@@ -1911,7 +1657,7 @@ const LISTINGS = [
     source:"Centris (RE/MAX Horizon — Y. Emond)", date:"2026-07-16"
   },
   {
-    id:"chalet-pontrouge-notredame-398k", listed:"2026-06-01", listedApprox:true, kind:"chalet", terrainInclus:false,
+    id:"chalet-pontrouge-notredame-398k", crit:{saison:"4s",hiver:"auto",foyer:0,feuExt:0,eau:"proche",piscine:true,ch:2,sqft:1133,voisins:"proches",sports:"site",eval:422700,etat:"bon"}, listed:"2026-06-01", listedApprox:true, kind:"chalet", terrainInclus:false,
     title:"Chalet 4 SAISONS 2019 — piscine chauffée, spa et saunas, 114-500 boul. Notre-Dame, Pont-Rouge", year:2019, length:null, sleeps:null,
     price:398000, priceLabel:"398 000 $", setting:"chalet", score:80, inRadius:true, fourSeason:true,
     region:"Portneuf (Pont-Rouge)", photo:"photos/chalet-pontrouge-notredame-398k.jpg",
@@ -2959,6 +2705,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {date:"30 novembre 2026", title:"Le site se refait une beauté : un seul score, dix critères, vos poids", body:"À la demande de Yannick, tous les pointages (score de l’agent, rêve de Patricia, indice aubaine, coup de cœur) sont fusionnés en <b>un seul score sur 100</b>, décliné en dix critères : hiver, proximité, refuge (pas de voisins), recevoir, feu et projets, eau, sports d’hiver, nature et jardin, prix, état. Des curseurs en haut permettent de les pondérer (égaux par défaut, préréglages « Patricia » et « Yannick »), et un clic sur un critère l’exige (≥ 60). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible). La distribution des scores est affichée en haut, et la couleur du cercle situe chaque annonce dans les percentiles. Les critères des 37 chalets actifs ont été vérifiés fiche par fiche; le Lac Miroir a bien un foyer au bois intérieur (vu sur les photos par Yannick). La carte a été retirée pour alléger le site."},
   {date:"29 novembre 2026", title:"🧭 Balayage des zones oubliées : 7 nouveaux chalets, dont un 4 saisons à 300 000 $ près du Mont-Sainte-Anne, 21 % sous l’évaluation", body:"Yannick a demandé si on cherchait vraiment partout à 1 h 30. Réponse honnête : <b>non, pas assez</b>. Le palmarès penchait vers Portneuf parce que les recherches de départ (Lac-aux-Sables, Saint-Raymond) y étaient centrées et qu’on lisait surtout la catégorie « chalet » de Centris. Ce passage a balayé les chalets de <b>Chaudière-Appalaches</b> (72 fiches) et de la <b>Mauricie</b> (85), plus Facebook Marketplace. Retenus : <b>Saint-Ferréol-les-Neiges</b> (300 000 $, 3 ch., foyer au bois, nouveau le 26 nov., évaluation 381 000 $), <b>Armagh</b> (274 900 $, vue sur le lac Jeannot, 2 ch. + boudoir, sous-sol), <b>Lotbinière</b> (249 000 $, 4 saisons sur le fleuve), <b>Cap-Saint-Ignace</b> (259 900 $, lac navigable, 4 saisons à confirmer), <b>Sainte-Geneviève-de-Batiscan</b> (295 000 $, 3 ch., rivière), <b>Saint-Léon-de-Standon</b> (184 900 $) et <b>Saint-Prosper</b> (195 000 $, 3 ch.). Écartés : les chalets 3 saisons de Batiscan et de Saint-Michel-de-Bellechasse, une construction à compléter à Buckland. Les temps de route sont des estimés à valider sur Google Maps."},
   {date:"29 novembre 2026", title:"💗 Le rêve de Patricia repondéré : le 4 saisons et la famille d’abord, le canot devient un plus — et les baisses de prix sont mieux affichées", body:"Patricia l’a précisé : elle veut <b>vraiment un 4 saisons</b> et <b>pouvoir inviter sa famille</b>; le canot est un plus. Le pointage devient : <b>4 saisons et raquette 30</b>, <b>famille 20</b>, <b>foyer 20</b>, <b>bon prix 15</b>, <b>canot 10</b>, <b>forêt 5</b>. Un 3 saisons est maintenant plafonné à 40. Ses deux coups de cœur déclarés (<b>Lac-Croche</b> et <b>1126, rang Saguenay</b>) sont épinglés en rose. Chaque baisse de prix affiche maintenant l’ancien prix barré, le montant, le pourcentage et la date, avec une lecture du signal (vendeur qui s’impatiente). Aussi : photos réelles pour 72 annonces, image cliquable vers l’annonce, et l’ancienneté de chaque annonce; 46 annonces retirées en ligne sont marquées « probablement vendues »."},
   {date:"29 novembre 2026", title:"📉 Le Lac-Croche baisse à 275 000 $ (−20 000 $) — et une note de breffage sur l’achat", body:"Patricia aime surtout deux chalets : le <b>Lac-Croche</b> (Sainte-Thècle) et le <b>1126, rang Saguenay</b> (Saint-Raymond). En revérifiant, le Lac-Croche a <b>baissé de 295 000 $ à 275 000 $</b> sur DuProprio. Une note de breffage sur ce que l’achat coûterait selon la mise de fonds (avec ou sans Airbnb) est dans le dossier du projet."},
@@ -3019,379 +2766,243 @@ const JOURNAL = [
 ];
 /* === DATA:JOURNAL END === */
 
-const RUBRIC = [
-  {label:"Prix / rapport qualité-prix", w:24},
-  {label:"État & couchage (famille)", w:20},
-  {label:"Camping : intimité & nature", w:18},
-  {label:"Distance (≤1 h 30)", w:16},
-  {label:"Eau & jeux (piscine/canoë/plage)", w:14},
-  {label:"4 saisons (bonus)", w:8}
-];
-
 /* ====================================================================
-   ILLUSTRATIONS (SVG intégrées — repli si la vraie photo est bloquée)
+   SCORE COCON — un seul score pondéré (0-100), décliné en 10 critères.
+   Les critères viennent de f.crit (vérifiés à la main) ou, à défaut, d'une lecture automatique de la fiche.
    ==================================================================== */
-function treeSet(xs,y){return xs.map(x=>`<g transform="translate(${x},${y})"><path d="M0 0 L8 -18 L16 0 Z" fill="#5E7256"/><path d="M2 -9 L8 -24 L14 -9 Z" fill="#6E8062"/><rect x="6.5" y="0" width="3" height="6" fill="#7A5C3E"/></g>`).join("");}
-function roulotteArt(x,y){return `<g transform="translate(${x},${y})"><path d="M-6 8 L44 8 L44 1 L0 1 Z" fill="#B5764B" opacity=".92"/><line x1="-6" y1="8" x2="-6" y2="24" stroke="#94623a" stroke-width="2"/><rect x="0" y="8" width="80" height="32" rx="6" fill="#FAF6EE" stroke="#C9BBA0" stroke-width="1.5"/><rect x="0" y="8" width="80" height="10" rx="6" fill="#8FA383"/><rect x="11" y="22" width="15" height="11" rx="2" fill="#BBD3DB" stroke="#fff"/><rect x="31" y="22" width="15" height="11" rx="2" fill="#BBD3DB" stroke="#fff"/><rect x="54" y="20" width="17" height="20" fill="#6E6C5F"/><circle cx="57" cy="31" r="1.4" fill="#C9A84C"/></g>`;}
-function chaletArt(x,y){return `<g transform="translate(${x},${y})"><rect x="8" y="16" width="64" height="28" fill="#C89B6E" stroke="#9b7a55"/><path d="M-2 18 L40 -6 L82 18 Z" fill="#6E4A33"/><rect x="50" y="0" width="9" height="16" fill="#6E4A33"/><rect x="16" y="24" width="14" height="14" fill="#BBD3DB" stroke="#fff"/><rect x="48" y="24" width="15" height="20" fill="#5E4632"/><circle cx="51" cy="34" r="1.3" fill="#C9A84C"/></g>`;}
-function birdArt(x,y){return `<g transform="translate(${x},${y})"><circle cx="0" cy="0" r="5" fill="#5E7256"/><circle cx="0" cy="-1" r="2.7" fill="#33352E"/><path d="M5 -1 l6 -1 -5 4z" fill="#C9A84C"/><path d="M-5 0 q-7 1 -10 -3 q5 6 10 5z" fill="#3E5C4B"/></g>`;}
-function sceneSVG(setting,kind){
-  const water = setting==="lac"||setting==="fleuve";
-  const forest = setting==="foret";
-  const sun = `<circle cx="272" cy="32" r="15" fill="#E9D08A" opacity=".75"/>`;
-  const hills = `<path d="M0 96 Q80 70 160 92 T320 86 V150 H0 Z" fill="#CBD8C0"/><path d="M0 110 Q90 88 200 108 T320 104 V150 H0 Z" fill="#B9CBAE"/>`;
-  const ground = water?`<rect y="116" width="320" height="34" fill="url(#waterGrad)"/><rect y="116" width="320" height="3" fill="#fff" opacity=".25"/>`:`<rect y="120" width="320" height="30" fill="#DDD2B8"/>`;
-  const baseY = water?96:104;
-  const trees = treeSet(forest?[14,34,250,286,306]:[20,290], baseY);
-  let structure;
-  if(kind==="chalet") structure = chaletArt(118,70);
-  else if(kind==="veille") structure = `<g transform="translate(132,58)"><circle cx="22" cy="22" r="19" fill="none" stroke="#3E5C4B" stroke-width="4.5"/><line x1="36" y1="36" x2="55" y2="55" stroke="#3E5C4B" stroke-width="6" stroke-linecap="round"/></g>`;
-  else structure = roulotteArt(116,72);
-  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="150" fill="url(#skyGrad)"/>${sun}${hills}${ground}${trees}${structure}${birdArt(40,38)}</svg>`;
-}
+const IND=[
+ {k:"hiver",l:"Hiver",d:"4 saisons, accès en auto l’hiver"},
+ {k:"proximite",l:"Proximité",d:"Temps de route depuis Québec"},
+ {k:"refuge",l:"Refuge",d:"Pas de voisins, calme, pouvoir y travailler"},
+ {k:"recevoir",l:"Recevoir",d:"Chambres et place pour la visite"},
+ {k:"feu",l:"Feu et projets",d:"Foyer intérieur, feux dehors, place pour un fumoir ou un atelier"},
+ {k:"eau",l:"Eau",d:"Canot : bord de l’eau ou accès"},
+ {k:"sports",l:"Sports d’hiver",d:"Ski, raquette ou ski de fond à proximité"},
+ {k:"nature",l:"Nature et jardin",d:"Terrain pour jardiner, courir, explorer"},
+ {k:"prix",l:"Prix",d:"Budget, écart à l’évaluation, baisses"},
+ {k:"etat",l:"État",d:"Moins de travaux et de risques"}];
+const PRESETS={
+ egal:{hiver:5,proximite:5,refuge:5,recevoir:5,feu:5,eau:5,sports:5,nature:5,prix:5,etat:5},
+ patricia:{hiver:8,proximite:5,refuge:3,recevoir:8,feu:6,eau:8,sports:5,nature:8,prix:6,etat:5},
+ yannick:{hiver:7,proximite:8,refuge:9,recevoir:4,feu:9,eau:3,sports:5,nature:6,prix:6,etat:5}};
+const W_KEY="agentChalet.poids.v1";
+let W=(()=>{try{return Object.assign({},PRESETS.egal,JSON.parse(localStorage.getItem(W_KEY)||"{}").w||{});}catch(e){return Object.assign({},PRESETS.egal);}})();
+let REQ=(()=>{try{return JSON.parse(localStorage.getItem(W_KEY)||"{}").req||{};}catch(e){return {};}})();
+function saveW(){try{localStorage.setItem(W_KEY,JSON.stringify({w:W,req:REQ}));}catch(e){}}
 
-/* ====================================================================
-   ÉTAT UTILISATEUR (localStorage, persistant)
-   ==================================================================== */
-const LS_KEY = "agentRoulotte.v1";
+const LS_KEY="agentRoulotte.v1";
 function loadState(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){return {};}}
 function saveState(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s));}catch(e){}}
-let STATE = loadState();
+let STATE=loadState();
 function us(id){if(!STATE[id])STATE[id]={fav:false,rating:0,visited:false,rejected:false,sold:false,notes:""};return STATE[id];}
-function commit(){saveState(STATE);renderStats();}
-/* Vendu = marqué par l'agent (f.sold===true dans les données) OU par l'utilisateur (localStorage). */
 function isSold(f){return !!(f&&(f.sold===true||us(f.id).sold===true));}
-
-const $ = s=>document.querySelector(s);
-const kindBadge = {roulotte:["b-roulotte","Roulotte"],chalet:["b-chalet","Chalet"],ref:["b-ref","Réf. prix"],veille:["b-veille","Veille"]};
-function scoreClass(s,kind){if(kind==="ref")return "s-ref";if(s>=85)return "s-top";if(s>=78)return "s-good";return "s-mid";}
-
-function getFilters(){return {type:$("#fType").value,sort:$("#fSort").value,max:$("#fMax").value?+$("#fMax").value:null,fav:$("#fFav").checked,showRej:$("#fRej").checked,radiusOnly:$("#fRadius").checked,hideSold:$("#fHideSold").checked};}
-function filtered(){
-  const f=getFilters();
-  let list=LISTINGS.filter(x=>{
-    const u=us(x.id);
-    if(!f.showRej&&u.rejected)return false;
-    if(f.hideSold&&isSold(x))return false;
-    if(f.fav&&!u.fav)return false;
-    if(f.type&&x.kind!==f.type)return false;
-    if(f.max&&x.price!=null&&x.price>f.max)return false;
-    if(f.radiusOnly&&x.inRadius===false)return false;
-    return true;
-  });
-  const S={
-    patricia:(a,b)=>(patInfo(b).pink-patInfo(a).pink)||patInfo(b).score-patInfo(a).score||hotInfo(b).hot-hotInfo(a).hot,
-    hot:(a,b)=>hotInfo(b).hot-hotInfo(a).hot||b.score-a.score,
-    drops:(a,b)=>((hotInfo(b).drop||{pct:-1}).pct-(hotInfo(a).drop||{pct:-1}).pct)||hotInfo(b).hot-hotInfo(a).hot,
-    score:(a,b)=>b.score-a.score,
-    rating:(a,b)=>us(b.id).rating-us(a.id).rating||b.score-a.score,
-    priceAsc:(a,b)=>(a.price??1e9)-(b.price??1e9),
-    priceDesc:(a,b)=>(b.price??-1)-(a.price??-1),
-    recent:(a,b)=>String(b.date).localeCompare(String(a.date))||b.score-a.score
-  };
-  const base=S[f.sort]||S.patricia;
-  /* Les annonces vendues restent visibles mais descendent au bas de la liste. */
-  const kRank=x=>x.kind==="chalet"?0:x.kind==="roulotte"?1:2;
-  const grouped=!(f.sort==="patricia"||f.sort==="hot"||f.sort==="drops"||f.sort==="recent");
-  list.sort((a,b)=>(isSold(a)-isSold(b))||(grouped?(kRank(a)-kRank(b)):0)||base(a,b));
-  return list;
-}
-
-
-/* ===================== INDICE AUBAINE 🔥 =====================
-   Objectif : mettre en premier les annonces du type qui part vite.
-   hot (0-100) = valeur (prix vs médiane de son type, 0-40)
-               + baisse de prix (0-25)
-               + fraîcheur (0-15)
-               + profil « part vite » appris des ventes passées (0-20, neutre = 10 tant qu'on a peu de données)
-   Annonce de qualité faible (score < 60) : indice divisé par 2.  🔥 = indice ≥ 45. */
-const DAY_MS=86400000;
-function daysBetween(a,b){const x=new Date(a),y=new Date(b);return (isNaN(x)||isNaN(y))?null:Math.round((y-x)/DAY_MS);}
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
+const fmt=n=>n==null?"—":Math.round(n).toLocaleString("fr-CA").replace(/[ ,]/g," ")+" $";
+const strip=h=>String(h||"").replace(/<[^>]+>/g," ");
+const DAY=864e5;
+function daysBetween(a,b){const x=new Date(a),y=new Date(b);return(isNaN(x)||isNaN(y))?null:Math.round((y-x)/DAY);}
 function todayISO(){return new Date().toISOString().slice(0,10);}
-function prevPrice(f){if(f.priceWas)return f.priceWas;const m=/était\s*([\d\s  ]+)\s*\$/.exec(f.priceLabel||"");return m?+m[1].replace(/\D/g,""):null;}
-function activeComparable(kind){return LISTINGS.filter(x=>x.kind===kind&&x.price!=null&&x.inRadius!==false&&!isSold(x));}
-const _medCache={};
-function medianFor(kind){if(!(kind in _medCache)){_medCache[kind]=median(activeComparable(kind).map(x=>x.price));}return _medCache[kind];}
-function priceBand(kind,price){const m=medianFor(kind);if(!m||price==null)return "?";const r=price/m;return r<0.8?"bas":r>1.2?"haut":"moyen";}
-function featuresOf(x){
-  const water=/fleuve|lac/.test(x.setting||"")?"eau":"terre";
-  return {kind:x.kind, band:x.kind+":"+priceBand(x.kind,x.price), water:x.kind+":"+water, fs:x.kind+":"+(x.fourSeason===true?"4s":"autre")};
-}
-function soldPool(){
-  const fromList=LISTINGS.filter(x=>x.sold===true&&x.soldDate&&x.date&&!x.expired).map(x=>Object.assign({},x,{dom:daysBetween(x.date,x.soldDate)}));
-  return (typeof SOLD_STATS!=="undefined"?SOLD_STATS:[]).concat(fromList).filter(x=>x.dom!=null&&x.dom>=0);
-}
-let _learn=null;
-function learned(){
-  if(_learn)return _learn;
-  const pool=soldPool(), FAST=30;
-  const base=pool.length?pool.filter(x=>x.dom<=FAST).length/pool.length:0.5;
-  const tab={};
-  pool.forEach(x=>{const fe=featuresOf(x);Object.values(fe).forEach(v=>{tab[v]=tab[v]||{n:0,fast:0};tab[v].n++;if(x.dom<=FAST)tab[v].fast++;});});
-  _learn={pool,base,tab,FAST};return _learn;
-}
-function fastProfile(f){
-  const L=learned();const lifts=[];
-  Object.values(featuresOf(f)).forEach(v=>{const t=L.tab[v];if(t&&t.n>=3){const rate=(t.fast+L.base*2)/(t.n+2);lifts.push(rate/(L.base||0.5));}});
-  if(!lifts.length)return {pts:10,known:false};
-  const avg=lifts.reduce((a,b)=>a+b,0)/lifts.length;
-  return {pts:Math.max(0,Math.min(20,10+(avg-1)*20)),known:true};
-}
-function medianScore(kind){const k="s:"+kind;if(!(k in _medCache)){_medCache[k]=median(activeComparable(kind).map(x=>x.score||0));}return _medCache[k];}
-function hotInfo(f){
-  const out={hot:0,why:[],drop:null,fresh:false,flame:false,stale:false};
-  if(isSold(f)||(f.kind!=="chalet"&&f.kind!=="roulotte")||f.price==null)return out;
-  /* 1) Valeur ajustée à la qualité : un prix bas pour une annonce faible n'est pas une aubaine. */
-  const m=medianFor(f.kind),ms=medianScore(f.kind)||70;let v=0;
-  if(m){const rel=(f.price/m)/Math.max(0.5,(f.score||0)/ms);const pct=(1-rel)*100;v=Math.max(0,Math.min(40,pct*0.8));
-    if(f.kind==="roulotte"&&f.year&&f.year<2008)v*=0.5;
-    const raw=Math.round((m-f.price)/m*100);if(v>=12&&raw>0)out.why.push(raw+" % sous le prix médian des "+(f.kind==="chalet"?"chalets":"roulottes")+", pour un score de "+f.score);}
-  /* 2) Baisse de prix */
-  const pp=prevPrice(f);let d=0;
-  if(pp&&pp>f.price){const pct=(pp-f.price)/pp*100;d=Math.max(0,Math.min(25,pct*2.5));out.drop={amount:pp-f.price,pct:Math.round(pct)};out.why.push("baisse de "+Math.round(pct)+" %");}
-  /* 3) Fraîcheur */
-  const age=f.date?daysBetween(f.date,todayISO()):null;let fr=0;
-  if(age!=null&&age<=7){fr=15;out.fresh=true;out.why.push("nouvelle cette semaine");}else if(age!=null&&age<=14){fr=8;}
-  /* 4) Profil « part vite » appris */
-  const fp=fastProfile(f);if(fp.known&&fp.pts>=13)out.why.push("profil qui part vite");
-  let h=v+d+fr+fp.pts;
-  if((f.score||0)<60)h*=0.5;
-  /* Une vieille annonce non revérifiée est probablement vendue : on la fait descendre. */
-  const last=f.checked||f.priceChanged||f.date;const since=last?daysBetween(last,todayISO()):null;
-  if(since!=null&&since>60){h*=0.5;out.stale=true;out.why.push("annonce de plus de 2 mois, à reconfirmer");}else if(since!=null&&since>30){h*=0.8;}
-  out.hot=Math.round(Math.min(100,h));out.flame=out.hot>=50;return out;
-}
-const fmtMoney=n=>n.toLocaleString("fr-CA").replace(/,/g," ")+" $";
+function jours(n){if(n==null)return"";if(n<1)return"aujourd’hui";if(n<60)return n+" j";const m=Math.round(n/30.4);return m<24?m+" mois":(n/365).toFixed(1).replace(".",",")+" ans";}
+function prevPrice(f){if(f.priceWas)return f.priceWas;const m=/était\s*([\d\s  ]+)\s*\$/.exec(f.priceLabel||"");return m?+m[1].replace(/\D/g,""):null;}
+function txt(f){return(strip(f.title)+" "+strip(f.why)+" "+(f.specs||[]).join(" ")+" "+(f.flags||[]).map(strip).join(" ")+" "+((f.camping&&f.camping.perks)||[]).map(p=>p.t).join(" ")+" "+(f.sleeps||"")+" "+(f.length||"")).toLowerCase();}
+function driveMin(f){const c=f.camping||{};if(c.driveMin)return c.driveMin;const m=/(\d)\s*h\s*(\d{0,2})|(\d{2,3})\s*min/.exec(c.driveLabel||"");if(!m)return null;return m[3]?+m[3]:(+m[1]*60+(+m[2]||0));}
 
-
-/* ===================== 💗 COUP DE CŒUR PATRICIA =====================
-   Le rêve de Patricia : raquette l'hiver, fondue devant un feu de foyer, canot l'été,
-   marches dans les feuilles l'automne, cueillette de champignons au printemps, un bon prix, et de la place pour la famille.
-   patScore (0-100) : hiver/raquette 20 · feu de foyer 20 · canot/eau 25 · forêt (marches, champignons) 10 · bon prix 15 · famille 10 (hors budget : −10).
-   Contour rose si patScore ≥ 65. L'agent peut forcer avec patricia:true/false. */
-function _txt(f){return [f.title,f.why,(f.specs||[]).join(" "),((f.camping&&f.camping.perks)||[]).map(p=>p.t).join(" ")].join(" ").toLowerCase();}
-function _flagsTxt(f){return (f.flags||[]).join(" ").toLowerCase();}
-function patInfo(f){
-  const out={score:0,checks:[],pink:false};
-  if(isSold(f)||(f.kind!=="chalet"&&f.kind!=="roulotte")||f.inRadius===false)return out;
-  const t=_txt(f),fl=_flagsTxt(f);let sc=0;const ck=(ok,label)=>{out.checks.push({ok,label});};
-  /* ❄️ Hiver : raquette, accès l'hiver */
-  let w=0;if(f.fourSeason===true)w+=20;if(/raquette|ski de fond|motoneige|mont-sainte-anne|sentier/.test(t))w+=10;
-  if(/non déneigé|pas déneigé|pas d’auto l’hiver|pas d'auto l'hiver|chemin = piste|enclavé|déneigement non garanti/.test(t+" "+fl))w-=15;
-  w=Math.max(0,Math.min(30,w));sc+=w;ck(w>=20,"❄️ 4 saisons, raquette l’hiver");
-  /* 🔥 Feu de foyer (pour la fondue) */
-  let fe=0;if(/foyer au bois|poêle à bois|poêle au bois|foyer \+|foyer et poêle|foyer bois|foyer\b(?! extérieur)/.test(t))fe=20;else if(/foyer extérieur|feux|feu de camp/.test(t))fe=8;
-  sc+=fe;ck(fe>=20,"🔥 Fondue devant le foyer");
-  /* 🛶 Canot l'été */
-  let e=0;if(/lac|fleuve/.test(f.setting||""))e+=5;if(/canot|kayak|quai|chaloupe|pédalo|rivière baignable|baignade|plage|petit lac|bord de l.eau|bord du lac|sur la rivière|vue sur la rivière/.test(t))e+=5;else if(/rivière|ruisseau/.test(t))e+=3;
-  e=Math.min(10,e);sc+=e;ck(e>=5,"🛶 Canot l’été (un plus)");
-  /* 🍂 Forêt : marches d'automne, champignons au printemps */
-  let fo=0;if(/boisé|forêt|sentier|zec|acres|érabl|nature|vallée/.test(t))fo+=4;if((f.setting||"")==="foret")fo+=1;fo=Math.min(5,fo);
-  sc+=fo;ck(fo>=4,"🍂 Feuilles & champignons");
-  /* 💰 Bon prix */
-  let pr=0;const H=hotInfo(f),m=medianFor(f.kind);
-  const over=f.price!=null&&((f.kind==="chalet"&&f.price>400000)||(f.kind==="roulotte"&&f.price>45000));
-  if(m&&f.price!=null&&f.price<=m)pr+=8;if(H.drop)pr+=4;if(H.flame)pr+=7;pr=over?0:Math.min(15,pr);
-  sc+=pr-(over?10:0);ck(pr>=8,"💰 Bon prix");
-  /* 👨‍👩‍👧‍👧 Famille */
-  let fa=0;const ch=/(\d)\s*(ch\.|chambres)/.exec(t+" "+String(f.sleeps||"").toLowerCase());const n=ch?+ch[1]:null;
-  if((n&&n>=3)||/bunk|superposé/.test(t)||(typeof f.sleeps==="number"&&f.sleeps>=6))fa=20;else if(n===2&&/mezzanine|sofa-lit|divan-lit|sous-sol/.test(t))fa=12;else if(n===2||/mezzanine/.test(t))fa=8;
-  sc+=fa;ck(fa>=12,"👨‍👩‍👧‍👧 Inviter la famille");
-  /* Le 4 saisons est la condition n° 1 de Patricia : un chalet 3 saisons ou sans accès l'hiver est plafonné à 40 (pas de contour rose, jamais en vedette). */
-  out.noWinter=f.fourSeason===false||/3 saisons|trois saisons/.test(t)||/non déneigé|pas déneigé|chemin = piste|pas d’auto l’hiver|pas d'auto l'hiver/.test(t+" "+fl);
-  if(out.noWinter)sc=Math.min(sc,40);
-  out.score=Math.round(sc);
-  out.pink=f.patricia===true||(f.patricia!==false&&out.score>=65);
-  return out;
+/* Lecture automatique quand f.crit n'existe pas (roulottes, nouvelles fiches) */
+function autoCrit(f){
+  const t=txt(f),c={};
+  c.saison=f.kind==="roulotte"?"3s":f.fourSeason===true?"4s":f.fourSeason===false?(/convert/.test(t)?"conv":"3s"):"?";
+  c.hiver=/non déneigé|pas déneigé|pas d.auto l.hiver|enclavé/.test(t)?"non":/déneigement non garanti|s.arrête à \d+ ?m/.test(t)?"partiel":(c.saison==="?"?"?":"auto");
+  c.foyer=/foyer au bois|poêle à bois|poêle au bois|foyer et poêle|poêle à combustion|foyer \+ poêle/.test(t)?1:/foyer|poêle/.test(t)?0.5:0;
+  c.feuExt=f.kind==="roulotte"?0.5:/feu|foyer extérieur/.test(t)?1:0.5;
+  c.eau=/quai|bord du lac|bord d.un lac|directement sur le lac|les pieds dans l.eau/.test(t)?"bord-nav":/accès au lac|accès au fleuve|lac privé|plage|canot|kayak/.test(t)?"acces":/rivière|ruisseau/.test(t)?"proche":(f.setting==="lac"||f.setting==="fleuve")?"proche":"non";
+  const ch=/(\d)\s*(ch\.|chambres?)/.exec(t);c.ch=ch?+ch[1]:(typeof f.sleeps==="number"?Math.ceil(f.sleeps/2.5):null);
+  c.extra=/mezzanine|sous-sol|superposé|bunk|annexe|boudoir|dortoir/.test(t);
+  const tr=/terrain\s*(?:boisé\s*)?(?:de\s*)?([\d\s  ]{4,9})\s*pi/.exec(t);c.terrain=tr?+tr[1].replace(/\D/g,""):null;
+  c.voisins=f.kind==="roulotte"?"proches":/sans voisin|aucun voisin|pas de voisin/.test(t)?"aucun":/intime|isolé|boisé/.test(t)?"peu":"proches";
+  c.sports=/mont-sainte-anne|stoneham|le relais|massif|vallée bras-du-nord/.test(t)?"proche":/raquette|ski de fond|sentier|zec|motoneige/.test(t)?"moyen":"loin";
+  const ev=/évaluation[^0-9]{0,40}([\d\s  ]{6,9})\s*\$/.exec(t);c.eval=ev?+ev[1].replace(/\D/g,""):null;
+  c.etat=/sans garantie|bricoleur|à rénover|à refaire|non conforme|projet/.test(t)?"projet":"?";
+  c.auto=true;return c;
 }
-function patHero(){
-  const c=LISTINGS.map(f=>({f,p:patInfo(f)})).filter(x=>x.p.score>0&&x.f.patricia!==false&&(!x.p.noWinter||x.f.patricia===true));
-  c.sort((a,b)=>(b.f.patricia===true)-(a.f.patricia===true)||b.p.score-a.p.score||hotInfo(b.f).hot-hotInfo(a.f).hot);
-  return c.length?c[0].f:null;
+function critOf(f){return f.crit?Object.assign({},f.crit):autoCrit(f);}
+
+const SAISON={"4s":["4 saisons",100,1],"4s?":["4 saisons à confirmer",80,.92],"conv":["3 saisons, convertible",40,.8],"3s":["3 saisons",8,.6],"?":["Saison inconnue",45,.85]};
+const HIVER={auto:[0,""],partiel:[-30,"accès partiel l’hiver"],non:[-55,"pas d’auto l’hiver"],"?":[-10,"accès hiver à confirmer"]};
+const EAU={"bord-nav":[100,"au bord d’un plan d’eau navigable"],acces:[78,"accès à l’eau"],bord:[60,"au bord d’une rivière"],proche:[42,"eau à quelques minutes"],ruisseau:[35,"ruisseau"],vue:[25,"vue sur l’eau"],non:[0,"pas d’eau"]};
+const VOIS={aucun:[100,"aucun voisin"],peu:[75,"peu de voisins"],proches:[38,"voisins proches"],mitoyen:[12,"mur mitoyen"]};
+const SPORT={pied:[100,"pentes ou sentiers à deux pas"],proche:[80,"réseau de sentiers ou ski à moins de 25 min"],moyen:[55,"ski ou sentiers à 25–35 min"],site:[45,"raquette sur le terrain"],loin:[20,"loin des centres de ski"]};
+const ETAT={bon:[85,"bon état ou travaux récents"],moyen:[58,"inspection sérieuse à prévoir"],projet:[25,"travaux importants"],"?":[50,"état inconnu"]};
+
+function indicators(f){
+  const c=critOf(f),r={},why={};
+  const S=SAISON[c.saison]||SAISON["?"],H=HIVER[c.hiver]||HIVER["?"];
+  r.hiver=clamp(S[1]+(c.saison==="3s"?0:H[0]));why.hiver=S[0]+(H[1]?" · "+H[1]:"");
+  const d=driveMin(f);r.proximite=d==null?50:clamp((105-d)/80*100);why.proximite=d==null?"durée inconnue":"≈ "+(d>=60?Math.floor(d/60)+" h "+String(d%60).padStart(2,"0"):d+" min");
+  const V=VOIS[c.voisins]||VOIS.proches;let rf=V[0];const rw=[V[1]];
+  if(c.terrain>=50000){rf+=10;}if(c.terrain&&c.terrain<8000){rf-=10;rw.push("petit terrain");}
+  if(c.bruit){rf-=20;rw.push("route passante");}if(c.internet===false){rf-=20;rw.push("pas d’Internet ni de cellulaire");}
+  r.refuge=clamp(rf);why.refuge=rw.join(" · ");
+  const chs={1:25,2:50,3:80,4:95};let rc=c.ch==null?40:(chs[c.ch]||100);if(c.extra)rc+=15;if(c.sqft&&c.sqft<650)rc-=15;
+  r.recevoir=clamp(rc);why.recevoir=(c.ch==null?"chambres ?":c.ch+" ch.")+(c.extra?" + espace d’appoint":"")+(c.sqft?" · "+c.sqft.toLocaleString("fr-CA")+" pi²":"");
+  let fe=c.foyer*55+c.feuExt*25+((c.terrain||0)>=20000?12:(c.terrain||0)>=10000?6:0)+(c.atelier?8:0);
+  r.feu=clamp(fe);why.feu=[c.foyer===1?"foyer ou poêle à bois":c.foyer?"poêle (type à confirmer)":"pas de feu intérieur",c.feuExt===1?"feux dehors":c.feuExt?"feux dehors à vérifier":"pas de feux dehors",c.atelier?"garage ou atelier":""].filter(Boolean).join(" · ");
+  const E=EAU[c.eau]||EAU.non;r.eau=clamp(E[0]+(c.piscine?10:0));why.eau=E[1]+(c.piscine?" · piscine":"");
+  const P=SPORT[c.sports]||SPORT.loin;r.sports=P[0];why.sports=P[1];
+  const tr=c.terrain;r.nature=tr==null?40:tr>=200000?100:tr>=100000?90:tr>=50000?80:tr>=25000?66:tr>=15000?52:tr>=8000?36:20;
+  why.nature=tr?Math.round(tr).toLocaleString("fr-CA")+" pi²"+(tr>=43560?" (≈ "+(tr/43560).toFixed(1).replace(".",",")+" acre"+(tr>=87120?"s":"")+")":""):"terrain non précisé";
+  const p=c.prixReel||f.price;let pr,pw=[];
+  if(p==null){pr=40;pw.push("prix sur demande");}
+  else{const top=f.kind==="roulotte"?60000:420000,span=f.kind==="roulotte"?50000:320000;pr=clamp((top-p)/span*100);
+    pw.push(fmt(p)+(c.prixReel?" avec taxes":""));
+    if(c.eval){const ratio=p/c.eval;pr+=ratio<=.9?25:ratio<=1.1?15:ratio<=1.3?5:ratio<=1.6?-5:-15;pw.push(ratio<1?Math.round((1-ratio)*100)+" % sous l’évaluation":"+"+Math.round((ratio-1)*100)+" % sur l’évaluation");}
+    const pp=prevPrice(f);if(pp&&pp>f.price){const pct=(pp-f.price)/pp*100;pr+=Math.min(15,pct*1.5);pw.push("baisse de "+Math.round(pct)+" %");}
+    if(f.kind==="chalet"&&p>400000){pr-=15;pw.push("au-dessus du budget");}
+    pr=clamp(pr);}
+  r.prix=pr;why.prix=pw.join(" · ");
+  const T=ETAT[c.etat]||ETAT["?"];r.etat=T[0];why.etat=T[1];
+  return {r,why,c,mult:S[2],saison:S[0]};
+}
+function score(f){
+  const I=indicators(f);let num=0,den=0;IND.forEach(i=>{num+=W[i.k]*I.r[i.k];den+=W[i.k];});
+  const base=den?num/den:0,avgW=den/IND.length||1,k=Math.min(1,W.hiver/avgW);
+  const m=1-(1-I.mult)*k;return Object.assign(I,{base,m,s:Math.round(base*m)});
 }
 
+/* Bandes par percentiles (comme vitrinedemocratique.com) : 5 / 15 / 30 / 30 / 15 / 5 % */
+const BANDS=["Très faible","Faible","Moyen","Bon","Très bon","Exceptionnel"];
+function quant(a,q){if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),p=(s.length-1)*q,i=Math.floor(p);return s[i]+(s[Math.min(i+1,s.length-1)]-s[i])*(p-i);}
+let CUTS=[0,0,0,0,0];
+function band(s){let b=0;CUTS.forEach(c=>{if(s>=c)b++;});return Math.min(5,b);}
 
-/* ===================== BAISSES DE PRIX ===================== */
-/* Une baisse = signal que le vendeur s'impatiente. priceHistory (optionnel) : [{date:"AAAA-MM-JJ",price:N}, ...] du plus ancien au plus récent. */
-function dropLine(f,H){
-  if(!H||!H.drop||isSold(f))return "";
-  const hist=(f.priceHistory||[]).filter(x=>x&&x.price);
-  let nDrops=0;for(let i=1;i<hist.length;i++)if(hist[i].price<hist[i-1].price)nDrops++;
-  const first=hist.length?hist[0].price:prevPrice(f);
-  const tot=first&&first>f.price?first-f.price:H.drop.amount, pct=Math.round(tot/(first||prevPrice(f))*100);
-  const quand=f.priceChanged?" le "+fmtDateFr(f.priceChanged):"";
-  const enVente=f.listed?daysBetween(f.listed,todayISO()):null;
-  let msg="📉 <b>Prix baissé"+quand+"</b> : "+fmtMoney(first||prevPrice(f))+" → "+fmtMoney(f.price)+" (<b>−"+fmtMoney(tot)+"</b>, −"+pct+" %)";
-  if(nDrops>=2)msg+=" · <b>"+nDrops+" baisses</b>";
-  const motive=nDrops>=2||pct>=7||(enVente!=null&&enVente>=90);
-  msg+=motive?". Le vendeur semble s’impatienter : bon levier pour négocier.":". Le vendeur bouge : à surveiller.";
-  if(enVente!=null&&enVente>=90)msg+=" En vente depuis "+joursLabel(enVente)+".";
-  return `<div class="dropline">${msg}</div>`;
-}
-function fmtDateFr(iso){const M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];const [y,m,d]=iso.split("-").map(Number);return d+" "+M[m-1]+(y!==new Date().getFullYear()?" "+y:"");}
-
-/* ===================== DEPUIS COMBIEN DE TEMPS ===================== */
-function joursLabel(n){if(n==null)return "";if(n<1)return "aujourd’hui";if(n<60)return n+" j";const m=Math.round(n/30.4);return m<24?m+" mois":(n/365).toFixed(1).replace(".",",")+" ans";}
-function ageLine(f){
-  const today=todayISO(); const parts=[];
-  const site=f.date?daysBetween(f.date,today):null;
-  if(isSold(f)&&f.soldDate&&f.date){parts.push("Retirée après environ <b>"+joursLabel(daysBetween(f.listed||f.date,f.soldDate))+"</b> en vente");}
-  else{
-    if(f.listed){const tot=daysBetween(f.listed,today);parts.push("En vente depuis "+(f.listedApprox?"environ ":"")+"<b>"+joursLabel(tot)+"</b>");}
-    if(site!=null)parts.push("sur notre site depuis <b>"+joursLabel(site)+"</b>");
-  }
-  if(parts.length){parts[0]=parts[0].charAt(0).toUpperCase()+parts[0].slice(1);} return parts.length?`<div class="ageline">🕒 ${parts.join(" · ")}</div>`:"";
+/* Filtres */
+function pool(){const k=$("#fKind").value;return LISTINGS.filter(f=>(k?f.kind===k:(f.kind==="chalet"||f.kind==="roulotte"))&&f.inRadius!==false);}
+function visible(list){
+  const mx=$("#fMax").value?+$("#fMax").value:null,fav=$("#fFav").checked,rej=$("#fRej").checked,sold=$("#fSold").checked;
+  return list.filter(x=>{const f=x.f,u=us(f.id);
+    if(isSold(f)&&!sold)return false;if(u.rejected&&!rej)return false;if(fav&&!u.fav)return false;
+    if(mx&&(f.price==null||f.price>mx))return false;
+    for(const k in REQ)if(REQ[k]&&x.S.r[k]<60)return false;return true;});
 }
 
-function cardHTML(f){
-  const u=us(f.id);
-  const sold=isSold(f);
-  const kb=kindBadge[f.kind]||["b-roulotte",""];
-  const badges=[`<span class="badge ${kb[0]}">${kb[1]}</span>`];
-  if(f.deal)badges.unshift(`<span class="badge b-deal">★ Coup de cœur</span>`);
-  if(f.terrainInclus)badges.push(`<span class="badge b-terrain">🏕️ Terrain inclus</span>`);
-  if(f.fourSeason===true)badges.push(`<span class="badge b-4s">❄️ 4 saisons</span>`);
-  if(f.inRadius===false)badges.push(`<span class="badge b-radius">Hors rayon</span>`);
-  const H=hotInfo(f);
-  if(H.fresh)badges.unshift(`<span class="badge b-new">🆕 Nouveau</span>`);
-  if(H.drop)badges.unshift(`<span class="badge b-drop">📉 −${fmtMoney(H.drop.amount)}</span>`);
-  if(H.flame)badges.unshift(`<span class="badge b-hot">🔥 Aubaine</span>`);
-  const P=patInfo(f);
-  if(P.pink)badges.unshift(`<span class="badge b-pat">💗 Patricia</span>`);
-  if(sold)badges.unshift(`<span class="badge b-sold">✔ Vendu</span>`);
-  const priceCls = (f.price==null?"pricetag watch":"pricetag")+(sold?" soldp":"");
-  const photo = f.photo?`<img class="photo" src="${f.photo}" alt="Photo réelle — ${f.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();var t=document.getElementById('pt-${f.id}');if(t)t.remove();">`:"";
-  const phototag = f.photo?`<div class="phototag" id="pt-${f.id}">📷 photo réelle · ouvrir l’annonce ↗</div>`:`<div class="phototag illus">✎ illustration</div>`;
-  const stars=[1,2,3,4,5].map(n=>`<span class="star ${u.rating>=n?'on':''}" data-act="star" data-id="${f.id}" data-val="${n}">★</span>`).join("");
-  const flags=(f.flags||[]).map(fl=>`<div class="flag ${/hors rayon|inspection|déjà vendue|1989|2011|aucune/i.test(fl)?'bad':''}">⚠︎ ${fl}</div>`).join("");
-  const specs=(f.specs||[]).map(s=>`<span>${s}</span>`).join(" · ");
-  const camp = f.camping&&f.camping.known
-    ? `<div class="camprow"><span class="cn">🏕️ ${f.camping.name}</span><span>${f.camping.place} · ${f.camping.driveLabel}</span>${f.camping.perks&&f.camping.perks.length?`<div class="campchips">${f.camping.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>`:""}</div>`
-    : `<div class="camprow muted">📍 ${f.camping&&f.camping.place?f.camping.place:"Emplacement à confirmer"} · ${f.region}${f.camping&&f.camping.perks&&f.camping.perks.length?`<div class="campchips">${f.camping.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>`:""}</div>`;
-  return `<article class="card ${u.fav?'fav':''} ${u.rejected?'rejected':''} ${sold?'sold':''} ${P.pink?'pat':''}" id="card-${f.id}">
-    <a class="banner" href="${f.link}" target="_blank" rel="noopener" title="Ouvrir l’annonce">${sceneSVG(f.setting,f.kind)}${photo}
-      <div class="${priceCls}">${H.drop?`<s class="was">${fmtMoney(prevPrice(f))}</s> `+f.priceLabel.replace(/\s*\((était|avant|baissé)[^)]*\)/i,""):f.priceLabel}${f.price!=null?` <small>négo.</small>`:""}</div>
-      <div class="banner-badges">${badges.join("")}</div>
-      ${phototag}
-    </a>
-    <div class="cardbody">
-      <div class="titlerow">
-        <div><h3>${f.title}</h3><div class="specs">${specs}</div>${ageLine(f)}</div>
-        <div class="score ${scoreClass(f.score,f.kind)}"><span class="v">${f.score}</span><span class="s">/100</span></div>
+/* Rendu : critères */
+function renderSliders(){
+  $("#sliders").innerHTML=IND.map(i=>`<div class="sl ${REQ[i.k]?'req':''}"><label data-req="${i.k}" title="Cliquer pour exiger ≥ 60">${i.l}</label><span class="w" id="w-${i.k}">${W[i.k]}</span>
+    <input type="range" min="0" max="10" step="1" value="${W[i.k]}" data-k="${i.k}" aria-label="Poids ${i.l}"><div class="d">${i.d}</div></div>`).join("");
+  document.querySelectorAll(".presets button").forEach(b=>b.classList.toggle("on",Object.keys(PRESETS[b.dataset.p]).every(k=>PRESETS[b.dataset.p][k]===W[k])));
+}
+$("#sliders").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;W[k]=+e.target.value;$("#w-"+k).textContent=W[k];saveW();document.querySelectorAll(".presets button").forEach(b=>b.classList.toggle("on",Object.keys(PRESETS[b.dataset.p]).every(q=>PRESETS[b.dataset.p][q]===W[q])));renderAll();});
+$("#sliders").addEventListener("click",e=>{const k=e.target.dataset.req;if(!k)return;REQ[k]=!REQ[k];saveW();renderSliders();renderAll();});
+document.querySelector(".presets").addEventListener("click",e=>{const p=e.target.dataset.p;if(!p)return;W=Object.assign({},PRESETS[p]);saveW();renderSliders();renderAll();});
+
+/* Rendu : distribution */
+function renderDist(all,shown){
+  const svg=$("#dist"),X=s=>40+s*9.4,H=130,top=18;
+  const bins=new Array(25).fill(0);all.forEach(x=>bins[Math.min(24,Math.floor(x.S.s/4))]++);
+  const mx=Math.max(1,...bins);
+  const edges=[0,...CUTS,100];const shade=["#f3f3f1","#ebebe8","#e2e2de","#d6d6d1","#c9c9c3","#f1d9d5"];
+  let g="";
+  for(let b=0;b<6;b++){const x0=X(edges[b]),x1=X(Math.max(edges[b],edges[b+1]));g+=`<rect x="${x0}" y="${top}" width="${Math.max(0,x1-x0)}" height="${H}" fill="${shade[b]}"/>`;
+    if(x1-x0>40)g+=`<text x="${(x0+x1)/2}" y="${top+14}" text-anchor="middle" font-size="12" font-weight="700" fill="${b===5?'#a8322a':'#555'}">${BANDS[b]}</text>`;}
+  bins.forEach((n,i)=>{if(!n)return;const h=n/mx*(H-26);g+=`<rect x="${X(i*4)+1}" y="${top+H-h}" width="${4*9.4-2}" height="${h}" fill="#111"><title>${i*4}–${i*4+3} : ${n}</title></rect>`;});
+  CUTS.forEach((c,i)=>{g+=`<line x1="${X(c)}" x2="${X(c)}" y1="${top}" y2="${top+H}" stroke="#111" stroke-dasharray="3 3" stroke-width="1"/><text x="${X(c)}" y="${top+H+(i%2?26:13)}" text-anchor="middle" font-size="11" fill="#a8322a" font-weight="700">p${[5,20,50,80,95][i]} · ${Math.round(c)}</text>`;});
+  for(let s=0;s<=100;s+=20)g+=`<text x="${X(s)}" y="${top+H+42}" text-anchor="middle" font-size="11" fill="#6b6b6b">${s}</text>`;
+  g+=`<line x1="${X(0)}" x2="${X(100)}" y1="${top+H}" y2="${top+H}" stroke="#111"/>`;
+  svg.innerHTML=g;
+  $("#distNote").textContent=`${all.length} annonces actives · ${shown} affichées après filtres`;
+}
+
+/* Rendu : cartes */
+function ageLine(f){const t=todayISO(),p=[];
+  if(isSold(f)&&f.soldDate)p.push("retirée après "+jours(daysBetween(f.listed||f.date,f.soldDate)));
+  else{if(f.listed)p.push("en vente depuis "+(f.listedApprox?"≈ ":"")+jours(daysBetween(f.listed,t)));if(f.date)p.push("chez nous depuis "+jours(daysBetween(f.date,t)));}
+  return p.join(" · ");}
+function card(x){
+  const f=x.f,S=x.S,u=us(f.id),b=x.b,sold=isSold(f),pp=prevPrice(f),drop=pp&&f.price&&pp>f.price;
+  const isNew=f.date&&daysBetween(f.date,todayISO())<=7&&(!f.listed||daysBetween(f.listed,todayISO())<=14);
+  const flag=sold?`<span class="flag n">Retirée</span>`:drop&&(pp-f.price)/pp>=.05?`<span class="flag">Baisse −${fmt(pp-f.price)}</span>`:isNew?`<span class="flag n">Nouveau</span>`:"";
+  const ph=f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=noph>pas de photo</div>'">`:`<div class="noph">pas de photo</div>`;
+  const place=(f.camping&&f.camping.place)||f.region||"";
+  const meta=[`<b>${place}</b>`,S.why.proximite,ageLine(f)].filter(Boolean).join(" &nbsp;·&nbsp; ");
+  const mult=S.m<.999?`<div class="mult">${S.saison} : score × ${S.m.toFixed(2).replace(".",",")}</div>`:"";
+  const dropL=drop&&!sold?`<div class="drop">Prix baissé${f.priceChanged?" le "+new Date(f.priceChanged+"T12:00").toLocaleDateString("fr-CA",{day:"numeric",month:"long"}):""} : ${fmt(pp)} → ${fmt(f.price)} (−${Math.round((pp-f.price)/pp*100)} %). Un vendeur qui baisse est souvent prêt à négocier.</div>`:"";
+  const inds=IND.map(i=>{const v=Math.round(S.r[i.k]);return `<div class="ind ${v>=75?'hi':v<35?'lo':''} ${W[i.k]===0?'w0':''}" title="${i.l} : ${S.why[i.k]}"><span class="n">${i.l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`;}).join("");
+  const reasons=IND.map(i=>`<span>${i.l}</span><span>${S.why[i.k]}</span>`).join("");
+  const warn=(f.flags||[]).length?`<ul class="warn">${f.flags.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+  const camp=f.camping&&f.camping.known&&f.kind==="roulotte"?`<div class="src">Camping : ${f.camping.name} — ${(f.camping.perks||[]).map(p=>p.t).join(", ")}</div>`:"";
+  return `<article class="card b${b} ${u.rejected?'rej':''} ${sold?'sold':''}">
+    <a class="ph" href="${f.link}" target="_blank" rel="noopener">${ph}<span class="price">${drop?`<s>${fmt(pp)}</s>`:""}${f.price!=null?fmt(f.price):(f.priceLabel||"Prix ?")}</span>${flag}</a>
+    <div class="body">
+      <div class="top"><div>${f.patricia===true?`<div class="pat">CHOIX DE PATRICIA</div>`:""}<h3>${f.title}</h3><div class="meta">${meta}</div></div>
+        <div class="scw"><div class="sc b${b}" title="${BANDS[b]}">${S.s}</div><div class="bl b${b}">${BANDS[b]}</div></div></div>
+      ${mult}${dropL}
+      <div class="inds">${inds}</div>
+      <details><summary>Détails, points à vérifier</summary>
+        <div class="reasons">${reasons}</div>
+        ${S.c.note?`<div class="src">${S.c.note}</div>`:""}${S.c.auto?`<div class="src">Critères lus automatiquement dans la fiche (pas encore vérifiés à la main).</div>`:""}
+        <div class="why">${f.why||""}</div>${warn}${camp}
+        <div class="src">${(f.specs||[]).join(" · ")}</div>
+        <div class="src">Source : ${f.source||""}</div>
+        <textarea data-note="${f.id}" placeholder="Nos notes…">${u.notes||""}</textarea>
+      </details>
+      <div class="ctl">
+        <button class="fav ${u.fav?'on':''}" data-a="fav" data-id="${f.id}">♥ Favori</button>
+        <button class="${u.visited?'on':''}" data-a="visited" data-id="${f.id}">À visiter</button>
+        <button class="${u.rejected?'on':''}" data-a="rejected" data-id="${f.id}">Rejeter</button>
+        <button class="${u.sold?'on':''}" data-a="sold" data-id="${f.id}">Vendu</button>
+        <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a>
       </div>
-      ${camp}
-      ${dropLine(f,H)}
-      ${P.score>0?`<div class="patline ${P.pink?'on':''}" title="Le rêve de Patricia : 4 saisons 30 · famille 20 · foyer 20 · prix 15 · canot 10 · forêt 5">💗 Rêve de Patricia <b>${P.score}</b>/100 <span class="patchecks">${P.checks.map(c=>`<span class="${c.ok?'ok':'no'}">${c.label}</span>`).join("")}</span></div>`:""}
-      ${H.hot>0?`<div class="hotline ${H.flame?'on':''}" title="Indice aubaine : valeur ajustée à la qualité (40) + baisse de prix (25) + fraîcheur (15) + profil qui part vite (20)">🔥 Indice aubaine <b>${H.hot}</b>/100${H.why.length?' — '+H.why.join(' · '):''}</div>`:""}
-      <div class="why">${f.why}</div>
-      ${flags?`<div class="flags">${flags}</div>`:""}
-      <div class="srcline"><span>Source : ${f.source}</span><a href="${f.link}" target="_blank" rel="noopener">${f.linkLabel} ↗</a></div>
-      <div class="controls">
-        <button class="ctl fav ${u.fav?'on':''}" data-act="fav" data-id="${f.id}">♥ Favori</button>
-        <span class="stars">${stars}</span>
-        <button class="ctl visited ${u.visited?'on':''}" data-act="visited" data-id="${f.id}">✓ À visiter</button>
-        <button class="ctl" data-act="togglenote" data-id="${f.id}">📝 Notes${u.notes?' •':''}</button>
-        <button class="ctl rej ${u.rejected?'on':''}" data-act="reject" data-id="${f.id}">🗑 ${u.rejected?'Rejeté':'Rejeter'}</button>
-        <button class="ctl sold ${u.sold?'on':''}" data-act="sold" data-id="${f.id}"${f.sold===true?' title="Marquée vendue par l’agent"':''}>🏷️ ${u.sold?'Vendu ✓':(f.sold===true?'Vendu (agent)':'Marquer vendu')}</button>
-      </div>
-      <div class="notebox ${u.notes?'open':''}" id="note-${f.id}">
-        <textarea data-act="note" data-id="${f.id}" placeholder="Questions au vendeur, frais de terrain, à montrer à Patricia…">${u.notes||""}</textarea>
-      </div>
-    </div>
-  </article>`;
+    </div></article>`;
 }
-
-function renderCards(){
-  const hero=patHero();
-  $("#patHero").innerHTML = hero ? `<div class="pathero"><div class="pathero-h"><span class="eyebrow">En tout premier</span><h2>💗 Le coup de cœur de Patricia</h2><p>Raquette l’hiver, fondue devant le foyer, canot l’été, feuilles et champignons, un bon prix et de la place pour la famille : l’annonce qui coche le plus de cases de son rêve.</p></div><div class="grid">${cardHTML(hero)}</div></div>` : "";
-  const list=filtered().filter(x=>!hero||x.id!==hero.id);
-  $("#cards").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">Aucune annonce avec ces filtres. 🐦<br>Essayez de retirer le filtre de rayon ou de prix.</div>`;
+function renderAll(){
+  const all=pool().filter(f=>!isSold(f)&&!us(f.id).rejected).map(f=>({f,S:score(f)}));
+  const sc=all.map(x=>x.S.s);CUTS=[.05,.2,.5,.8,.95].map(q=>quant(sc,q));
+  let list=pool().map(f=>({f,S:score(f)}));list.forEach(x=>x.b=band(x.S.s));
+  list=visible(list);
+  const so=$("#fSort").value;
+  const dropPct=f=>{const pp=prevPrice(f);return pp&&f.price&&pp>f.price?(pp-f.price)/pp:0;};
+  list.sort((a,b)=>so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
+  renderDist(all,list.length);
+  $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.</div>`;
+  $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"");
 }
-function median(arr){if(!arr.length)return null;const s=[...arr].sort((a,b)=>a-b);const m=Math.floor(s.length/2);return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2);}
-function renderStats(){
-  const inRdispo=LISTINGS.filter(f=>f.inRadius!==false&&f.kind==="roulotte"&&!isSold(f));
-  const favs=LISTINGS.filter(f=>us(f.id).fav).length;
-  const soldN=LISTINGS.filter(f=>isSold(f)).length;
-  const prices=LISTINGS.filter(f=>f.kind==="roulotte"&&f.price!=null&&!isSold(f)).map(f=>f.price);
-  const med=median(prices);
-  const chDispo=LISTINGS.filter(f=>f.inRadius!==false&&f.kind==="chalet"&&!isSold(f));
-  const chMed=median(chDispo.filter(f=>f.price!=null).map(f=>f.price));
-  const deals=LISTINGS.filter(f=>f.price!=null&&f.price<=35000&&f.kind==="roulotte"&&!isSold(f)).length;
-  $("#stats").innerHTML=`
-    <div class="stat"><div class="n">${LISTINGS.filter(x=>hotInfo(x).flame).length}</div><div class="l">🔥 aubaines</div></div>
-    <div class="stat"><div class="n">${LISTINGS.filter(x=>hotInfo(x).drop).length}</div><div class="l">📉 baisses de prix</div></div>
-    <div class="stat"><div class="n">${chDispo.length}</div><div class="l">chalets dispo (rayon)</div></div>
-    <div class="stat"><div class="n">${chMed?Math.round(chMed/1000)+' k$':'–'}</div><div class="l">prix médian chalets</div></div>
-    <div class="stat"><div class="n">${inRdispo.length}</div><div class="l">roulottes dispo (rayon)</div></div>
-    <div class="stat"><div class="n">${deals}</div><div class="l">≤ 35 k$ (dispo)</div></div>
-    <div class="stat"><div class="n">${med?Math.round(med/1000)+' k$':'–'}</div><div class="l">prix médian roulottes</div></div>
-    <div class="stat"><div class="n">${favs}</div><div class="l">vos favoris ♥</div></div>
-    <div class="stat"><div class="n">${soldN}</div><div class="l">vendus / retirés</div></div>`;
-}
-
-$("#cards").addEventListener("click",e=>{
-  const t=e.target.closest("[data-act]");if(!t)return;
-  const id=t.dataset.id,act=t.dataset.act,u=us(id);
-  if(act==="fav"){u.fav=!u.fav;commit();renderCards();}
-  else if(act==="visited"){u.visited=!u.visited;commit();renderCards();}
-  else if(act==="reject"){u.rejected=!u.rejected;commit();renderCards();}
-  else if(act==="sold"){u.sold=!u.sold;commit();renderCards();}
-  else if(act==="star"){const v=+t.dataset.val;u.rating=(u.rating===v?0:v);commit();renderCards();}
-  else if(act==="togglenote"){$("#note-"+id).classList.toggle("open");}
-});
-$("#cards").addEventListener("input",e=>{const t=e.target.closest("[data-act='note']");if(!t)return;us(t.dataset.id).notes=t.value;saveState(STATE);});
-["fType","fSort","fMax","fFav","fRej","fRadius","fHideSold"].forEach(id=>$("#"+id).addEventListener("change",renderCards));
-
-$("#btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-roulotte-mes-notes.json";a.click();URL.revokeObjectURL(a.href);});
+$("#cards").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const u=us(b.dataset.id);u[b.dataset.a]=!u[b.dataset.a];saveState(STATE);renderAll();});
+$("#cards").addEventListener("change",e=>{const id=e.target.dataset.note;if(!id)return;us(id).notes=e.target.value;saveState(STATE);});
+["#fKind","#fSort","#fMax","#fFav","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));window.scrollTo(0,0);}));
+$("#btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-chalet-nos-notes.json";a.click();URL.revokeObjectURL(a.href);});
 $("#btnImport").addEventListener("click",()=>$("#fileImport").click());
-$("#fileImport").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);STATE=Object.assign({},STATE,d);saveState(STATE);renderCards();renderStats();alert("Notes importées ✓");}catch(err){alert("Fichier invalide.");}};r.readAsText(file);});
+$("#fileImport").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{STATE=Object.assign({},STATE,JSON.parse(r.result));saveState(STATE);renderAll();}catch(err){alert("Fichier invalide.");}};r.readAsText(file);});
 
-function renderMap(){
-  $("#pinsSectors").innerHTML=SECTORS.filter(s=>s.mapx!=null).map(s=>{
-    const col=s.score>=85?"#C9A84C":(s.score>=78?"#5E7256":"#7C8A82");
-    return `<g class="pin sector" data-id="${s.id}"><circle class="dot" cx="${s.mapx}" cy="${s.mapy}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${s.mapx}" y="${s.mapy-13}" text-anchor="middle">${s.title.replace(/^Camping (Plage )?/,'').replace(' (Parkbridge)','')}</text></g>`;
-  }).join("");
-  $("#pinsListings").innerHTML=LISTINGS.filter(f=>f.mapx!=null&&(f.kind==="roulotte"||f.kind==="chalet")).map(f=>{
-    return `<g class="pin listing" data-id="${f.id}"><rect class="dot" x="${f.mapx-13}" y="${f.mapy-9}" width="26" height="18" rx="5" fill="#C9A84C" stroke="#fff" stroke-width="2"/><text x="${f.mapx}" y="${f.mapy+3.5}" text-anchor="middle">${Math.round(f.price/1000)}k</text></g>`;
-  }).join("");
-  document.querySelectorAll(".pin.listing").forEach(p=>p.addEventListener("click",()=>jumpToCard(p.dataset.id)));
-  document.querySelectorAll(".pin.sector").forEach(p=>p.addEventListener("click",()=>{switchView("secteurs");const el=$("#g-"+p.dataset.id);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});}}));
+/* Journal et méthode */
+function renderJournal(){$("#jr").innerHTML=JOURNAL.map(j=>`<div class="jr"><div class="d">${j.date}</div><h4>${strip(j.title).replace(/^[^\wÀ-ÿ«]+/,"")}</h4><p>${j.body}</p></div>`).join("");}
+function renderMethode(){
+  const rows=[
+   ["Hiver","4 saisons confirmé 100 · à confirmer 80 · saison inconnue 45 · 3 saisons convertible 40 · 3 saisons 8. Accès partiel l’hiver −30, pas d’auto l’hiver −55."],
+   ["Proximité","100 à 25 min ou moins, puis linéaire jusqu’à 0 à 1 h 45 (45 min = 75, 1 h = 56, 1 h 30 = 19)."],
+   ["Refuge","Aucun voisin 100 · peu 75 · proches 38 · mur mitoyen 12. Grand terrain +10, petit −10, route passante −20, pas d’Internet ni de cellulaire −20."],
+   ["Recevoir","1 ch. 25 · 2 ch. 50 · 3 ch. 80 · 4 ch. 95 · 5+ 100. Espace d’appoint (sous-sol, mezzanine, annexe, boudoir) +15, moins de 650 pi² −15."],
+   ["Feu et projets","Foyer ou poêle à bois intérieur 55, feux dehors 25, grand terrain jusqu’à 12, garage ou atelier 8."],
+   ["Eau","Bord d’un plan d’eau navigable 100 · accès à l’eau 78 · bord de rivière 60 · eau à quelques minutes 42 · ruisseau 35 · vue 25. Piscine +10."],
+   ["Sports d’hiver","Pentes ou sentiers à deux pas 100 · à moins de 25 min 80 · 25–35 min 55 · raquette sur le terrain 45 · loin 20."],
+   ["Nature et jardin","Selon le terrain : 200 000 pi² et plus 100 · 100 000 90 · 50 000 80 · 25 000 66 · 15 000 52 · 8 000 36 · plus petit 20."],
+   ["Prix","Position dans le budget (100 k$ ≈ 100, 260 k$ ≈ 50, 420 k$ = 0), écart à l’évaluation municipale (+25 à −15), baisse de prix (jusqu’à +15), au-dessus de 400 k$ −15."],
+   ["État","Bon ou travaux récents 85 · inspection sérieuse 58 · travaux importants 25 · inconnu 50."]];
+  $("#meth").innerHTML=`<div class="prose">
+  <h2>Comment on calcule le score</h2>
+  <p>Chaque annonce reçoit dix notes sur 100, une par critère. Le score est leur moyenne pondérée par les curseurs (tous égaux par défaut). Un chalet qui n’est pas 4 saisons est ensuite multiplié : <b>× 0,6</b> pour un 3 saisons, <b>× 0,8</b> s’il est convertible, <b>× 0,85</b> si la saison est inconnue, <b>× 0,92</b> si le 4 saisons reste à confirmer. Cette pénalité suit le poids « Hiver » : mise à zéro, elle disparaît. Un 3 saisons ne remonte donc que s’il est exceptionnel sur tout le reste.</p>
+  <p>La couleur du cercle situe le score dans la distribution des annonces actives du même type, en bandes de percentiles (5 / 15 / 30 / 30 / 15 / 5 %). Seule la bande « Exceptionnelle » est en couleur.</p>
+  <p>Pour les chalets, les critères de base (saison, accès l’hiver, foyer, eau, chambres, terrain, voisins, sports, évaluation, état) sont vérifiés à la main fiche par fiche. Pour les autres annonces, ils sont lus automatiquement et la fiche le signale.</p>
+  <table class="t"><tr><th>Critère</th><th>Barème</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table>
+  <h3>Les sources vérifiées</h3>
+  <table class="t">${SITES.map(s=>`<tr><td><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></td><td>${s.note}</td></tr>`).join("")}</table>
+  <h3>Les campings (pour les roulottes)</h3>
+  <table class="t">${SECTORS.map(s=>`<tr><td><b>${s.title}</b><br><span style="color:#6b6b6b">${s.place} · ${s.driveLabel}${s.fourSeason?" · 4 saisons":""}</span></td><td>${strip(s.why)}</td></tr>`).join("")}</table>
+  </div>`;
 }
-function jumpToCard(id){
-  switchView("palmares");
-  $("#fRadius").checked=false;$("#fType").value="";$("#fFav").checked=false;$("#fMax").value="";
-  renderCards();
-  const c=$("#card-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");}
-}
-
-function renderGuide(){
-  $("#guide").innerHTML=[...SECTORS].sort((a,b)=>b.score-a.score).map(s=>`
-    <div class="gcard" id="g-${s.id}">
-      <div class="gbanner">${sceneSVG(s.setting,'roulotte')}<div class="gscore score ${scoreClass(s.score,'sector')}"><span class="v">${s.score}</span><span class="s">/100</span></div></div>
-      <div class="gbody">
-        <h3>${s.title}</h3>
-        <div class="gmeta"><span>📍 ${s.place}</span><span>🚗 ${s.driveLabel}</span>${s.fourSeason===true?'<span>❄️ 4 saisons</span>':(s.fourSeason===false?'<span>☀️ 3 saisons</span>':'')}<span>${'🌲'.repeat(s.intimacy||1)} intimité</span></div>
-        <div class="campchips">${s.perks.map(p=>`<span class="chip">${p.i} ${p.t}</span>`).join("")}</div>
-        <div class="why" style="margin-top:10px">${s.why}</div>
-        <div class="proscons">
-          <div class="pc pros"><h4>✓ Pour</h4><ul>${s.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div>
-          <div class="pc cons"><h4>✕ Contre</h4><ul>${s.cons.map(c=>`<li>${c}</li>`).join("")}</ul></div>
-        </div>
-        ${s.reviewNote?`<div class="reviewq">« ${s.reviewNote} »</div>`:""}
-        <div class="srcline" style="margin-top:10px"><a href="${s.listingsLink}" target="_blank" rel="noopener">🚐 Roulottes à vendre ici ↗</a><a href="${s.link}" target="_blank" rel="noopener">${s.linkLabel} ↗</a></div>
-      </div>
-    </div>`).join("");
-}
-
-function renderRubric(){const max=Math.max(...RUBRIC.map(r=>r.w));$("#rubric").innerHTML=RUBRIC.map(r=>`<div class="row"><span class="rl">${r.label}</span><span class="bar" style="width:${(r.w/max)*100}%"></span><span class="rn">${r.w} pts</span></div>`).join("");}
-function renderSites(){$("#sitelist").innerHTML=SITES.map(s=>`<div class="site ${s.prime?'prime':''}"><h4>${s.icon} ${s.name}</h4><div class="u"><a href="${s.url}" target="_blank" rel="noopener">${s.url.replace(/^https?:\/\//,'').slice(0,44)}…</a></div><div class="note">${s.note}</div><div class="freq">Vérifié : ${s.freq}</div></div>`).join("");}
-function renderJournal(){$("#timeline").innerHTML=JOURNAL.map(j=>`<div class="tl"><div class="d">${j.date}</div><h4>${j.title}</h4><p>${j.body}</p></div>`).join("");}
-
-function switchView(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id===v));window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchView(t.dataset.view)));
-
 $("#lastUpd").textContent=LAST_UPDATED;
-renderStats();renderCards();renderMap();renderGuide();renderRubric();renderSites();renderJournal();
+$("#nbAct").textContent=LISTINGS.filter(f=>f.kind==="chalet"&&!isSold(f)&&f.inRadius!==false).length+" chalets actifs";
+renderSliders();renderAll();renderJournal();renderMethode();
 </script>
 </body>
 </html>
