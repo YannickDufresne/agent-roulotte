@@ -878,7 +878,8 @@ function renderAll(){
   list=visible(list);
   const so=$("#fSort").value;
   const dropPct=f=>{const pp=prevPrice(f);return pp&&f.price&&pp>f.price?(pp-f.price)/pp:0;};
-  list.sort((a,b)=>so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
+  const crK=so.startsWith("c:")?so.slice(2):null,suK=so.startsWith("s:")?so.slice(2).split("."):null;
+  list.sort((a,b)=>crK?(b.S.r[crK]-a.S.r[crK])||b.S.s-a.S.s:suK?(b.S.sub[suK[0]][suK[1]]-a.S.sub[suK[0]][suK[1]])||b.S.s-a.S.s:so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
   renderDist(all,list.length);
   $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.</div>`;
   $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"");
@@ -910,6 +911,11 @@ function renderMethode(){
   <table class="t">${SECTORS.map(s=>`<tr><td><b>${s.title}</b><br><span style="color:#6b6b6b">${s.place} · ${s.driveLabel}${s.fourSeason?" · 4 saisons":""}</span></td><td>${strip(s.why)}</td></tr>`).join("")}</table>
   </div>`;
 }
+/* Tri par critère et sous-critère */
+(function(){const sel=$("#fSort");const g1=document.createElement("optgroup");g1.label="Par critère";IND.forEach(i=>{const o=document.createElement("option");o.value="c:"+i.k;o.textContent=i.l;g1.appendChild(o);});sel.appendChild(g1);
+ IND.filter(i=>i.subs.length>1).forEach(i=>{const g=document.createElement("optgroup");g.label=i.l+" — sous-critères";i.subs.forEach(su=>{const o=document.createElement("option");o.value="s:"+i.k+"."+su.k;o.textContent=su.l;g.appendChild(o);});sel.appendChild(g);});
+ try{const v=localStorage.getItem("agentChalet.tri");if(v&&[...sel.options].some(o=>o.value===v))sel.value=v;}catch(e){}
+ sel.addEventListener("change",()=>{try{localStorage.setItem("agentChalet.tri",sel.value);}catch(e){}});})();
 $("#lastUpd").textContent=LAST_UPDATED;
 $("#nbAct").textContent=LISTINGS.filter(f=>f.kind==="chalet"&&!isSold(f)&&f.inRadius!==false).length+" chalets actifs";
 renderSliders();renderAll();renderJournal();renderMethode();
