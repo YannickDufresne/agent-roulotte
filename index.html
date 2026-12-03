@@ -35,7 +35,11 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .sl .w{font-size:12px;color:var(--gris);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
 .sl input{grid-column:1/3;width:100%;accent-color:var(--encre);margin:2px 0 0}
 .sl .d{grid-column:1/3;font-size:11.5px;color:var(--gris);line-height:1.25}
-.sl.req label::after{content:" · exigé ≥ 60";color:var(--accent);font-weight:600;font-size:11px}
+.sl.req>label:first-child::after{content:" · exigé ≥ 60";color:var(--accent);font-weight:600;font-size:11px}
+.exi{grid-column:1/3;display:flex;gap:5px;align-items:center;font-size:11.5px;color:var(--gris);cursor:pointer;margin-top:2px}
+.sl .exi{font-size:11.5px;font-weight:400;color:var(--gris)}
+.sl .exi input{margin:0;width:auto;grid-column:auto;accent-color:var(--accent)}
+.reqbar{font-size:12.5px;color:var(--accent);font-weight:600}.reqbar button{font:inherit;font-size:12px;margin-left:6px;border:1px solid var(--accent);color:var(--accent);background:var(--blanc);border-radius:4px;padding:1px 8px;cursor:pointer}
 .sl label{cursor:pointer}
 .hint{font-size:12px;color:var(--gris);margin-top:8px}
 #dist{width:100%;height:auto;display:block;margin-top:4px}
@@ -177,7 +181,7 @@ footer .btn{margin-right:6px}
     <div class="panel-h"><h2>Nos critères — poids</h2>
       <div class="presets"><button data-p="egal">Égal</button> <button data-p="patricia">Patricia</button> <button data-p="yannick">Yannick</button></div></div>
     <div class="sliders" id="sliders"></div>
-    <div class="hint">Cliquez sur le nom d’un critère pour l’exiger (≥ 60). Dépliez « sous-critères » pour affiner (ex. : eau navigable, baignade, pêche). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible) en proportion du poids « Hiver ».</div>
+    <div class="hint">Par défaut, rien n’est exclu. Cochez « exiger 60 et plus » sous un critère pour cacher les annonces qui n’y arrivent pas. Dépliez « sous-critères » pour affiner (ex. : eau navigable, baignade, pêche). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible) en proportion du poids « Hiver ».</div>
   </div>
   <div class="panel">
     <div class="panel-h"><h2>Distribution des scores</h2><span class="hint" id="distNote" style="margin:0"></span></div>
@@ -190,7 +194,7 @@ footer .btn{margin-right:6px}
     <label><input type="checkbox" id="fFav"> Favoris</label>
     <label><input type="checkbox" id="fRej"> Rejetés</label>
     <label><input type="checkbox" id="fSold"> Vendus</label>
-    <span class="count" id="count"></span>
+    <span class="reqbar" id="reqbar"></span><span class="count" id="count"></span>
   </div>
   <div class="panel mapp" id="mapPanel">
     <div class="panel-h"><h2>Carte</h2><span class="hint" id="mapNote" style="margin:0"></span><button class="btn" id="mapToggle">Masquer la carte</button></div>
@@ -612,6 +616,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
+  {"date": "2 décembre 2026", "title": "⚖️ Terrains notés sur leurs seuls critères pertinents; exigences sur demande seulement", "body": "Deux ajustements demandés par Yannick. <b>Terrains</b> : les critères qui dépendent du chalet à bâtir (Recevoir, le foyer, l’extérieur et l’intérieur) ne reçoivent plus une note neutre de 50 : ils sont retirés, et le score est la moyenne pondérée des critères restants, toujours sur 100, donc comparable à celui d’un chalet. <b>Exigences</b> : on n’exige plus un critère en cliquant sur son nom (trop facile à activer sans le vouloir, et ça cachait tous les terrains). Il faut cocher « exiger 60 et plus » sous le critère; les exigences actives s’affichent dans la barre de filtres avec un bouton « Tout retirer », et les anciennes exigences enregistrées ont été effacées."},
   {"date": "2 décembre 2026", "title": "🗺️ Une carte et 32 terrains à bâtir", "body": "Deux demandes de Yannick. <b>La carte</b> : sous les filtres, une carte en noir et blanc place chaque annonce avec son score (rond = chalet, carré = terrain, losange = roulotte; noir = exceptionnel). Elle suit les filtres et les poids, et chaque fiche a un bouton « Carte ». Les chalets avec adresse sont géocodés; les autres sont au centre de leur municipalité, ce que la bulle précise. <b>Les terrains</b> : 354 terrains Centris lus dans une cinquantaine de municipalités de villégiature, 32 retenus et notés avec les mêmes critères, adaptés (budget propre aux terrains, état = « prêt à construire », beauté du site seulement). Chaque terrain affiche un <b>projet complet</b> estimé (terrain + chalet de 900 pi² + puits et fosse) pour le comparer à un chalet existant. Au score par défaut, en tête : le terrain bordé par un lac sans moteur à Sainte-Christine-d’Auvergne (124 900 $), les 168 000 pi² avec vue sur les montagnes à Sainte-Brigitte-de-Laval (150 000 $), la terre à bois de 355 000 pi² à Saint-Léonard (99 900 $, projet déjà accepté) et l’accès au lac Boies à Saint-Ferréol (85 000 $). À retenir : une fois le chalet bâti, le projet complet tourne autour de 300 à 540 k$ selon le terrain, souvent plus qu’un chalet existant. Le terrain est surtout une façon d’acheter un site maintenant et de bâtir plus tard."},
   {"date": "1er décembre 2026", "title": "💸 Frais annuels et potentiel d’investissement", "body": "Deux ajouts demandés par Yannick. <b>Frais annuels</b> : nouveau sous-critère du Prix qui compte les taxes municipales et scolaires réelles (relevées sur Centris et DuProprio pour 50 annonces) et les frais connus (déneigement de rue, rue privée, bail de terre publique du Lac Miroir, terrains de camping). De 0 $ (100) à 6 000 $/an (0), 3 000 $ valant 50. On les voit dans les détails de chaque fiche et dans le ⓘ du prix. L’assurance et l’énergie ne sont pas comptées : prévoyez-les à part. Écarts frappants : 350 $/an pour le chalet de la Talayarde (terre publique, bail en plus), 930 $ aux Éboulements, mais 3 400 à 5 200 $ à Montauban, Sainte-Brigitte et au jumelé de Saint-Ferréol.<br><br><b>Investissement</b> : nouveau critère, <b>à poids zéro par défaut</b> pour ne pas déformer la recherche d’un refuge familial. Sous-critères : location court terme (permise, sous conditions, 31 jours et plus seulement, non permise ou à vérifier; depuis 2023, l’enregistrement à la CITQ est obligatoire et les municipalités peuvent l’interdire selon le zonage), attrait locatif (pentes, eau, distance) et potentiel d’amélioration. Montez le curseur pour en tenir compte, ou triez par « Investissement » ou « Location court terme ». Rappel : un chalet qui n’est pas votre résidence principale paie de l’impôt sur le gain en capital à la revente; un comptable pourra vous conseiller."},
   {"date": "1er décembre 2026", "title": "🔎 Grand balayage d’exhaustivité : 13 propriétés qu’on ne voyait pas, dont une maison ancestrale face au fleuve à Saint-Tite-des-Caps et un chalet au bord d’un lac à Saint-Ferréol", "body": "Yannick craignait que le site ne soit pas exhaustif. Il avait raison sur un point : on ne lisait que la catégorie « chalet » de Centris. Ce passage a balayé la catégorie <b>« maison »</b> dans 27 municipalités de villégiature du rayon (de Saint-Raymond à Petite-Rivière-Saint-François, de Stoneham à Lac-aux-Sables), gardé celles sous 400 000 $ avec un grand terrain ou de l’eau, puis lu chaque fiche. Aussi lus : les <b>fermettes</b> (Capitale-Nationale et Mauricie), les <b>526 terrains</b> de la Capitale-Nationale (239 dans nos municipalités, description lue une à une : aucun avec un chalet habitable), <b>Kijiji immobilier</b> (qui reprend DuProprio), <b>LesPAC immo</b> (26 chalets dans tout le Québec, rien d’utile), le groupe Facebook « Chalet à vendre » (surtout hors région) et les chalets sur bail ou en zec (rien de neuf). Les <b>ventes pour taxes</b> des MRC ont eu lieu en juin 2026 : un rappel est prévu en avril pour celles de 2027.<br><br><b>💗 Pour Patricia :</b> le <b>193, rue de la Loutre</b> à Saint-Ferréol (295 000 $, DuProprio) : chalet 4 saisons <b>au bord d’un lac</b>, foyer et chauffage au bois, sentier derrière, Mont-Sainte-Anne à 15 min, vendu meublé — mais petit (2 chambres, 753 pi²). <b>🌅 Le plus beau :</b> la <b>maison ancestrale de 1920 du 85, avenue de la Montagne</b> à Saint-Tite-des-Caps (365 000 $) : vue sur le fleuve, foyer au bois, 76 000 pi² sans voisins, entre le Mont-Sainte-Anne et le Massif.<br><br><b>Les autres ajouts :</b> chalet neuf meublé avec quai sur la rivière Sainte-Anne à Sainte-Christine (399 900 $); chalet neuf de 3 chambres avec accès au lac et à la Batiscan à Lac-aux-Sables (399 000 $); maison centenaire rénovée de 3 chambres sur 118 000 pi² aux Éboulements (369 900 $); accès au lac Sept-Îles et à la plage à Saint-Raymond (319 000 $); chalet de 2014 avec foyer près du Massif à Saint-Tite (349 000 $); chalet neuf sur la Batiscan à Notre-Dame-de-Montauban (279 900 $, 1 chambre); 4 chambres avec piscine sur la rivière du Gouffre à Saint-Urbain (269 000 $); chalet au bord de la rivière Sainte-Anne avec atelier à Saint-Alban (199 000 $); fermette de 5 chambres avec grange à Saint-Ubalde (199 900 $, à rénover); jumelé de 4 chambres au pied du Mont-Sainte-Anne (374 900 $); deux chalets 3 saisons sur le fleuve à Sainte-Croix (269 000 $). Toutes ont une photo, une note de beauté et leurs critères vérifiés.<br><br><b>Vérification :</b> les chalets DuProprio marqués « vendus » le 29 novembre le sont bien (DuProprio redirige vers « chalet vendu »), même si Kijiji affiche encore certaines copies. <b>Écarté :</b> une grande maison de 6 chambres à Petite-Rivière-Saint-François (allure de multilogement en bord de rue).<br><br><i>Rappel : créez des alertes Centris et DuProprio de votre côté, elles sont plus rapides que nos deux passages par semaine.</i>"},
@@ -737,10 +742,13 @@ const SW0={};IND.forEach(i=>i.subs.forEach(s=>SW0[i.k+"."+s.k]=s.w));
 const W_KEY="agentChalet.poids.v1";
 const _wst=(()=>{try{return JSON.parse(localStorage.getItem(W_KEY)||"{}");}catch(e){return {};}})();
 let W=Object.assign({},PRESETS.egal,_wst.w||{});
-let REQ=_wst.req||{};
+/* Exigences (≥ 60) : seulement si on les active soi-même; anciennes exigences enregistrées ignorées */
+const REQ_KEY="agentChalet.exige.v2";
+let REQ=(()=>{try{return JSON.parse(localStorage.getItem(REQ_KEY)||"{}");}catch(e){return {};}})();
+function saveReq(){try{localStorage.setItem(REQ_KEY,JSON.stringify(REQ));}catch(e){}}
 let SW=Object.assign({},SW0,_wst.sw||{});
 const OPEN=new Set();
-function saveW(){try{localStorage.setItem(W_KEY,JSON.stringify({w:W,req:REQ,sw:SW}));}catch(e){}}
+function saveW(){try{localStorage.setItem(W_KEY,JSON.stringify({w:W,sw:SW}));}catch(e){}}
 
 const LS_KEY="agentRoulotte.v1";
 function loadState(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){return {};}}
@@ -800,13 +808,11 @@ function indicators(f){
   put("refuge","connexion",c.internet===false?0:c.internet===true?100:80,c.internet===false?"ni Internet ni cellulaire":c.internet===true?"Internet":"Internet à confirmer");
   const TER=f.kind==="terrain";
   if(c.foyer==null||c.feuExt==null){const ac=autoCrit(f);if(c.foyer==null)c.foyer=ac.foyer;if(c.feuExt==null)c.feuExt=TER?.5:ac.feuExt;}
-  if(TER){put("recevoir","chambres",50,"à bâtir selon vos plans");put("recevoir","appoint",50,"");put("recevoir","superficie",50,"");}
-  else{const chs={1:25,2:50,3:80,4:95};put("recevoir","chambres",c.ch==null?40:(chs[c.ch]||100),c.ch==null?"chambres ?":c.ch+" ch.");
+  if(!TER){const chs={1:25,2:50,3:80,4:95};put("recevoir","chambres",c.ch==null?40:(chs[c.ch]||100),c.ch==null?"chambres ?":c.ch+" ch.");
   put("recevoir","appoint",c.extra?100:30,c.extra?"espace d’appoint":"pas d’espace d’appoint signalé");
   put("recevoir","superficie",c.sqft?(c.sqft-500)/10:55,c.sqft?c.sqft.toLocaleString("fr-CA")+" pi²":"superficie inconnue");}
   const tr=c.terrain||0;
-  if(TER)put("feu","foyer",50,"foyer à prévoir dans la construction");
-  else put("feu","foyer",c.foyer*100,c.foyer===1?"foyer ou poêle à bois":c.foyer?"poêle (type à confirmer)":"pas de feu intérieur");
+  if(!TER)put("feu","foyer",c.foyer*100,c.foyer===1?"foyer ou poêle à bois":c.foyer?"poêle (type à confirmer)":"pas de feu intérieur");
   put("feu","feuExt",c.feuExt*100,c.feuExt===1?"feux dehors":c.feuExt?"feux dehors à vérifier":"pas de feux dehors");
   const sa=c.sauna===true||/sauna/.test(t)&&!/sans sauna/.test(t);
   put("feu","sauna",sa?100:c.sauna==="place"?60:tr>=20000?40:10,sa?"sauna":c.sauna==="place"?"place prévue pour un sauna":tr>=20000?"assez de terrain pour en bâtir un":"pas de sauna");
@@ -837,18 +843,20 @@ function indicators(f){
    else{const tot=(tx||0)+au,k=n=>Math.round(n/50)*50;put("prix","frais",(6000-tot)/60,(c.taxes!=null?"":"≈ ")+fmt(c.taxes!=null?tot:k(tot))+"/an"+(c.taxes!=null?" (taxes "+fmt(c.taxes)+(au?" + "+(c.fraisNote||"autres frais")+" "+fmt(au):"")+")":(tx?" (taxes estimées"+(au?" + "+(c.fraisNote||"autres frais")+" "+fmt(au):"")+")":" ("+(c.fraisNote||"frais")+")")));}}
   const T=(TER?ETAT_T:ETAT)[c.etat]||ETAT["?"];put("etat","etat",T[0],T[1]);
   const be=c.beaute||f.beaute||{},bn=v=>v==null?50:(v-1)/4*100,bl=(v,x)=>v==null?x+" pas encore évalué":x+" "+String(v).replace(".",",")+"/5";
-  if(TER){const sv=bn(be.site),sl=be.site==null?"pas de photo du site":"site "+String(be.site).replace(".",",")+"/5 (terrain : tout est dans le site)";put("beaute","ext",sv,sl);put("beaute","int",sv,"");put("beaute","site",sv,"");}
+  if(TER){put("beaute","site",bn(be.site),be.site==null?"pas de photo du site":bl(be.site,"site"));}
   else{put("beaute","ext",bn(be.ext),bl(be.ext,"extérieur"));put("beaute","int",bn(be.int),bl(be.int,"intérieur"));put("beaute","site",bn(be.site),bl(be.site,"paysage"));}
   {const L0={oui:[100,"location court terme permise"],cond:[70,"location court terme sous conditions"],"31":[35,"location de 31 jours et plus seulement"],non:[0,"location court terme non permise"]}[c.str]||[40,"location court terme à vérifier"];put("invest","location",L0[0],L0[1]);
    const at=.4*sub.sports.ski+.35*sub.eau.navigable+.25*sub.proximite.route;put("invest","attrait",at,at>=70?"fort attrait locatif":at>=45?"attrait locatif moyen":"attrait locatif faible");
    if(TER&&!c.potentiel)put("invest","amelio",60,"on bâtit à son goût");else put("invest","amelio",c.potentiel?100:(c.extra||tr>=43560)?60:30,c.potentiel?(typeof c.potentiel==="string"?c.potentiel:"potentiel d’amélioration signalé"):(c.extra||tr>=43560)?"place pour agrandir ou aménager":"peu de potentiel évident");}
   const r={},why={},subv={},subw={};
-  IND.forEach(i=>{let n=0,dd=0;const parts=[];i.subs.forEach(s=>{const v=sub[i.k][s.k],w=SW[i.k+"."+s.k]??s.w;n+=w*v;dd+=w;if(sw[i.k][s.k])parts.push(sw[i.k][s.k]);});
-    r[i.k]=dd?n/dd:50;why[i.k]=parts.filter(Boolean).join(" · ");subv[i.k]=sub[i.k];subw[i.k]=sw[i.k];});
+  /* Sous-critère absent = non pertinent (ex. chambres d’un terrain) : on le retire et on renormalise sur les poids restants */
+  IND.forEach(i=>{let n=0,dd=0;const parts=[],si=sub[i.k]||{},wi=sw[i.k]||{};i.subs.forEach(s=>{const v=si[s.k];if(v==null)return;const w=SW[i.k+"."+s.k]??s.w;n+=w*v;dd+=w;if(wi[s.k])parts.push(wi[s.k]);});
+    r[i.k]=dd?n/dd:(Object.keys(si).length?50:null);why[i.k]=r[i.k]==null?"sans objet pour ce type d’annonce":parts.filter(Boolean).join(" · ");subv[i.k]=si;subw[i.k]=wi;});
   return {r,why,c,sub:subv,subWhy:subw,mult:S[2],saison:S[0],beauteNote:be.note||""};
 }
 function score(f){
-  const I=indicators(f);let num=0,den=0;IND.forEach(i=>{num+=W[i.k]*I.r[i.k];den+=W[i.k];});
+  /* Moyenne pondérée sur les seuls critères pertinents : un terrain reste sur 100, comparable à un chalet */
+  const I=indicators(f);let num=0,den=0;IND.forEach(i=>{if(I.r[i.k]==null)return;num+=W[i.k]*I.r[i.k];den+=W[i.k];});
   const base=den?num/den:0,avgW=den/IND.length||1,k=Math.min(1,W.hiver/avgW);
   const m=1-(1-I.mult)*k;return Object.assign(I,{base,m,s:Math.round(base*m)});
 }
@@ -861,26 +869,26 @@ function band(s){let b=0;CUTS.forEach(c=>{if(s>=c)b++;});return Math.min(5,b);}
 
 /* Filtres */
 function pool(){const k=$("#fKind").value;return LISTINGS.filter(f=>(k?f.kind===k:(f.kind==="chalet"||f.kind==="terrain"||f.kind==="roulotte"))&&f.inRadius!==false);}
-/* Critères neutres pour un terrain (dépendent du chalet à bâtir) : jamais exigés pour un terrain */
-const NEUTRE_T=["recevoir","feu"];let HID=0;
+let HID=0;
 function visible(list){
   HID=0;
   const mx=$("#fMax").value?+$("#fMax").value:null,fav=$("#fFav").checked,rej=$("#fRej").checked,sold=$("#fSold").checked;
   return list.filter(x=>{const f=x.f,u=us(f.id);
     if(isSold(f)&&!sold)return false;if(u.rejected&&!rej)return false;if(fav&&!u.fav)return false;
     if(mx&&(f.price==null||f.price>mx))return false;
-    for(const k in REQ)if(REQ[k]&&x.S.r[k]<60&&!(f.kind==="terrain"&&NEUTRE_T.includes(k))){HID++;return false;}return true;});
+    for(const k in REQ)if(REQ[k]&&x.S.r[k]!=null&&x.S.r[k]<60){HID++;return false;}return true;});
 }
 
 /* Rendu : critères (avec sous-critères rétractables) */
 function presetOn(p){return Object.keys(PRESETS[p]).every(k=>PRESETS[p][k]===W[k])&&Object.keys(SW0).every(k=>SW[k]===SW0[k]);}
 function renderSliders(){
   $("#sliders").innerHTML=IND.map(i=>{const multi=i.subs.length>1,open=OPEN.has(i.k),mod=i.subs.some(s=>SW[i.k+"."+s.k]!==s.w);
-    return `<div class="sl ${REQ[i.k]?'req':''}"><label data-req="${i.k}" title="Cliquer pour exiger ≥ 60">${i.l}</label><span class="w" id="w-${i.k}">${W[i.k]}</span>
+    return `<div class="sl ${REQ[i.k]?'req':''}"><label>${i.l}</label><span class="w" id="w-${i.k}">${W[i.k]}</span>
     <input type="range" min="0" max="10" step="1" value="${W[i.k]}" data-k="${i.k}" aria-label="Poids ${i.l}"><div class="d">${i.d}</div>
     ${multi?`<button class="subt ${mod?'mod':''}" data-open="${i.k}">${open?"▾":"▸"} ${i.subs.length} sous-critères${mod?" (ajustés)":""}</button>
     <div class="subs" ${open?"":"hidden"}>${i.subs.map(s=>{const sk=i.k+"."+s.k;return `<div class="ss"><span title="${s.m}">${s.l}</span><span class="w" id="sw-${sk.replace('.','-')}">${SW[sk]}</span><input type="range" min="0" max="10" step="1" value="${SW[sk]}" data-sk="${sk}" aria-label="Poids ${s.l}"></div>`;}).join("")}
-    <button class="subt" data-reset="${i.k}">Remettre par défaut</button></div>`:""}</div>`;}).join("");
+    <button class="subt" data-reset="${i.k}">Remettre par défaut</button></div>`:""}
+    <label class="exi"><input type="checkbox" data-req="${i.k}" ${REQ[i.k]?"checked":""}> exiger 60 et plus</label></div>`;}).join("");
   document.querySelectorAll(".presets button").forEach(b=>b.classList.toggle("on",presetOn(b.dataset.p)));
 }
 $("#sliders").addEventListener("input",e=>{const k=e.target.dataset.k,sk=e.target.dataset.sk;
@@ -889,10 +897,11 @@ $("#sliders").addEventListener("input",e=>{const k=e.target.dataset.k,sk=e.targe
   else return;
   saveW();document.querySelectorAll(".presets button").forEach(b=>b.classList.toggle("on",presetOn(b.dataset.p)));renderAll();});
 $("#sliders").addEventListener("change",e=>{if(e.target.dataset.sk)renderSliders();});
-$("#sliders").addEventListener("click",e=>{const o=e.target.dataset.open,rs=e.target.dataset.reset,k=e.target.dataset.req;
+$("#sliders").addEventListener("click",e=>{const o=e.target.dataset.open,rs=e.target.dataset.reset;
   if(o){OPEN.has(o)?OPEN.delete(o):OPEN.add(o);renderSliders();return;}
   if(rs){IND.find(i=>i.k===rs).subs.forEach(s=>SW[rs+"."+s.k]=s.w);saveW();renderSliders();renderAll();return;}
-  if(!k)return;REQ[k]=!REQ[k];saveW();renderSliders();renderAll();});
+});
+$("#sliders").addEventListener("change",e=>{const k=e.target.dataset.req;if(!k)return;REQ[k]=e.target.checked;if(!REQ[k])delete REQ[k];saveReq();renderSliders();renderAll();});
 document.querySelector(".presets").addEventListener("click",e=>{const p=e.target.dataset.p;if(!p)return;W=Object.assign({},PRESETS[p]);SW=Object.assign({},SW0);saveW();renderSliders();renderAll();});
 
 /* Rendu : distribution */
@@ -962,8 +971,8 @@ function card(x){
   const meta=[`<b>${place}</b>`,S.why.proximite,ageLine(f)].filter(Boolean).join(" &nbsp;·&nbsp; ");
   const mult=S.m<.999?`<div class="mult">${S.saison} : score × ${S.m.toFixed(2).replace(".",",")}</div>`:"";
   const dropL=drop&&!sold?`<div class="drop">Prix baissé${f.priceChanged?" le "+new Date(f.priceChanged+"T12:00").toLocaleDateString("fr-CA",{day:"numeric",month:"long"}):""} : ${fmt(pp)} → ${fmt(f.price)} (−${Math.round((pp-f.price)/pp*100)} %). Un vendeur qui baisse est souvent prêt à négocier.</div>`:"";
-  const inds=IND.map(i=>{const v=Math.round(S.r[i.k]);return `<div class="ind ${v>=75?'hi':v<35?'lo':''} ${W[i.k]===0?'w0':''}" title="${i.l} : ${S.why[i.k]}"><span class="n">${i.l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`;}).join("");
-  const reasons=IND.map(i=>`<span>${i.l}</span><span>${i.subs.length>1?i.subs.map(s=>`${s.l} <b>${Math.round(S.sub[i.k][s.k])}</b>${S.subWhy[i.k][s.k]&&S.subWhy[i.k][s.k]!==s.l?" ("+S.subWhy[i.k][s.k]+")":""}`).join(" · "):S.why[i.k]}</span>`).join("")+(S.beauteNote?`<span>Beauté, en mots</span><span>${S.beauteNote}</span>`:"");
+  const inds=IND.map(i=>{if(S.r[i.k]==null)return `<div class="ind w0" title="${i.l} : sans objet pour ce type d’annonce"><span class="n">${i.l}</span><span class="bar"></span><span class="v">–</span></div>`;const v=Math.round(S.r[i.k]);return `<div class="ind ${v>=75?'hi':v<35?'lo':''} ${W[i.k]===0?'w0':''}" title="${i.l} : ${S.why[i.k]}"><span class="n">${i.l}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`;}).join("");
+  const reasons=IND.filter(i=>S.r[i.k]!=null).map(i=>`<span>${i.l}</span><span>${i.subs.length>1?i.subs.filter(s=>S.sub[i.k][s.k]!=null).map(s=>`${s.l} <b>${Math.round(S.sub[i.k][s.k])}</b>${S.subWhy[i.k][s.k]&&S.subWhy[i.k][s.k]!==s.l?" ("+S.subWhy[i.k][s.k]+")":""}`).join(" · "):S.why[i.k]}</span>`).join("")+(S.beauteNote?`<span>Beauté, en mots</span><span>${S.beauteNote}</span>`:"");
   const warn=(f.flags||[]).length?`<ul class="warn">${f.flags.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
   const camp=f.camping&&f.camping.known&&f.kind==="roulotte"?`<div class="src">Camping : ${f.camping.name} — ${(f.camping.perks||[]).map(p=>p.t).join(", ")}</div>`:"";
   const pj=projet(f,S),kk=n=>Math.round(n/1000).toLocaleString("fr-CA")+" k$";
@@ -1053,13 +1062,15 @@ function renderAll(){
   const so=$("#fSort").value;
   const dropPct=f=>{const pp=prevPrice(f);return pp&&f.price&&pp>f.price?(pp-f.price)/pp:0;};
   const crK=so.startsWith("c:")?so.slice(2):null,suK=so.startsWith("s:")?so.slice(2).split("."):null;
-  list.sort((a,b)=>crK?(b.S.r[crK]-a.S.r[crK])||b.S.s-a.S.s:suK?(b.S.sub[suK[0]][suK[1]]-a.S.sub[suK[0]][suK[1]])||b.S.s-a.S.s:so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
+  const nv=v=>v==null?-1:v;list.sort((a,b)=>crK?(nv(b.S.r[crK])-nv(a.S.r[crK]))||b.S.s-a.S.s:suK?(nv(b.S.sub[suK[0]][suK[1]])-nv(a.S.sub[suK[0]][suK[1]]))||b.S.s-a.S.s:so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
   renderDist(all,list.length);
   const req=IND.filter(i=>REQ[i.k]).map(i=>i.l);
-  $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.${HID?` ${HID} sont cachées par les critères exigés (${req.join(", ")}) : cliquez le nom d’un critère en haut pour ne plus l’exiger.`:""}</div>`;
-  $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"")+(HID?" · "+HID+" cachée"+(HID>1?"s":"")+" (critères exigés)":"");
+  $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.${HID?` ${HID} sont cachées par les exigences (${req.join(", ")}) : « Tout retirer » dans la barre de filtres.`:""}</div>`;
+  $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"")+(HID?" · "+HID+" cachée"+(HID>1?"s":"")+" par les exigences":"");
+  $("#reqbar").innerHTML=req.length?`Exigés (≥ 60) : ${req.join(", ")}<button id="reqClear">Tout retirer</button>`:"";
   renderMap(list);
 }
+document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};saveReq();renderSliders();renderAll();});
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}const b=e.target.closest("button[data-a]");if(!b)return;const u=us(b.dataset.id);u[b.dataset.a]=!u[b.dataset.a];saveState(STATE);renderAll();});
 $("#cards").addEventListener("change",e=>{const id=e.target.dataset.note;if(!id)return;us(id).notes=e.target.value;saveState(STATE);});
 ["#fKind","#fSort","#fMax","#fFav","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
@@ -1082,7 +1093,7 @@ function renderMethode(){
   <h3>Évaluation municipale et prix cible</h3>
   <p>Sous le prix de chaque chalet : l’<b>évaluation municipale</b> (rôle foncier) et, entre parenthèses, un <b>prix cible</b>, c’est-à-dire une première offre raisonnable. On part d’une marge de 3 %, on ajoute 1 % par mois sur le marché au-delà de deux mois (jusqu’à +5 %), +1,5 % si le prix dépasse 125 % de l’évaluation et +3 % s’il dépasse 150 %; on retire 2 % si le prix est déjà sous l’évaluation et 1 % si le vendeur vient de baisser (moins de 30 jours). La marge reste entre 1 % et 12 %. Au Québec, les rôles d’évaluation sont souvent en retard sur le marché (date de référence de 1 à 3 ans plus tôt) et les chalets rénovés se vendent couramment au-dessus : un prix au-dessus de l’évaluation n’est donc pas en soi exagéré. Le prix cible est un repère de négociation, pas une évaluation : un courtier ou un évaluateur agréé (comparables vendus) reste la référence. Survolez la ligne pour voir le détail du calcul.</p>
   <h3>Les terrains à bâtir</h3>
-  <p>Les terrains sont notés avec les mêmes douze critères, adaptés à ce qui n’existe pas encore. <b>Hiver</b> : un terrain vaut 90 sur « 4 saisons » (on bâtira en 4 saisons) et l’accès d’hiver dépend du chemin (public et déneigé, ou privé à confirmer). <b>Recevoir</b> et le <b>foyer</b> sont neutres (50) : ils dépendront du chalet que vous construirez; exiger « Recevoir » ou « Feu et projets » (≥ 60) n’écarte donc pas les terrains. L’<b>état</b> devient « prêt à construire » : 85 si l’électricité est au terrain ou si les études (sol, fosse, biologiste) sont faites, 58 si les services restent à confirmer, 25 s’il y a une contrainte (aucun service, milieu humide, permis incertain). La <b>beauté</b> ne porte que sur le site, d’après les photos. Le <b>budget</b> suit une échelle propre aux terrains : 20 000 $ ≈ 100, 110 000 $ ≈ 50, 200 000 $ = 0.</p>
+  <p>Les terrains ne sont notés que sur ce qui existe déjà : le site. Les critères et sous-critères qui dépendent du chalet à bâtir sont <b>retirés</b>, pas remplacés par une note arbitraire : « Recevoir » (chambres, superficie) au complet, le foyer dans « Feu et projets », l’extérieur et l’intérieur dans « Beauté ». Le score est ensuite la moyenne pondérée des critères restants, avec les mêmes poids que vous avez choisis : il reste sur 100 et se compare directement à celui d’un chalet (même principe qu’une moyenne calculée sur les seules questions répondues). Sur une fiche de terrain, un critère retiré s’affiche « – ». Adaptations : <b>Hiver</b> vaut 90 sur « 4 saisons » (on bâtira en 4 saisons) et l’accès d’hiver dépend du chemin; l’<b>état</b> devient « prêt à construire » (85 si l’électricité est au terrain ou si les études de sol, de fosse ou du biologiste sont faites, 58 si les services restent à confirmer, 25 en cas de contrainte : aucun service, milieu humide, permis incertain); le <b>budget</b> suit une échelle propre aux terrains (20 000 $ ≈ 100, 110 000 $ ≈ 50, 200 000 $ = 0).</p>
   <p>Sous chaque terrain, un <b>projet complet</b> donne un ordre de grandeur du coût total : terrain + chalet de ${PROJ.pi2} pi² à ${PROJ.bas} à ${PROJ.haut} $/pi² + puits, fosse et entrée (≈ ${PROJ.base.toLocaleString("fr-CA")} $) + électricité (≈ ${PROJ.elec.toLocaleString("fr-CA")} $) quand elle n’est pas au chemin. Ce sont des repères pour comparer un terrain à un chalet existant, pas une soumission : un entrepreneur ou un fabricant de chalets usinés reste la référence.</p>
   <p>Les terrains viennent de la catégorie « terrain » de Centris dans une cinquantaine de municipalités de villégiature du rayon (2 décembre 2026) : 354 fiches lues, 150 gardées (40 000 pi² et plus, 200 000 $ et moins), puis 32 retenues après lecture de la description et des photos. Les doublons d’un même développement (Lac-Bleu, Canopée, Lac-Émeraude, Sorbiers…) sont regroupés : un seul lot représentatif, les autres mentionnés dans la fiche. Exclus : les lots non constructibles, les terrains de promoteur en plein village et les sites où l’habitation est limitée à 24 m². Temps de route : calculés avec OSRM depuis le parlement, puis ajustés sur les temps déjà utilisés pour les chalets de la même municipalité; à valider.</p>
   <h3>La carte</h3>
