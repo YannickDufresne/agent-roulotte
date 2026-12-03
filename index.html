@@ -43,6 +43,9 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .sl label{cursor:pointer}
 .hint{font-size:12px;color:var(--gris);margin-top:8px}
 #dist{width:100%;height:auto;display:block;margin-top:4px}
+#fQ{font:inherit;font-size:13.5px;padding:6px 10px;border:1px solid var(--pale);border-radius:6px;background:var(--blanc);min-width:240px;flex:0 1 300px}
+#fQ:focus{outline:2px solid var(--encre);outline-offset:1px}
+@media(max-width:640px){#fQ{min-width:0;flex:1 1 100%}}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px;font-size:13.5px}
 .toolbar select{font:inherit;font-size:13.5px;border:1px solid var(--pale);background:var(--blanc);padding:4px 6px;border-radius:4px}
 .toolbar label{display:flex;gap:6px;align-items:center;color:var(--gris)}
@@ -188,6 +191,7 @@ footer .btn{margin-right:6px}
     <svg id="dist" viewBox="0 0 1000 200" role="img" aria-label="Distribution des scores"></svg>
   </div>
   <div class="toolbar">
+    <input id="fQ" type="search" placeholder="Rechercher : lieu, lac, n° Centris…" aria-label="Rechercher une annonce" autocomplete="off">
     <label>Type <select id="fKind"><option value="chalet">Chalets</option><option value="terrain">Terrains à bâtir</option><option value="roulotte">Roulottes sur terrain</option><option value="">Tous</option></select></label>
     <label>Trier <select id="fSort"><option value="score">Score</option><option value="price">Prix ↑</option><option value="new">Nouveautés</option><option value="drop">Baisses de prix</option><option value="terr">Valeur du terrain (rôle) ↓</option><option value="part">Part du terrain dans l’évaluation ↓</option></select></label>
     <label>Prix max <select id="fMax"><option value="">—</option><option>250000</option><option>300000</option><option>350000</option><option>400000</option></select></label>
@@ -869,14 +873,20 @@ let CUTS=[0,0,0,0,0];
 function band(s){let b=0;CUTS.forEach(c=>{if(s>=c)b++;});return Math.min(5,b);}
 
 /* Filtres */
-function pool(){const k=$("#fKind").value;return LISTINGS.filter(f=>(k?f.kind===k:(f.kind==="chalet"||f.kind==="terrain"||f.kind==="roulotte"))&&f.inRadius!==false);}
+/* Une recherche porte sur tous les types, peu importe le menu Type */
+function pool(){const k=$("#fQ")&&$("#fQ").value.trim()?"":$("#fKind").value;return LISTINGS.filter(f=>(k?f.kind===k:(f.kind==="chalet"||f.kind==="terrain"||f.kind==="roulotte"))&&f.inRadius!==false);}
 let HID=0;
+/* Recherche plein texte : tous les mots doivent apparaître (sans accents ni majuscules) */
+const sansAcc=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const HAY=new Map();
+function hay(f){if(!HAY.has(f.id)){const c=f.camping||{};HAY.set(f.id,sansAcc([strip(f.title),f.region,c.place,c.name,strip(f.why||""),(f.specs||[]).join(" "),(f.flags||[]).join(" "),f.id,f.link,f.source,f.priceLabel].join(" ")));}return HAY.get(f.id);}
 function visible(list){
-  HID=0;
+  HID=0;const q=sansAcc($("#fQ").value).split(/\s+/).filter(Boolean);
   const mx=$("#fMax").value?+$("#fMax").value:null,fav=$("#fFav").checked,rej=$("#fRej").checked,sold=$("#fSold").checked;
   return list.filter(x=>{const f=x.f,u=us(f.id);
     if(isSold(f)&&!sold)return false;if(u.rejected&&!rej)return false;if(fav&&!u.fav)return false;
     if(mx&&(f.price==null||f.price>mx))return false;
+    if(q.length){const t=hay(f);if(!q.every(w=>t.includes(w)))return false;}
     for(const k in REQ)if(REQ[k]&&x.S.r[k]!=null&&x.S.r[k]<60){HID++;return false;}return true;});
 }
 
@@ -1078,6 +1088,7 @@ document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}const b=e.target.closest("button[data-a]");if(!b)return;const u=us(b.dataset.id);u[b.dataset.a]=!u[b.dataset.a];saveState(STATE);renderAll();});
 $("#cards").addEventListener("change",e=>{const id=e.target.dataset.note;if(!id)return;us(id).notes=e.target.value;saveState(STATE);});
 ["#fKind","#fSort","#fMax","#fFav","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
+$("#fQ").addEventListener("input",renderAll);
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));window.scrollTo(0,0);}));
 $("#btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-chalet-nos-notes.json";a.click();URL.revokeObjectURL(a.href);});
 $("#btnImport").addEventListener("click",()=>$("#fileImport").click());
