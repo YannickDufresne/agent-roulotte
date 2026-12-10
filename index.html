@@ -59,6 +59,13 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .toolbar .cbg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:3px 10px;border:1px solid var(--pale);border-radius:4px;background:var(--blanc)}
 .toolbar .cbg b{font-weight:500;color:var(--gris);margin-right:2px}
 .toolbar .cbg label{gap:4px;color:inherit}
+.feat{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:-4px 0 14px;font-size:13px}
+.feat>b{font-weight:600;margin-right:4px}
+.feat label{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--pale);background:var(--blanc);border-radius:14px;padding:3px 10px;cursor:pointer;user-select:none}
+.feat label:has(input:checked){border-color:var(--encre);background:var(--encre);color:var(--blanc)}
+.feat input{margin:0;accent-color:var(--encre)}
+.feat .n{color:var(--gris);font-size:11.5px}.feat label:has(input:checked) .n{color:var(--pale)}
+.feat button{font:inherit;font-size:12px;border:none;background:none;color:var(--gris);text-decoration:underline;cursor:pointer}
 .count{color:var(--gris);font-size:13px;margin-left:auto}
 .grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
 .card{background:var(--blanc);border:1px solid var(--pale);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
@@ -210,7 +217,7 @@ footer .btn{margin-right:6px}
     <div class="panel-h"><h2>Nos critères — poids</h2>
       <div class="presets"><button data-p="egal">Égal</button> <button data-p="patricia">Patricia</button> <button data-p="yannick">Yannick</button></div></div>
     <div class="sliders" id="sliders"></div>
-    <div class="hint">Par défaut, rien n’est exclu. <b>Cliquez sur le nom d’un critère</b> (« filtrer ») pour ne garder que les annonces à 60 et plus sur ce critère; on peut en combiner plusieurs, et recliquer retire le filtre. Dépliez « sous-critères » pour affiner (ex. : eau navigable, baignade, pêche). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible) en proportion du poids « Hiver ».</div>
+    <div class="hint">Les curseurs changent seulement le poids de chaque critère dans le score; pour cacher des annonces, cochez ce que vous voulez dans « Ce qu’on veut », sous la recherche. Dépliez « sous-critères » pour affiner (ex. : eau navigable, baignade, pêche). Un 3 saisons est multiplié par 0,6 (0,8 s’il est convertible) en proportion du poids « Hiver ».</div>
   </div>
   <div class="panel">
     <div class="panel-h"><h2>Distribution des scores</h2><span class="hint" id="distNote" style="margin:0"></span></div>
@@ -220,13 +227,13 @@ footer .btn{margin-right:6px}
     <input id="fQ" type="search" placeholder="Rechercher : lieu, lac, n° Centris…" aria-label="Rechercher une annonce" autocomplete="off">
     <span class="cbg" id="fKinds" role="group" aria-label="Types"><b>Type</b><label><input type="checkbox" value="chalet" checked> Chalets</label><label><input type="checkbox" value="terrain"> Terrains à bâtir</label><label><input type="checkbox" value="roulotte"> Roulottes</label></span>
     <label>Trier <select id="fSort"><option value="score">Score</option><option value="price">Prix ↑</option><option value="new">Nouveautés</option><option value="drop">Baisses de prix</option><option value="terr">Valeur du terrain (rôle) ↓</option><option value="part">Part du terrain dans l’évaluation ↓</option><option value="n:Yannick">Note de Yannick ↓</option><option value="n:Patricia">Note de Patricia ↓</option><option value="n:moy">Moyenne de nos notes ↓</option><option value="n:ecart">Plus grand désaccord</option></select></label>
-    <span class="cbg" id="fSaisons" role="group" aria-label="Saisons" title="Ne touche pas les terrains à bâtir"><b>Saisons</b><label><input type="checkbox" value="4s" checked> 4 saisons</label><label><input type="checkbox" value="4s?" checked> 4 saisons à confirmer</label><label><input type="checkbox" value="conv" checked> Convertibles</label><label><input type="checkbox" value="3s" checked> 3 saisons</label><label><input type="checkbox" value="?" checked> Inconnue</label></span>
     <label>Prix max <select id="fMax"><option value="">—</option><option>250000</option><option>300000</option><option>350000</option><option>400000</option></select></label>
     <label><input type="checkbox" id="fFav"> Favoris</label>
     <label><input type="checkbox" id="fRej"> Rejetés</label>
     <label><input type="checkbox" id="fSold"> Vendus</label>
     <span class="reqbar" id="reqbar"></span><span class="count" id="count"></span>
   </div>
+  <div class="feat" id="fFeat" role="group" aria-label="Ce qu’on veut"></div>
   <div class="nosbar" id="nosbar"></div>
   <div class="panel mapp" id="mapPanel">
     <div class="panel-h"><h2>Carte</h2><span class="hint" id="mapNote" style="margin:0"></span><button class="btn" id="mapToggle">Masquer la carte</button></div>
@@ -666,8 +673,7 @@ const SITES = [
 
 /* === DATA:JOURNAL START === */
 const JOURNAL = [
-  {"date":"10 décembre 2026","title":"🎯 Filtrer par critère d’un clic","body":"À la demande de Yannick : dans « Nos critères », on clique maintenant sur le <b>nom d’un critère</b> (petite étiquette « filtrer ») pour ne garder que les annonces qui ont 60 et plus sur ce critère. Le critère s’encadre en noir et l’étiquette devient « ✓ filtré ≥ 60 ». On peut en combiner autant qu’on veut (par exemple Hiver + Eau + Refuge), recliquer retire le filtre, et « Tout retirer » dans la barre de filtres les enlève tous. Ces filtres s’ajoutent aux cases Type et Saisons. Les curseurs de poids, eux, ne filtrent rien : ils changent seulement le score."},
-  {"date":"10 décembre 2026","title":"☑️ Filtres combinables : types et saisons en cases à cocher","body":"À la demande de Yannick : le <b>Type</b> et les <b>Saisons</b> sont maintenant des cases à cocher qu’on combine librement. Par exemple, cocher Chalets + Terrains à bâtir, puis seulement 4 saisons + Convertibles, affiche les chalets habitables l’hiver ou faciles à convertir, et les terrains. Les saisons offertes : 4 saisons, 4 saisons à confirmer, Convertibles, 3 saisons, Inconnue (tout est coché au départ). Le filtre de saison ne touche pas les terrains à bâtir, puisque le chalet est à construire. Aucune case de type cochée = tous les types. Les cases s’ajoutent aussi aux autres filtres (prix max, favoris, rejetés, vendus, recherche, exigences) et sont retenues sur l’appareil."},
+  {"date":"10 décembre 2026","title":"☑️ « Ce qu’on veut » : une liste simple de cases à cocher","body":"À la demande de Yannick, plus simple : sous la recherche, une rangée « <b>Ce qu’on veut</b> » où l’on coche ce qui compte (4 saisons, foyer ou poêle à bois, sauna, au bord de l’eau, canot, baignade, pas de voisins, terrain boisé, 3 chambres et plus, atelier, ski proche, 1 h de route ou moins…). Tout ce qui est coché doit être vrai : les cases se combinent. Le petit chiffre à côté de chaque case dit combien d’annonces resteraient si on la cochait. « Tout décocher » remet tout. Le Type (chalets, terrains, roulottes) reste en cases à cocher. Les curseurs des critères ne filtrent plus rien : ils changent seulement le score. Une caractéristique non mentionnée dans l’annonce compte comme absente; pour un terrain à bâtir, les cases qui dépendent du bâtiment (4 saisons, foyer, sauna, chambres, atelier) ne s’appliquent pas."},
   {"date":"10 décembre 2026","title":"⛔ Le chalet du Lac-Croche a quitté DuProprio, une baisse de 20 000 $ à Lotbinière, et une maison au bord de la rivière à Stoneham","body":"<b>💗 Coup de cœur de Patricia du passage : aucun nouveau.</b> Mauvaise nouvelle d’abord : le <b>chalet 4 saisons du Lac-Croche à Sainte-Thècle</b> (275 000 $, un de ses coups de cœur déclarés) a été <b>retiré de DuProprio</b> : la fiche renvoie maintenant à la liste de Sainte-Thècle, et il n’est pas sur Centris. Probablement vendu, après 192 jours sur le marché. Le 790, rue Lavoie à Rivière-à-Pierre (crique Castor, cuisinière à bois, 399 900 $) reste celui qui se rapproche le plus de son rêve.<br><br><b>Baisses de prix</b> : le plain-pied 4 saisons du 38, rue Falaise-de-la-Marée à Lotbinière, avec accès au fleuve, passe de 249 000 à <b>229 000 $</b> (−8 %); le camp du camping de la rivière Tawachiche (Lac-aux-Sables, Facebook) de 18 000 à <b>16 500 $</b>.<br><br><b>Nouveau chalet</b> (Centris, catégorie <b>maison</b>, mis en marché le 9 décembre) : le <b>153, 1re Avenue à Stoneham</b> (399 000 $). Une maison de 1948 au bord d’une rivière, plafonds de pin et cuisine en bois, 3 chambres, à 30 minutes de Québec et quelques minutes des pentes. Mais c’est une maison de village sur 16 000 pi², avec des voisins proches, et la fiche ne dit rien du chauffage ni d’un poêle à bois.<br><br><b>Ventes détectées</b> : le chalet du 1665, chemin Therrien à Buckland est <b>vendu</b> sur DuProprio (100 jours sur le marché); la roulotte Innsbruck Conquest 2012 de Château-Richer a disparu de TrouveTonVR. Le chalet du lac Miroir est toujours « En attente » sur Facebook. Les 75 annonces Centris, les 6 autres DuProprio, les annonces Facebook et Kijiji sont toujours en ligne au même prix.<br><br><b>Roulottes</b> : rien de neuf sur un terrain dans le rayon.<br><br><b>Vus et écartés</b> : un chalet 3 saisons d’une chambre sur 53 acres avec accès à un lac à Saint-Hilarion (279 000 $, en vente depuis octobre 2025), les condos-chalets du 500, boulevard Notre-Dame à Pont-Rouge (frais communs), et de petits terrains en bord de rivière ou de fleuve (Sainte-Marie, Sainte-Marguerite, Sainte-Anne-de-la-Pérade, Batiscan, Hérouxville).<br><br><b>Lu ce passage</b> : Centris chalets (Capitale-Nationale 106, Chaudière-Appalaches 66, Mauricie 82), la première page de la catégorie maison dans les 25 municipalités, DuProprio par Kijiji (pages 1-2). <b>Pas lus</b> : la fin de la catégorie maison, les fermettes, les terrains du mois, LesPAC (accès refusé), les recherches Facebook et les groupes (Chrome n’était pas connecté; les fiches Facebook ont été vérifiées dans le navigateur intégré). L’ordinateur s’est aussi déconnecté une heure en cours de passage.<br><br>Avant toute offre : inspection, analyse du puits, fosse septique, zone inondable et accès l’hiver.<br><br>Rappel : cp ~/Desktop/AgentRoulotte/AgentRoulotte/index.html ~/agent-roulotte-deploy/index.html && cp -R ~/Desktop/AgentRoulotte/AgentRoulotte/photos ~/agent-roulotte-deploy/ && cd ~/agent-roulotte-deploy && git add index.html photos && git commit -m \"Passage du 10 décembre\" && git push"},
   {"date":"7 décembre 2026","title":"💗 Un canot devant la porte à Rivière-à-Pierre, un petit lac privé dans les montagnes de Charlevoix, et la maison de 1906 de Saint-Ferréol revenue sur Centris","body":"<b>💗 Coup de cœur de Patricia du passage : le 790, rue Lavoie à Rivière-à-Pierre (399 900 $, Centris, mis en marché le 4 décembre).</b> Plus de 100 000 pi² au bord de la crique Castor, navigable et baignable : le canot l’été, la cuisinière à bois pour la fondue l’hiver, les feuilles sur les montagnes en face l’automne, entre la Zec et la réserve de Portneuf. Intérieur rénové sous les plafonds de pin, et un garage isolé et chauffé de 20 × 30 pi pour l’atelier ou le fumoir. Limites : 2 chambres, quelques voisins, 1 h 15 de route, prix au plafond du budget.<br><br><b>Nouveaux chalets</b> : le <b>chalet du rang Saint-Placide Sud à Baie-Saint-Paul</b> (315 000 $, Centris, catégorie chalet) : 22 acres de forêt sans aucun voisin, un petit lac privé avec quai et les montagnes en fond; le plus beau site du passage, mais un 3 saisons avec toilette sèche au bout de 2 km de chemin privé (en vente depuis juillet, donc négociable). Et une <b>maisonnette de 505 pi² au bord de la rivière Beaurivage à Saint-Gilles</b> (265 000 $, Facebook) : à 40 minutes, 4 saisons, mais 1 chambre et zone inondable à vérifier.<br><br><b>Mises à jour</b> : la <b>maison ancestrale de 1906 à Saint-Ferréol</b> a quitté Facebook pour Centris (n° 23240224, 3626, avenue Royale) à <b>377 900 $</b>, 10 400 $ de plus qu’avant; location court terme interdite, évaluation 243 100 $. <b>Baisse</b> : la terre boisée de 28 arpents avec chalet à Notre-Dame-du-Mont-Carmel (référence hors rayon) passe de 125 000 à <b>110 000 $</b>. Le chalet du lac Miroir est toujours « Pending » sur Facebook. <b>Retirée</b> : le fifth wheel Four Winds de Saint-Raymond (référence, 4 000 $). Toutes les autres annonces Centris (72), DuProprio (8), Facebook (34) et Kijiji sont en ligne au même prix.<br><br><b>Roulottes</b> : rien de neuf sur un terrain dans le rayon cette semaine (seulement des roulottes voyageables sans terrain).<br><br><b>Vus et écartés</b> : une terre de 61,5 arpents constructible dans le parc naturel régional de Portneuf, chemin du Lac-Long (219 900 $, terrain vacant, Facebook : piste pour le plan B), un camp 3 chambres sans électricité à Doheny près de la Zec Tawachiche (80 000 $, hors rayon), une terre à bois à Val-Bélair où l’on ne peut pas bâtir, un relais de motoneige commercial, une part de chalet en copropriété dans Charlevoix, et les maisons de village sous 40 000 pi² (Saint-Raymond, Sainte-Brigitte, Château-Richer, Montauban).<br><br><b>Lu ce passage</b> : Centris chalets (Capitale-Nationale 105, Chaudière-Appalaches 69, Mauricie 82), fermettes, maisons dans les 25 municipalités de villégiature et l’Île d’Orléans (nouveautés); DuProprio par Kijiji (rien de neuf); Facebook Marketplace (« chalet à vendre », « chalet », « roulotte terrain camping », 7 derniers jours). <b>Pas lu</b> : LesPAC (page bloquée, erreur 403), groupes Facebook et chalets sur terres publiques. Les terrains ont été passés le 2 décembre.<br><br>Avant toute offre : inspection, eau et fosse, zone inondable, accès l’hiver.<br><br>Rappel : cp ~/Desktop/AgentRoulotte/AgentRoulotte/index.html ~/agent-roulotte-deploy/index.html && cp -R ~/Desktop/AgentRoulotte/AgentRoulotte/photos ~/agent-roulotte-deploy/ && cd ~/agent-roulotte-deploy && git add index.html photos && git commit -m \"Passage du 7 décembre\" && git push"},
   {"date":"6 décembre 2026","title":"🔄 Vérification du 6 décembre : deux petites baisses, trois annonces retirées","body":"Vérification des 75 annonces Centris et des 8 annonces DuProprio. <b>Baisses</b> : le chalet du Lac-Hardy à Sainte-Christine-d’Auvergne (246 000 → <b>244 900 $</b>) et le jumelé du 21, rue de la Tourbe à Saint-Ferréol (374 900 → <b>367 400 $</b>). <b>Retirées de Centris</b> : le terrain du chemin des Bouleaux à Saint-Tite-des-Caps (48 jours sur le marché), les chalets du 10-12, côte Bellevue à Sainte-Croix (223 jours) et le 479B, chemin du Roy à Deschambault-Grondines (190 jours). Les autres annonces sont toujours en ligne au même prix, dont les nouveautés du 3 décembre (Beauport, Saint-Tite-des-Caps, Sainte-Euphémie) et le 2861, boulevard Talbot. Facebook et la recherche de nouvelles annonces n’ont pas été refaits ce passage-ci."},
@@ -803,7 +809,7 @@ const _wst=(()=>{try{return JSON.parse(localStorage.getItem(W_KEY)||"{}");}catch
 let W=Object.assign({},PRESETS.egal,_wst.w||{});
 /* Exigences (≥ 60) : seulement si on les active soi-même; anciennes exigences enregistrées ignorées */
 const REQ_KEY="agentChalet.exige.v2";
-let REQ=(()=>{try{return JSON.parse(localStorage.getItem(REQ_KEY)||"{}");}catch(e){return {};}})();
+let REQ={};/* filtres par critère retirés le 10 déc. (remplacés par « Ce qu’on veut ») */
 function saveReq(){try{localStorage.setItem(REQ_KEY,JSON.stringify(REQ));}catch(e){}}
 let SW=Object.assign({},SW0,_wst.sw||{});
 const OPEN=new Set();
@@ -980,12 +986,37 @@ let HID=0;
 const sansAcc=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const HAY=new Map();
 function hay(f){if(!HAY.has(f.id)){const c=f.camping||{};HAY.set(f.id,sansAcc([strip(f.title),f.region,c.place,c.name,strip(f.why||""),(f.specs||[]).join(" "),(f.flags||[]).join(" "),f.id,f.link,f.source,f.priceLabel].join(" ")));}return HAY.get(f.id);}
+/* « Ce qu’on veut » : cases à cocher combinées (toutes doivent être vraies). bat:true = sans objet pour un terrain à bâtir (il passe). */
+const FEATS=[
+ {k:"4s",l:"4 saisons",bat:1,t:(f,c)=>c.saison==="4s"||c.saison==="4s?"},
+ {k:"4c",l:"4 saisons ou convertible",bat:1,t:(f,c)=>["4s","4s?","conv"].includes(c.saison)},
+ {k:"hiver",l:"Accès en auto l’hiver",t:(f,c)=>c.hiver==="auto"},
+ {k:"foyer",l:"Foyer ou poêle à bois",bat:1,t:(f,c)=>c.foyer>=1},
+ {k:"feu",l:"Feux dehors",t:(f,c)=>c.feuExt>=1},
+ {k:"sauna",l:"Sauna",bat:1,t:(f,c)=>!!c.sauna},
+ {k:"eau",l:"Au bord de l’eau",t:(f,c)=>c.eau==="bord-nav"||c.eau==="bord"},
+ {k:"canot",l:"Canot (lac ou rivière navigable)",t:(f,c)=>c.eau==="bord-nav"||c.eau==="acces"},
+ {k:"baignade",l:"Baignade",t:(f,c)=>c.baignade===true},
+ {k:"voisins",l:"Pas de voisins proches",t:(f,c)=>c.voisins==="aucun"||c.voisins==="peu"},
+ {k:"foret",l:"Terrain boisé",t:(f,c)=>c.foret===true||f.setting==="foret"},
+ {k:"grand",l:"Grand terrain (1 acre +)",t:(f,c)=>(c.terrain||0)>=43560},
+ {k:"ch3",l:"3 chambres et plus",bat:1,t:(f,c)=>(c.ch||0)>=3},
+ {k:"atelier",l:"Atelier ou garage",bat:1,t:(f,c)=>!!c.atelier},
+ {k:"ski",l:"Ski ou sentiers proches",t:(f,c)=>["pied","proche","site"].includes(c.sports)},
+ {k:"proche",l:"1 h de route ou moins",t:(f,c)=>f.camping&&f.camping.driveMin!=null&&f.camping.driveMin<=60}
+];
+const FEAT_KEY="agentChalet.veut";let FEAT=(()=>{try{return JSON.parse(localStorage.getItem(FEAT_KEY)||"[]");}catch(e){return [];}})();
+const featOk=(f,keys)=>{if(!keys.length)return true;const c=critOf(f);return keys.every(k=>{const d=FEATS.find(x=>x.k===k);if(!d)return true;if(f.kind==="terrain"&&d.bat)return true;return d.t(f,c);});};
+function renderFeat(){const base=pool().filter(f=>!isSold(f));
+  $("#fFeat").innerHTML=`<b>Ce qu’on veut</b>`+FEATS.map(d=>{const n=base.filter(f=>featOk(f,FEAT.concat(FEAT.includes(d.k)?[]:[d.k]))).length;return `<label><input type="checkbox" value="${d.k}" ${FEAT.includes(d.k)?"checked":""}>${d.l} <span class="n">${n}</span></label>`;}).join("")+(FEAT.length?`<button type="button" id="featClear">Tout décocher</button>`:"");}
+$("#fFeat").addEventListener("change",e=>{const v=e.target.value;if(!v)return;FEAT=e.target.checked?FEAT.concat(v):FEAT.filter(k=>k!==v);try{localStorage.setItem(FEAT_KEY,JSON.stringify(FEAT));}catch(er){}renderAll();});
+$("#fFeat").addEventListener("click",e=>{if(e.target.id!=="featClear")return;FEAT=[];try{localStorage.setItem(FEAT_KEY,"[]");}catch(er){}renderAll();});
 function visible(list){
   HID=0;const q=sansAcc($("#fQ").value).split(/\s+/).filter(Boolean);
-  const sai=cbVals("fSaisons"),saiAll=sai.length===0||sai.length===document.querySelectorAll("#fSaisons input").length,mx=$("#fMax").value?+$("#fMax").value:null,fav=$("#fFav").checked,rej=$("#fRej").checked,sold=$("#fSold").checked;
+  mx=$("#fMax").value?+$("#fMax").value:null,fav=$("#fFav").checked,rej=$("#fRej").checked,sold=$("#fSold").checked;
   return list.filter(x=>{const f=x.f,u=us(f.id);
     if(isSold(f)&&!sold)return false;if(u.rejected&&!rej)return false;if(fav&&!(u.fav||favPartage(f.id)))return false;
-    if(!saiAll&&f.kind!=="terrain"){const s=critOf(f).saison;if(!sai.includes(SAISON[s]?s:"?"))return false;}
+    if(!featOk(f,FEAT))return false;
     if(mx&&(f.price==null||f.price>mx))return false;
     if(q.length){const t=hay(f);if(!q.every(w=>t.includes(w)))return false;}
     for(const k in REQ)if(REQ[k]&&x.S.r[k]!=null&&x.S.r[k]<60){HID++;return false;}return true;});
@@ -995,7 +1026,7 @@ function visible(list){
 function presetOn(p){return Object.keys(PRESETS[p]).every(k=>PRESETS[p][k]===W[k])&&Object.keys(SW0).every(k=>SW[k]===SW0[k]);}
 function renderSliders(){
   $("#sliders").innerHTML=IND.map(i=>{const multi=i.subs.length>1,open=OPEN.has(i.k),mod=i.subs.some(s=>SW[i.k+"."+s.k]!==s.w);
-    return `<div class="sl ${REQ[i.k]?'req':''}"><button type="button" class="ct" data-req="${i.k}" aria-pressed="${REQ[i.k]?"true":"false"}" title="${REQ[i.k]?"Cliquer pour retirer ce filtre":"Cliquer pour ne garder que les annonces à 60 et plus sur ce critère"}">${i.l}<span class="fp">${REQ[i.k]?"✓ filtré ≥ 60":"filtrer"}</span></button><span class="w" id="w-${i.k}">${W[i.k]}</span>
+    return `<div class="sl"><label>${i.l}</label><span class="w" id="w-${i.k}">${W[i.k]}</span>
     <input type="range" min="0" max="10" step="1" value="${W[i.k]}" data-k="${i.k}" aria-label="Poids ${i.l}"><div class="d">${i.d}</div>
     ${multi?`<button class="subt ${mod?'mod':''}" data-open="${i.k}">${open?"▾":"▸"} ${i.subs.length} sous-critères${mod?" (ajustés)":""}</button>
     <div class="subs" ${open?"":"hidden"}>${i.subs.map(s=>{const sk=i.k+"."+s.k;return `<div class="ss"><span title="${s.m}">${s.l}</span><span class="w" id="sw-${sk.replace('.','-')}">${SW[sk]}</span><input type="range" min="0" max="10" step="1" value="${SW[sk]}" data-sk="${sk}" aria-label="Poids ${s.l}"></div>`;}).join("")}
@@ -1008,8 +1039,7 @@ $("#sliders").addEventListener("input",e=>{const k=e.target.dataset.k,sk=e.targe
   else return;
   saveW();document.querySelectorAll(".presets button").forEach(b=>b.classList.toggle("on",presetOn(b.dataset.p)));renderAll();});
 $("#sliders").addEventListener("change",e=>{if(e.target.dataset.sk)renderSliders();});
-$("#sliders").addEventListener("click",e=>{const ct=e.target.closest("button.ct");if(ct){const k=ct.dataset.req;if(REQ[k])delete REQ[k];else REQ[k]=true;saveReq();renderSliders();renderAll();return;}
-  const o=e.target.dataset.open,rs=e.target.dataset.reset;
+$("#sliders").addEventListener("click",e=>{const o=e.target.dataset.open,rs=e.target.dataset.reset;
   if(o){OPEN.has(o)?OPEN.delete(o):OPEN.add(o);renderSliders();return;}
   if(rs){IND.find(i=>i.k===rs).subs.forEach(s=>SW[rs+"."+s.k]=s.w);saveW();renderSliders();renderAll();return;}
 });
@@ -1168,6 +1198,7 @@ if(mapHidden()){$("#map").classList.add("off");$("#mapLeg").hidden=true;$("#mapT
 if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non chargée).";}
 
 function renderAll(){
+  renderFeat();
   const all=pool().filter(f=>!isSold(f)&&!us(f.id).rejected).map(f=>({f,S:score(f)}));
   const sc=all.map(x=>x.S.s);CUTS=[.05,.2,.5,.8,.95].map(q=>quant(sc,q));
   let list=pool().map(f=>({f,S:score(f)}));list.forEach(x=>x.b=band(x.S.s));
@@ -1190,7 +1221,7 @@ document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}
   const nf=e.target.closest("button[data-nfav]");if(nf){const id=nf.dataset.nfav;sauverNote(id,{favori:!nOf(id,QUI).favori});return;}const b=e.target.closest("button[data-a]");if(!b)return;const u=us(b.dataset.id);u[b.dataset.a]=!u[b.dataset.a];saveState(STATE);renderAll();});
 $("#cards").addEventListener("change",e=>{const nc=e.target.dataset.ncom;if(nc){sauverNote(nc,{commentaire:e.target.value.trim()});return;}const id=e.target.dataset.note;if(!id)return;us(id).notes=e.target.value;saveState(STATE);});
-["#fKinds","#fSaisons","#fSort","#fMax","#fFav","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
+["#fKinds","#fSort","#fMax","#fFav","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
 $("#fQ").addEventListener("input",renderAll);
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));window.scrollTo(0,0);}));
 $("#btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-chalet-nos-notes.json";a.click();URL.revokeObjectURL(a.href);});
@@ -1230,7 +1261,7 @@ function renderMethode(){
  IND.filter(i=>i.subs.length>1).forEach(i=>{const g=document.createElement("optgroup");g.label=i.l+" — sous-critères";i.subs.forEach(su=>{const o=document.createElement("option");o.value="s:"+i.k+"."+su.k;o.textContent=su.l;g.appendChild(o);});sel.appendChild(g);});
  try{const v=localStorage.getItem("agentChalet.tri");if(v&&[...sel.options].some(o=>o.value===v))sel.value=v;}catch(e){}
  sel.addEventListener("change",()=>{try{localStorage.setItem("agentChalet.tri",sel.value);}catch(e){}});})();
-(function(){["fKinds","fSaisons"].forEach(id=>{const key="agentChalet.cb."+id,box=$("#"+id);try{const v=JSON.parse(localStorage.getItem(key)||"null");if(Array.isArray(v))box.querySelectorAll("input").forEach(i=>i.checked=v.includes(i.value));}catch(e){}
+(function(){["fKinds"].forEach(id=>{const key="agentChalet.cb."+id,box=$("#"+id);try{const v=JSON.parse(localStorage.getItem(key)||"null");if(Array.isArray(v))box.querySelectorAll("input").forEach(i=>i.checked=v.includes(i.value));}catch(e){}
  box.addEventListener("change",()=>{try{localStorage.setItem(key,JSON.stringify(cbVals(id)));}catch(e){}});});})();
 $("#lastUpd").textContent=LAST_UPDATED;
 {const nb=k=>LISTINGS.filter(f=>f.kind===k&&!isSold(f)&&f.inRadius!==false).length;$("#nbAct").textContent=nb("chalet")+" chalets et "+nb("terrain")+" terrains actifs";}
