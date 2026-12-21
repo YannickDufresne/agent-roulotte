@@ -201,6 +201,18 @@ footer .btn{margin-right:6px}
 .ctl .tomap{color:var(--gris)}
 .proj{font-size:12.5px;border-left:3px solid var(--gris2);padding:1px 0 1px 8px;color:var(--encre)}
 @media(max-width:640px){#map{height:380px}}
+.ia textarea{min-height:58px;font-size:15px;padding:9px 11px}
+.ia textarea:focus{outline:2px solid var(--encre);outline-offset:1px}
+.ia .act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--gris)}
+.ia .go{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--encre);background:var(--encre);color:#fff;border-radius:4px;padding:5px 14px;cursor:pointer}
+.ia .go:disabled{opacity:.5;cursor:default}
+.ia .lien{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--gris);text-decoration:underline;cursor:pointer}
+.ia .err{color:var(--accent);font-weight:600}
+.ia .fil{display:grid;gap:8px;margin-bottom:12px;font-size:14px}
+.ia .q{justify-self:end;max-width:85%;background:var(--pale);border-radius:6px;padding:6px 11px}
+.ia .r{max-width:92%;border-left:3px solid var(--encre);padding:1px 0 1px 10px}
+.ia ol{margin:6px 0 0;padding-left:20px;font-size:13px}.ia li{margin:3px 0}.ia li .lien{font-size:13px;font-weight:600;color:var(--encre);text-align:left}
+.iac{font-size:13px;border-left:3px solid var(--encre);padding:1px 0 1px 9px}.iac span{color:#5a3a35}
 .pop{position:fixed;z-index:50;background:var(--blanc);color:var(--encre);border:1px solid var(--pale);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:12.5px;line-height:1.45;white-space:pre-line}
 </style>
 </head>
@@ -214,6 +226,12 @@ footer .btn{margin-right:6px}
 </div></header>
 <main class="wrap">
 <section class="view on" id="annonces">
+  <div class="panel ia" id="iaPanel" hidden>
+    <div class="panel-h"><h2>Dites-nous ce que vous cherchez</h2></div>
+    <div class="fil" id="iaFil" aria-live="polite"></div>
+    <textarea id="iaQ" maxlength="1500" aria-label="Ce que vous cherchez" placeholder="Ex. : un coin tranquille à moins d’une heure, avec un poêle à bois et de la place pour la famille, sans grosses rénos"></textarea>
+    <div class="act"><button class="go" id="iaGo">Trouver</button><button class="lien" id="iaNew" hidden>Tout effacer et revoir toutes les annonces</button><span id="iaMsg" role="status"></span></div>
+  </div>
   <div class="panel">
     <div class="panel-h"><h2>Nos critères — poids</h2>
       <div class="presets"><button data-p="nous">Nos goûts ✨</button> <button data-p="egal">Égal</button> <button data-p="patricia">Patricia</button> <button data-p="yannick">Yannick</button></div></div>
@@ -1178,7 +1196,7 @@ function card(x){
     <div class="body">
       <div class="top"><div>${f.patricia===true?`<div class="pat">CHOIX DE PATRICIA</div>`:""}<h3>${f.title}</h3><div class="meta">${meta}</div></div>
         <div class="scw"><div class="sc b${b}" title="${BANDS[b]}">${S.s}</div><div class="bl b${b}">${BANDS[b]}</div></div></div>
-      ${mult}${dropL}${projL}
+      ${iaHtml(f)}${mult}${dropL}${projL}
       <div class="inds">${inds}</div>
       <details><summary>Détails, points à vérifier</summary>
         <div class="reasons">${reasons}</div>
@@ -1251,6 +1269,37 @@ $("#mapToggle").addEventListener("click",()=>{const off=!mapHidden();try{localSt
 if(mapHidden()){$("#map").classList.add("off");$("#mapLeg").hidden=true;$("#mapToggle").textContent="Afficher la carte";}
 if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non chargée).";}
 
+/* Boîte de conversation (IA) : le site envoie le catalogue à un Apps Script, qui garde la clé API et interroge Claude. */
+const IA_URL="https://script.google.com/macros/s/AKfycbwPJOVmVkGvOImq4VsM9zflLdLzdeAA5vYDau-qcfYFuO6WWC3DXcda889TdTBC7bWs/exec";
+const IA={on:false,res:[],fil:[],cat:null,occ:false};
+const escH=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function iaHtml(f){if(!IA.on)return "";const r=IA.res.find(x=>x.id===f.id);return r?`<div class="iac">${escH(r.pourquoi)}${r.bemol?` <span>${escH(r.bemol)}</span>`:""}</div>`:"";}
+function iaCatalogue(){const ids={},notes=[];let n=0;
+  const lignes=pool().filter(f=>!isSold(f)&&!us(f.id).rejected).map(f=>{const S=score(f),c=S.c,k=f.camping||{};n++;ids[n]=f.id;
+    GENS.forEach(g=>{const o=nOf(f.id,g);if(o.note!=null||o.favori||o.commentaire)notes.push(`n${n} ${g} : ${o.note!=null?o.note+"/5":"sans note"}${o.favori?", favori":""}${o.commentaire?", « "+o.commentaire+" »":""}`);});
+    const cr=Object.entries(c).filter(([q,v])=>v!=null&&!["beaute","auto","evalTerrain"].includes(q)).map(([q,v])=>q+"="+v).join("; ");
+    return [`n${n}`,f.kind,strip(f.title),k.place||f.region,f.price!=null?f.price+" $":"prix ?",k.driveMin?k.driveMin+" min":"route ?","score "+S.s,cr,S.beauteNote||"",strip(f.why).slice(0,900),(f.flags||[]).map(strip).join("; ").slice(0,350)].join(" | ").replace(/\s+/g," ");});
+  return {ids,texte:lignes.join("\n"),notes:notes.join("\n")};}
+function renderIA(){const p=$("#iaPanel");p.hidden=!IA_URL;if(!IA_URL)return;
+  $("#iaFil").innerHTML=IA.fil.map((x,i)=>`<div class="q">${escH(x.q)}</div><div class="r">${escH(x.rep)}${i===IA.fil.length-1&&IA.res.length?`<ol>${IA.res.map(r=>{const f=LISTINGS.find(z=>z.id===r.id),k=f.camping||{};return `<li><button class="lien" data-goto="${f.id}">${escH(short(f.title))}</button> · ${f.price!=null?fmt(f.price):"prix ?"} · ${escH(k.place||f.region)}${k.driveMin?" · "+k.driveMin+" min":""}</li>`;}).join("")}</ol>`:""}</div>`).join("");
+  $("#iaNew").hidden=!IA.fil.length;$("#iaGo").disabled=IA.occ;$("#iaGo").textContent=IA.occ?"Recherche…":IA.fil.length?"Préciser":"Trouver";
+  if(IA.fil.length)$("#iaQ").placeholder="Précisez : plus rustique, sans Charlevoix, moins cher…";}
+const iaMsg=(t,err)=>{const m=$("#iaMsg");m.textContent=t||"";m.className=err?"err":"";};
+async function iaDemander(){const q=$("#iaQ").value.trim();if(!q||IA.occ)return;
+  if(!connecte()){iaMsg("Connectez-vous d’abord à « Nos notes », plus bas : votre nom et le code familial.",true);return;}
+  IA.occ=true;iaMsg("L’IA lit les annonces : environ 10 à 30 secondes.");renderIA();
+  try{if(!IA.cat)IA.cat=iaCatalogue();
+    const r=await (await fetch(IA_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code:CODEF,personne:QUI,message:q,catalogue:IA.cat.texte,notes:IA.cat.notes,titres:IA.cat.ids,historique:IA.fil.map(x=>({q:x.q,r:x.brut}))})})).json();
+    if(!r.ok)throw new Error(r.erreur==="code"?"code familial incorrect":r.erreur==="plafond"?"le maximum de questions pour aujourd’hui est atteint":r.erreur);
+    const vu=new Set(),res=(r.resultats||[]).map(x=>({id:IA.cat.ids[x.n],n:x.n,pourquoi:x.pourquoi,bemol:x.bemol})).filter(x=>x.id&&!vu.has(x.id)&&vu.add(x.id));
+    IA.fil.push({q,rep:r.reponse,brut:JSON.stringify({reponse:r.reponse,resultats:res.map(x=>({n:x.n,pourquoi:x.pourquoi}))})});
+    IA.res=res;IA.on=true;$("#iaQ").value="";iaMsg(res.length?res.length+" annonce"+(res.length>1?"s":"")+", cliquez pour voir la fiche. Les autres filtres sont mis de côté.":"");renderAll();}
+  catch(e){iaMsg("Ça n’a pas fonctionné : "+(e.message||"erreur")+". Réessayez.",true);}
+  IA.occ=false;renderIA();}
+$("#iaGo").addEventListener("click",iaDemander);
+$("#iaQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();iaDemander();}});
+$("#iaNew").addEventListener("click",()=>{Object.assign(IA,{on:false,res:[],fil:[],cat:null});$("#iaQ").value="";iaMsg("");renderIA();renderAll();});
+
 function renderAll(){
   apprendre();
   renderFeat();
@@ -1258,6 +1307,7 @@ function renderAll(){
   const sc=all.map(x=>x.S.s);CUTS=[.05,.2,.5,.8,.95].map(q=>quant(sc,q));
   let list=pool().map(f=>({f,S:score(f)}));list.forEach(x=>x.b=band(x.S.s));
   list=visible(list);
+  if(IA.on)list=IA.res.map(r=>LISTINGS.find(f=>f.id===r.id)).filter(Boolean).map(f=>{const S=score(f);return {f,S,b:band(S.s)};});
   const so=$("#fSort").value;
   const dropPct=f=>{const pp=prevPrice(f);return pp&&f.price&&pp>f.price?(pp-f.price)/pp:0;};
   const crK=so.startsWith("c:")?so.slice(2):null,suK=so.startsWith("s:")?so.slice(2).split("."):null;
@@ -1265,6 +1315,7 @@ function renderAll(){
   const tv=x=>{const c=x.S.c;return x.f.kind==="terrain"?c.eval:c.evalTerrain;},tp=x=>{const c=x.S.c;return x.f.kind==="terrain"?(c.eval?1:null):(c.evalTerrain&&c.eval?c.evalTerrain/c.eval:null);};
   const nK=so.startsWith("n:")?so.slice(2):null,nV=x=>nK==="moy"?nStat(x.f.id).moy:nK==="ecart"?nStat(x.f.id).ecart:nOf(x.f.id,nK).note;
   list.sort((a,b)=>nK?(nv(nV(b))-nv(nV(a)))||b.S.s-a.S.s:so==="terr"?(nv(tv(b))-nv(tv(a)))||b.S.s-a.S.s:so==="part"?(nv(tp(b))-nv(tp(a)))||(nv(tv(b))-nv(tv(a))):crK?(nv(b.S.r[crK])-nv(a.S.r[crK]))||b.S.s-a.S.s:suK?(nv(b.S.sub[suK[0]][suK[1]])-nv(a.S.sub[suK[0]][suK[1]]))||b.S.s-a.S.s:so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
+  if(IA.on){const rg={};IA.res.forEach((r,i)=>rg[r.id]=i);list.sort((a,b)=>rg[a.f.id]-rg[b.f.id]);}
   renderDist(all,list.length);
   const req=IND.filter(i=>REQ[i.k]).map(i=>i.l);
   $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.${HID?` ${HID} sont cachées par les exigences (${req.join(", ")}) : « Tout retirer » dans la barre de filtres.`:""}</div>`;
@@ -1345,7 +1396,7 @@ function renderAppr(){const el=$("#appr");if(!el)return;const a=APPR.nous;
   el.innerHTML=`✨ <b>Nos goûts</b> s’ajuste en continu à ${a.n} annonce${a.n>1?"s":""} notée${a.n>1?"s":""} ou en favori (Yannick ${nb("Yannick")}, Patricia ${nb("Patricia")}), confiance ${Math.round(a.c*100)} %. `+
    (top.length?`Ce que vos coups de cœur ont de plus que la moyenne : ${top.map(x=>`${x[0]} ${x[1]>0?"↑":"↓"}`).join(", ")}. `:"Pas encore de tendance nette. ")+
    `Les boutons Patricia et Yannick apprennent aussi, chacun de ses propres notes. Des notes basses (1–2) et des annonces rejetées aident autant que les coups de cœur.`;}
-renderSliders();renderAll();renderJournal();renderMethode();
+renderIA();renderSliders();renderAll();renderJournal();renderMethode();
 renderNosbar();chargerNotes();
 </script>
 </body>
