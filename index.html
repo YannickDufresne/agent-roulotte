@@ -222,6 +222,21 @@ header nav button{color:#b9b9b5;padding:10px 0 11px;border-bottom:3px solid tran
 header nav button:hover{color:#fff}header nav button.on{color:#fff;border-color:#e8b45a}
 header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;border-radius:2px}
 @media(max-width:640px){header{padding-top:16px}header .logo{width:66px;height:50px}header .marque{gap:12px}header .upd{text-align:left}header .upd br{display:none}header .upd #nbAct::before{content:" · "}header nav{margin-top:8px;gap:20px}}
+.top3{display:flex;justify-content:space-between;gap:12px 24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.top3>div{flex:1 1 420px}.top3 h2{font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--encre);font-weight:800;margin:0 0 3px}
+.top3 p{margin:0;color:var(--gris);font-size:14px;max-width:640px}
+.top3 .btn{font-size:13.5px;font-weight:600;padding:7px 14px;border-color:var(--encre)}
+.niv{margin:-2px 0 12px}.niv .nl{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between;font-size:12.5px;color:var(--gris)}.niv b{color:var(--encre)}
+.niv .nb{height:6px;border-radius:3px;background:var(--pale);margin-top:4px;overflow:hidden}.niv .nb i{display:block;height:100%;background:#e8b45a;border-radius:3px}
+.et5{display:flex;align-items:center;gap:0;margin-top:5px;font-size:12px;color:var(--gris)}
+.et5 button{font-size:20px;line-height:1;background:none;border:0;padding:3px 3px;cursor:pointer;color:#cfcfcb}
+.et5 button.on{color:#d99a2b}.et5 button:hover{color:#b97a10}.et5 span{margin-left:7px}
+.rr .com{min-height:34px;resize:vertical}.rr .plus{margin-top:7px;font-weight:600;color:var(--encre)}
+.plusbox{grid-column:1/-1;background:var(--fond);border:1px solid var(--pale);border-radius:6px;padding:12px 14px;margin-top:6px;font-size:13.5px;line-height:1.45}
+.plusbox>img{width:100%;max-height:340px;object-fit:cover;border-radius:4px;display:block;margin-bottom:10px}
+.plusbox dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0;font-size:13px}.plusbox dt{color:var(--gris)}.plusbox dd{margin:0}
+.plusbox .act2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.plusbox .bt{background:var(--encre);color:#fff;text-decoration:none;font-weight:600;font-size:13px;border-radius:4px;padding:6px 12px}
 .sect{margin:26px 0 10px}
 .nosbar{padding:10px 14px;font-size:14px}
 .nosbar.gate{display:block;border:2px solid var(--encre);padding:16px 18px}
@@ -991,12 +1006,14 @@ async function chargerNotes(){
     NSTAT={ok:true,msg:""};RSET=null;}
   catch(e){NSTAT={ok:false,msg:"Impossible de joindre la feuille (connexion?).",err:true};}
   renderNosbar();renderAll();}
-async function sauverNote(id,maj){
-  if(!connecte())return;const cur={...nOf(id,QUI),...maj};(NOTES[id]=NOTES[id]||{})[QUI]=cur;FIGE=true;renderAll();FIGE=false;
+let FILE=Promise.resolve();/* envois à la feuille un à la fois, dans l’ordre */
+async function sauverNote(id,maj,muet){
+  if(!connecte())return;const cur={...nOf(id,QUI),...maj};(NOTES[id]=NOTES[id]||{})[QUI]=cur;if(muet)document.querySelectorAll("textarea[data-ncom]").forEach(t=>{if(t.dataset.ncom===id&&t!==document.activeElement)t.value=cur.commentaire;});else{FIGE=true;renderAll();FIGE=false;}
+  const avant=FILE;let fin;FILE=new Promise(r=>fin=r);await avant;
   try{const r=await (await fetch(NOTES_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code:CODEF,personne:QUI,annonce:id,note:cur.note,favori:cur.favori,commentaire:cur.commentaire})})).json();
     if(!r.ok)throw new Error(r.erreur);NSTAT.msg="Enregistré.";NSTAT.err=false;}
   catch(e){NSTAT.msg="Non enregistré : "+(e.message||"erreur")+". Réessayez.";NSTAT.err=true;}
-  renderNosbar();}
+  fin();renderNosbar();}
 let PRET="";
 const autreDe=q=>GENS.find(g=>g!==q);
 const nbAvis=g=>LISTINGS.filter(f=>nOf(f.id,g).note!=null||nOf(f.id,g).favori||nOf(f.id,g).commentaire).length;
@@ -1015,8 +1032,9 @@ document.addEventListener("click",e=>{
   if(e.target.id==="nosLien"){const a=autreDe(QUI),u=location.href.split("#")[0]+"#qui="+a+"&code="+encodeURIComponent(CODEF);
     navigator.clipboard.writeText(u).then(()=>{NSTAT.msg="Lien copié. Envoyez-le seulement à "+a+" : il contient votre code familial.";NSTAT.err=false;renderNosbar();},()=>{NSTAT.msg="Copie impossible dans ce navigateur.";NSTAT.err=true;renderNosbar();});return;}
   if(e.target.id==="nosOut"){NSTAT={ok:false,msg:""};QUI="";PRET="";lsS("agentChalet.qui","");RSET=null;renderNosbar();renderAll();}
-  const av=e.target.closest("[data-avis]");if(av){const id=av.dataset.id,v=av.dataset.avis;
+  const av=e.target.closest("[data-avis],[data-etoile]");if(av){const id=av.dataset.id,v=av.dataset.avis,et=+av.dataset.etoile||0;
     if(!connecte()){NSTAT={ok:false,msg:"Dites-nous d’abord qui vous êtes, puis cliquez de nouveau.",err:true};renderNosbar();$("#nosbar").scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(et){const m=nOf(id,QUI).note===et;sauverNote(id,m?{note:null,favori:false}:{note:et,favori:et===5});return;}
     const off=avisDe(id,QUI)===v&&(nOf(id,QUI).note!=null||nOf(id,QUI).favori);sauverNote(id,off?{note:null,favori:false}:{note:VAL[v],favori:v==="c"});}
 });
 function entrer(){const c=$("#nosCode").value;if(!PRET){NSTAT={ok:false,msg:"Choisissez Patricia ou Yannick.",err:true};renderNosbar();$("#nosCode").value=c;return;}
@@ -1034,7 +1052,10 @@ const MOT={b:"Non",m:"Peut-être",h:"J’aime",c:"J’adore"};
 function avisDe(id,g){const n=nOf(id,g);if(n.note!=null)return n.note>=5?"c":n.note>=4?"h":n.note>=3?"m":"b";if(n.favori)return "c";
   if(g==="Patricia"){const f=PARID[id]||(PARID[id]=LISTINGS.find(x=>x.id===id));if(f&&f.patricia===true)return "c";}return null;}
 const PARID={};
-function avisBtns(id){const a=connecte()?avisDe(id,QUI):null;return `<div class="av" role="group" aria-label="Mon avis">${["b","m","h","c"].map(k=>`<button type="button" class="${k} ${a===k?"on":""}" data-avis="${k}" data-id="${id}" aria-pressed="${a===k}">${ICO[k]}${MOT[k]}</button>`).join("")}</div>${a?`<textarea class="com" data-ncom="${id}" maxlength="500" aria-label="Mon commentaire" placeholder="Pourquoi? Un mot suffit : c’est ce qui m’apprend le plus.">${escH(nOf(id,QUI).commentaire)}</textarea>`:""}`;}
+function avisBtns(id){const ok=connecte(),a=ok?avisDe(id,QUI):null,n=ok?(nOf(id,QUI).note??(a?VAL[a]:0)):0;
+  return `<div class="av" role="group" aria-label="Mon avis">${["b","m","h","c"].map(k=>`<button type="button" class="${k} ${a===k?"on":""}" data-avis="${k}" data-id="${id}" aria-pressed="${a===k}">${ICO[k]}${MOT[k]}</button>`).join("")}</div>
+  <div class="et5" role="group" aria-label="Ma note en étoiles">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=n?"on":""}" data-etoile="${i}" data-id="${id}" aria-label="${i} étoile${i>1?"s":""} sur 5" title="${i} sur 5">★</button>`).join("")}<span>${n?n+" sur 5":"ou en étoiles"}</span></div>
+  ${ok?`<textarea class="com" rows="1" data-ncom="${id}" maxlength="500" aria-label="Mon commentaire" placeholder="${a?"Pourquoi? Un mot suffit, c’est ce qui m’apprend le plus.":"Un commentaire?"}">${escH(nOf(id,QUI).commentaire)}</textarea>`:""}`;}
 function avisAutres(id){return GENS.filter(g=>!(connecte()&&g===QUI)).map(g=>{const a=avisDe(id,g),c=nOf(id,g).commentaire;return a||c?`<div class="autre"><span class="puce ${a||""}">${a?ICO[a]:""}${g}${a?" : "+MOT[a].toLowerCase():""}</span>${c?` <q>${escH(c)}</q>`:""}</div>`:"";}).join("");}
 function nStat(id){const a=GENS.map(g=>nOf(id,g).note).filter(v=>v!=null);return {moy:a.length?a.reduce((s,v)=>s+v,0)/a.length:null,ecart:a.length===2?Math.abs(a[0]-a[1]):null};}
 function favPartage(id){return GENS.some(g=>nOf(id,g).favori);}
@@ -1374,20 +1395,34 @@ carteVue();
 if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non chargée).";}
 
 /* Encadré « À regarder » : suggestions de l’agent (RECOS), complétées par le score de chacun */
-let RSET=null;const RVU={Patricia:new Set(),Yannick:new Set()};
+const OUVERT=new Set();let RSET=null;const RVU={Patricia:new Set(),Yannick:new Set()};
 function rr(f,pourquoi,bemol){const k=f.camping||{};
-  return `<div class="rr">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" data-goto="${f.id}" onerror="this.outerHTML='<div class=vide></div>'">`:`<div class="vide" data-goto="${f.id}"></div>`}<div>
-    <button class="t" data-goto="${f.id}">${escH(short(f.title))}</button>
+  return `<div class="rr">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" data-plus="${f.id}" onerror="this.outerHTML='<div class=vide></div>'">`:`<div class="vide" data-plus="${f.id}"></div>`}<div>
+    <button class="t" data-plus="${f.id}">${escH(short(f.title))}</button>
     <div class="i">${f.price!=null?fmt(f.price):"prix ?"} · ${escH(k.place||f.region)}${k.driveMin?" · ≈ "+k.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div>
-    <div class="w">${escH(pourquoi)}${bemol?` <span>${escH(bemol)}</span>`:""}</div>${avisAutres(f.id)}${avisBtns(f.id)}</div></div>`;}
+    <div class="w">${escH(pourquoi)}${bemol?` <span>${escH(bemol)}</span>`:""}</div>${avisAutres(f.id)}${avisBtns(f.id)}
+    <button type="button" class="lien2 plus" data-plus="${f.id}" aria-expanded="${OUVERT.has(f.id)}">${OUVERT.has(f.id)?"− Voir moins":"+ Voir plus"}</button></div>${OUVERT.has(f.id)?plusHtml(f):""}</div>`;}
+function plusHtml(f){const S=score(f),M=affinite(f),c=S.c,ouinon=(v,t)=>v?t:null;
+  const faits=[["Route",(f.camping||{}).driveLabel],["Saisons",S.saison||({"4s":"4 saisons"})[c.saison]],["Chambres",c.ch],["Feu de bois",c.foyer>=1?"foyer ou poêle à bois":c.foyer>0?"à confirmer":"aucun"],["Eau",(EAU[c.eau]||[])[1]],["Voisins",(VOIS[c.voisins]||[])[1]],["Terrain",c.terrain?Math.round(c.terrain).toLocaleString("fr-CA")+" pi²":null],["État",(ETAT[c.etat]||[])[1]],["Évaluation",c.eval?fmt(c.eval)+(f.price?" (prix à "+Math.round(f.price/c.eval*100)+" %)":""):"non affichée"],["Frais annuels",S.subWhy.prix&&S.subWhy.prix.frais]].filter(x=>x[1]);
+  return `<div class="plusbox">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+    <div class="puces">Affinité : Patricia <b>${M.Patricia}</b> · Yannick <b>${M.Yannick}</b> · à deux <b>${M.s}</b></div>
+    <dl>${faits.map(x=>`<dt>${x[0]}</dt><dd>${escH(x[1])}</dd>`).join("")}</dl>
+    <div class="why">${f.why||""}</div>${(f.flags||[]).length?`<ul class="warn">${f.flags.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+    <div class="act2"><a class="bt" href="${f.link}" target="_blank" rel="noopener">Toutes les photos dans l’annonce ↗</a>${geoOf(f)?`<button type="button" class="lien2" data-map="${f.id}">Voir sur la carte</button>`:""}</div></div>`;}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-plus]");if(p){const id=p.dataset.plus;OUVERT.has(id)?OUVERT.delete(id):OUVERT.add(id);renderRecos();renderIA();const n=document.querySelector(`button.plus[data-plus="${id}"]`);if(n)n.focus({preventScroll:true});return;}
+  const m=e.target.closest(".plusbox [data-map]");if(m)showOnMap(m.dataset.map);});
 function choisirRecos(){RSET={};GENS.forEach(g=>{const out=[];const add=(f,w)=>{if(out.length<3&&f&&!isSold(f)&&!avisDe(f.id,g)&&!RVU[g].has(f.id)&&!out.some(o=>o.id===f.id))out.push({id:f.id,w});};
     ((RECOS[0]||{})[g]||[]).forEach(r=>add(LISTINGS.find(f=>f.id===r.id),r.pourquoi));
     if(out.length<3)LISTINGS.filter(f=>f.kind==="chalet"&&!isSold(f)&&f.inRadius!==false).map(f=>({f,v:affinite(f)[g]})).sort((a,b)=>b.v-a.v).forEach(x=>add(x.f,((x.f.camping||{}).perks||[]).slice(0,3).map(p=>p.t).join(" · ")));
     RSET[g]=out;});}
-function justesse(g){let n=0,ok=0;RECOS.forEach(p=>(p[g]||[]).forEach(r=>{const a=avisDe(r.id,g);if(a){n++;if(a==="h"||a==="c")ok++;}}));return n?`${ok} sur ${n} aimée${ok>1?"s":""} jusqu’ici`:"pas encore d’avis";}
+function justesse(g){let n=0,ok=0;RECOS.forEach(p=>(p[g]||[]).forEach(r=>{const a=avisDe(r.id,g);if(a){n++;if(a==="h"||a==="c")ok++;}}));return n?`<small>${ok} pari${ok>1?"s":""} gagné${ok>1?"s":""} sur ${n}</small>`:"";}
+/* Niveaux : plus une personne donne d'avis, mieux on la cerne */
+const NIV=[[0,"On se connaît à peine"],[5,"Je commence à vous cerner"],[15,"Je vous vois venir"],[30,"Je lis dans vos pensées"],[60,"Je vous connais par cœur"]];
+function niveau(g){const n=nbAvis(g);let i=0;NIV.forEach((x,j)=>{if(n>=x[0])i=j;});const a=NIV[i][0],s=NIV[i+1];
+  return `<div class="niv"><div class="nl"><b>${NIV[i][1]}</b><span>${n} avis${s?` · encore ${s[0]-n} avant « ${s[1]} »`:""}</span></div><div class="nb"><i style="width:${s?Math.max(3,Math.round((n-a)/(s[0]-a)*100)):100}%"></i></div></div>`;}
 function renderRecos(){if(!RSET)choisirRecos();const ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"];
-  $("#recos").innerHTML=`<div class="panel-h"><h2>À regarder en premier</h2><button class="lien2" id="recoPlus">D’autres suggestions</button></div>
-   <div class="cols">${ord.map(g=>`<div><h3>Pour ${g} <small>Suggestions : ${justesse(g)}</small></h3>${RSET[g].map(o=>rr(LISTINGS.find(f=>f.id===o.id),o.w)).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;}
+  $("#recos").innerHTML=`<div class="top3"><div><h2>Votre top 3 du moment</h2><p>Mes meilleurs paris pour chacun de vous. À vous de jouer : chaque verdict, même un « non », entraîne l’algorithme et rend les prochains choix plus justes.</p></div><button class="btn" id="recoPlus">Piger trois autres chalets</button></div>
+   <div class="cols">${ord.map(g=>`<div><h3>Pour ${g} ${justesse(g)}</h3>${niveau(g)}${RSET[g].map(o=>rr(LISTINGS.find(f=>f.id===o.id),o.w)).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;}
 document.addEventListener("click",e=>{if(e.target.id!=="recoPlus")return;GENS.forEach(g=>(RSET[g]||[]).forEach(o=>RVU[g].add(o.id)));choisirRecos();if(GENS.every(g=>!RSET[g].length)){GENS.forEach(g=>RVU[g].clear());choisirRecos();}renderRecos();});
 
 /* Boîte de conversation (IA) : le site envoie le catalogue à un Apps Script, qui garde la clé API et interroge Claude. */
@@ -1450,7 +1485,8 @@ function renderAll(){
 document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};saveReq();renderSliders();renderAll();});
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}
   const nf=e.target.closest("button[data-nfav]");if(nf){const id=nf.dataset.nfav;sauverNote(id,{favori:!nOf(id,QUI).favori});return;}const b=e.target.closest("button[data-a]");if(!b)return;const u=us(b.dataset.id);u[b.dataset.a]=!u[b.dataset.a];saveState(STATE);renderAll();});
-document.addEventListener("change",e=>{const nc=e.target.dataset&&e.target.dataset.ncom;if(nc)sauverNote(nc,{commentaire:e.target.value.trim()});});
+document.addEventListener("change",e=>{const nc=e.target.dataset&&e.target.dataset.ncom;if(nc)sauverNote(nc,{commentaire:e.target.value.trim()},true);});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("com")){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+2+"px";}});
 $("#cards").addEventListener("change",e=>{if(e.target.dataset.ncom)return;const id=e.target.dataset.note;if(!id)return;us(id).notes=e.target.value;saveState(STATE);});
 ["#fKinds","#fSort","#fMax","#fAvis","#fRej","#fSold"].forEach(s=>$(s).addEventListener("change",renderAll));
 $("#fQ").addEventListener("input",renderAll);
