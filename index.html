@@ -75,7 +75,7 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .ruban{position:absolute;top:30px;left:-52px;width:230px;transform:rotate(-35deg);background:#d0021b;color:#fff;text-align:center;font-weight:800;font-size:15px;letter-spacing:.08em;padding:6px 0 5px;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3;pointer-events:none;text-transform:uppercase}
 .ruban small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.95}
 .mk.sold{background:#d0021b!important;color:#fff!important}
-.ph{position:relative;display:block;height:190px;background:var(--pale);overflow:hidden}
+.ph{position:relative;display:block;height:226px;background:var(--pale);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .noph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--gris2);font-size:13px}
 .price{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.82);color:#fff;font-weight:700;font-size:17px;padding:3px 9px;border-radius:3px}
@@ -248,8 +248,16 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .recos h3{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .recos h3 small{font-weight:400;font-size:12px;color:var(--gris)}
 .rr{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--pale)}
-.rr{align-items:start}.rr .ra{grid-column:2}.rg{grid-row:span 2;display:grid;gap:7px}@media(max-width:640px){.rg{grid-row:auto}}
-.rg>img,.rg>.vide{width:92px;height:74px;object-fit:cover;border-radius:4px;background:var(--pale);cursor:pointer}
+.rr{align-items:start;grid-template-columns:minmax(0,1fr);padding:14px 0}.rg{position:relative;height:210px;border-radius:10px;overflow:hidden;background:var(--pale);margin-bottom:6px}
+#recos .cols>div,#boite,#iaFil{container-type:inline-size}
+@container (min-width:760px){.rr{grid-template-columns:320px minmax(0,1fr);column-gap:18px}.rg{grid-row:span 2;margin:0}.rr .ra{grid-column:2}}
+.ca{position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(251,250,247,.94);box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer;z-index:2;padding:0}
+.ca::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border:solid var(--encre);border-width:2.500px 2.500px 0 0}.ca.d::after{transform:translate(-70%,-50%) rotate(45deg)}.ca.g::after{transform:translate(-30%,-50%) rotate(-135deg)}
+.ca::before{content:"";position:absolute;inset:-6px}.ca:hover{background:#fff}.ca:focus-visible,.cn:focus-visible{outline:2px solid #e8b45a;outline-offset:2px}.ca.g{left:9px}.ca.d{right:9px}
+.card>.ca{top:125px;margin:0}.rg>.ca{top:64%}
+.cn{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#fff;background:rgba(17,17,17,.78);border:0;border-radius:9px;padding:7px 9px;cursor:pointer}.cn:hover{background:#111}
+.ph[data-gal] .flag{top:44px}[data-cz]{touch-action:pan-y pinch-zoom}
+.rg>img,.rg>.vide{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}.rr .plusbox>img{display:none}
 .rr .t{font:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--encre);text-decoration:underline;text-decoration-color:var(--gris2);text-underline-offset:2px}
 .rr .t:hover{text-decoration-color:var(--encre)}
 .rr .i{font-size:12.5px;color:var(--gris);margin:1px 0 3px}
@@ -282,7 +290,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .podium .vide .pi{background:none;border:1.5px dashed #cfcfca}.podium .vide .med{opacity:.4;filter:none}.podium .vide small{margin-top:17px}
 @media(max-width:820px){.pods .cols{grid-template-columns:1fr}}
 @media(max-width:480px){.podium .pi{height:88px}.podium{gap:9px}.podium b{font-size:12px}}
-@media(max-width:640px){.rr .ra{grid-column:1/-1}.rr .avb,.rr .topm{max-width:none}}
+@media(max-width:640px){.rr .avb,.rr .topm{max-width:none}}
 @media(prefers-reduced-motion:reduce){.avb *{transition:none}}
 .puce.t{color:var(--encre)}.puce.t svg{width:19px;height:19px}
 .pm2{display:block;font:inherit;background:#fbfaf7;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:3px 3px 4px;cursor:pointer;text-align:center;color:var(--encre);line-height:1.15;transition:box-shadow .15s}
@@ -290,7 +298,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .pm2 b{display:block;font-size:13px;font-weight:800;margin-top:3px;letter-spacing:-.01em}
 .pm2:hover{box-shadow:0 2px 10px rgba(0,0,0,.22)}.pm2:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
 .card{position:relative}.coin{position:absolute;right:9px;top:9px;width:70px;z-index:2;display:grid;gap:6px}.coin .pm2{width:70px;box-shadow:0 2px 9px rgba(0,0,0,.28);border-color:transparent}
-.rg .pm2{width:70px;justify-self:center}.boite .rr .w{font-size:15px;font-weight:600;color:#7a4d00}@media(max-width:640px){.boite .pile{display:none}}.flag{right:auto;left:10px}
+.boite .rr .w{font-size:15px;font-weight:600;color:#7a4d00}@media(max-width:640px){.boite .pile{display:none}}.flag{right:auto;left:10px}
 .boite{border:2px solid #e3b04b}.boite .pile{flex:none;min-width:44px;height:44px;border-radius:22px;background:#e3b04b;color:#3a2a06;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;padding:0 12px}
 .fait{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pale);font-size:14px}.fait>div{flex:1}.fait .ok{color:#1f7a3a;font-weight:800;font-size:17px}
 .fait .lien2{font-size:14px;font-weight:600;color:var(--encre)}.boite .rep{font-size:16px;margin:16px 0 8px}.boite .rep:first-child{margin-top:0}
@@ -300,7 +308,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .env.fait{color:#1f7a3a!important}.envb{grid-column:1/-1;display:grid;gap:8px;background:var(--fond);border:1px solid #dededa;border-radius:12px;padding:12px 14px;font-size:13px}
 .envb label{display:grid;gap:5px;font-weight:600}.envb input{font:inherit;font-weight:400;font-size:14px;border:1px solid #d5d5d2;border-radius:8px;padding:7px 10px}.envb>div{display:flex;gap:14px;align-items:center}
 .go2{font:inherit;font-size:13px;font-weight:600;background:var(--encre);color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
-.gp{font:inherit;font-size:12px;font-weight:700;line-height:1;background:#fbfaf7;color:var(--encre);border:1px solid rgba(0,0,0,.14);border-radius:9px;padding:6px 2px;cursor:pointer;white-space:nowrap;text-align:center}.gp:hover{background:var(--encre);color:#fff}.coin .gp{box-shadow:0 2px 9px rgba(0,0,0,.28);border-color:transparent}.rg .gp{width:70px;justify-self:center}.rg img[data-gal]{cursor:zoom-in}
+.rg img[data-gal]{cursor:zoom-in}
 #gal{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#111;color:#fff;overflow:hidden}#gal[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
 #galH{display:flex;gap:14px;align-items:center;padding:10px 16px}#galT{flex:1;min-width:0;display:grid;gap:2px;font-size:13px}#galT b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#galT a,#galT .px,#galT .pt1{color:#fff}#galT span{color:#c9c9c6}
 #galN{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;white-space:nowrap}#galX{font:inherit;font-size:14px;font-weight:700;background:#fff;color:#111;border:0;border-radius:9px;padding:9px 14px;cursor:pointer}
@@ -1493,7 +1501,7 @@ function card(x){
   const f=x.f,S=x.S,u=us(f.id),b=x.b,sold=isSold(f),pp=prevPrice(f),drop=pp&&f.price&&pp>f.price;
   const isNew=!sold&&f.date&&f.date===lastHarvest();
   const flag=sold?"":drop&&(pp-f.price)/pp>=.05?`<span class="flag">Baisse −${fmt(pp-f.price)}</span>`:isNew?`<span class="flag new">Nouveau</span>`:"";
-  const ph=f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=noph>pas de photo</div>'">`:`<div class="noph">pas de photo</div>`;
+  const ph=carSrc(f)?`<img src="${carSrc(f)}" data-cimg="${f.id}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=noph>pas de photo</div>'">`:`<div class="noph">pas de photo</div>`;
   const place=(f.camping&&f.camping.place)||f.region||"";
   const meta=[`<b>${place}</b>`,S.why.proximite,ageLine(f)].filter(Boolean).join(" &nbsp;·&nbsp; ");
   const mult=S.m<.999&&S.saison?`<div class="mult">${S.saison}</div>`:"";
@@ -1506,7 +1514,7 @@ function card(x){
   const projL=pj?`<div class="proj">Terrain à bâtir. Projet complet ≈ <b>${kk(pj.bas)} à ${kk(pj.haut)}</b> avec un chalet de ${PROJ.pi2} pi² (ordre de grandeur, détail dans le ⓘ du prix).</div>`:"";
   const M=x.M,res=(/<b>(.*?)<\/b>/.exec(f.why||"")||[])[1],cav=!sold&&(f.flags||[]).map(strip).find(t=>!/^\s*(📉|ℹ️)/u.test(t));
   return `<article class="card ${sold?'sold':''}" id="c-${f.id}">
-    <a class="ph" href="${f.link}" target="_blank" rel="noopener"${!sold&&galDe(f.id).length?` data-gal="${f.id}"`:""}>${ph}${ruban(f)}<span class="price">${drop?`<s>${fmt(pp)}</s>`:""}${f.price!=null?fmt(f.price):(f.priceLabel||"Prix ?")}${prixSous(f,S)}</span>${flag}</a>${sold?"":`<div class="coin">${pastille(f)}${galPuce(f)}</div>`}
+    <a class="ph" href="${f.link}" target="_blank" rel="noopener"${!sold&&galDe(f.id).length?` data-gal="${f.id}" data-cz="${f.id}"`:""}>${ph}${ruban(f)}<span class="price">${drop?`<s>${fmt(pp)}</s>`:""}${f.price!=null?fmt(f.price):(f.priceLabel||"Prix ?")}${prixSous(f,S)}</span>${flag}</a>${sold?"":`<div class="coin">${pastille(f)}</div>${carNav(f)}`}
     <div class="body">
       <div class="top"><div><h3>${f.title}</h3><div class="meta">${meta}</div></div>
         <div class="scw"><div class="sc b${b}" title="Pour nous deux : ${M.s} sur 100. ${BANDS[b]}.">${M.s}</div><div class="duo">Patricia ${M.Patricia}<br>Yannick ${M.Yannick}</div></div></div>
@@ -1552,7 +1560,7 @@ function initMap(){
 }
 function short(t){t=strip(t);const i=t.search(/ [—·] /);return(i>0?t.slice(0,i):t).replace(/\s+/g," ").trim();}
 function popupHtml(x){const f=x.f,S=x.S,place=(f.camping&&f.camping.place)||f.region||"";
-  const ph=f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+  const ph=carSrc(f)?`<img src="${carSrc(f)}" data-cimg="${f.id}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   const kind={chalet:"Chalet",terrain:"Terrain à bâtir",roulotte:"Roulotte sur terrain"}[f.kind]||"";
   const approx=f.geoPrec&&f.geoPrec!=="adresse"&&f.geoPrec!=="exacte"?` · position approximative (${f.geoPrec})`:"";
   return `${ph}<div class="pb"><div class="pt"><h4>${short(f.title)}</h4><div class="ps ${x.b===5?'b5':''}" title="${BANDS[x.b]}">${x.M.s}</div></div>
@@ -1584,8 +1592,20 @@ if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non c
 
 /* Galerie : toutes les photos sans quitter le site */
 const galDe=id=>GALERIES[id]?[...new Set(GALERIES[id].split(" "))]:[];
-const galUrl=(x,pt)=>x.startsWith("photos/")?"https://photos.duproprio.com/"+(pt?x.replace(/-(?:1024|600)-(\d+\.jpg)$/,"-320-$1"):x):`https://mspublic.centris.ca/media.ashx?id=ADDD250D${x.replace("-","DDDDDDDDDD")}&t=pi&${pt?"w=320&h=240":"w=1260&h=1024"}&sm=c`;
-const galPuce=f=>{const n=isSold(f)?0:galDe(f.id).length;return n>1?`<button type="button" class="gp" data-gal="${f.id}">${n} photos</button>`:"";};
+const galUrl=(x,pt)=>x.startsWith("photos/")?"https://photos.duproprio.com/"+(pt?x.replace(/-(?:1024|600)-(\d+\.jpg)$/,pt===2?"-600-$1":"-320-$1"):x):`https://mspublic.centris.ca/media.ashx?id=ADDD250D${x.replace("-","DDDDDDDDDD")}&t=pi&${pt===2?"w=640&h=480":pt?"w=320&h=240":"w=1260&h=1024"}&sm=c`;
+/* Feuilleter sur place : flèches, glissement du doigt, compteur qui agrandit. CAR retient la photo affichée de chaque chalet. */
+const CAR={};
+const carSrc=f=>{const l=galDe(f.id),k=CAR[f.id]||0;return k&&l[k]?galUrl(l[k],2):f.photo||(l[0]?galUrl(l[0],2):"");};
+const carTxt=(id,n)=>`<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M9.500 2H14v4.500M14 2 9 7M6.500 14H2V9.500M2 14l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${(CAR[id]||0)+1} / ${n}`;
+const carNav=f=>{const n=isSold(f)?0:galDe(f.id).length;return n>1?`<button type="button" class="ca g" data-car="-1" data-cid="${f.id}" aria-label="Photo précédente"></button><button type="button" class="ca d" data-car="1" data-cid="${f.id}" aria-label="Photo suivante"></button><button type="button" class="cn" data-gal="${f.id}" data-cn="${f.id}" aria-label="Agrandir les photos">${carTxt(f.id,n)}</button>`:"";};
+function carVa(id,d){const l=galDe(id),n=l.length;if(n<2)return;const k=CAR[id]=((CAR[id]||0)+d+n)%n,f=LISTINGS.find(x=>x.id===id),u=carSrc(f);
+  document.querySelectorAll(`[data-cn="${id}"]`).forEach(b=>{b.innerHTML=carTxt(id,n);});
+  const im=new Image();im.referrerPolicy="no-referrer";im.onload=()=>{if(CAR[id]===k)document.querySelectorAll(`img[data-cimg="${id}"]`).forEach(x=>{x.src=u;});};im.src=u;
+  const s=new Image();s.referrerPolicy="no-referrer";s.src=galUrl(l[(k+d+n)%n],2);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-car]");if(b){e.preventDefault();carVa(b.dataset.cid,+b.dataset.car);}});
+(()=>{let x=0,y=0,id=null,gl=false;document.addEventListener("touchstart",e=>{const m=e.target.closest&&e.target.closest("[data-cz]");id=m&&e.touches.length===1?m.dataset.cz:null;gl=false;if(id){x=e.touches[0].clientX;y=e.touches[0].clientY;}},{passive:true});
+  document.addEventListener("touchend",e=>{if(!id)return;const t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>35&&Math.abs(dx)>1.5*Math.abs(dy)){gl=true;carVa(id,dx<0?1:-1);setTimeout(()=>{gl=false;},400);}id=null;},{passive:true});
+  document.addEventListener("click",e=>{if(gl&&e.target.closest("[data-cz]")){e.preventDefault();e.stopPropagation();gl=false;}},true);})();
 let GID=null,GI=0;
 const GD=()=>$("#gal");
 function galVa(i,doux){const p=$("#galP"),n=p.children.length;if(!n)return;GI=Math.max(0,Math.min(n-1,i));p.scrollTo({left:p.children[GI].offsetLeft,behavior:doux&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto"});galMaj();}
@@ -1600,7 +1620,7 @@ function galOuvre(id){const l=galDe(id);if(!l.length)return;GID=id;GI=0;const f=
   $("#galV").innerHTML=l.map((x,i)=>`<button type="button" data-gi="${i}" aria-label="Photo ${i+1}"><img src="${galUrl(x,1)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("");
   $("#galP").querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{im.parentNode.innerHTML=`<p>Photo non disponible. <a href="${f.link}" target="_blank" rel="noopener">Voir l’annonce ↗</a></p>`;}));
   if(!GD().open){GD().showModal();document.documentElement.style.overflow="hidden";history.pushState({gal:1},"");}
-  galPied();galVa(0);$("#galP").focus({preventScroll:true});}
+  galPied();galVa(CAR[id]||0);$("#galP").focus({preventScroll:true});}
 function galFerme(){if(GD().open)GD().close();}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(g&&galDe(g.dataset.gal).length&&!e.metaKey&&!e.ctrlKey){e.preventDefault();galOuvre(g.dataset.gal);return;}
   const v=e.target.closest("[data-gi]");if(v)galVa(+v.dataset.gi);
@@ -1708,7 +1728,7 @@ function prixT(f){const t=terrainTxt(f);return `<span class="px">${f.price!=null
 /* Encadré « À regarder » : suggestions de l’agent (RECOS), complétées par le score de chacun */
 const OUVERT=new Set();let RSET=null;const RVU={Patricia:new Set(),Yannick:new Set()};
 function rr(f,pourquoi,bemol){const k=f.camping||{};
-  return `<div class="rr"><div class="rg">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" data-${galDe(f.id).length?"gal":"plus"}="${f.id}" onerror="this.outerHTML='<div class=vide></div>'">`:`<div class="vide" data-plus="${f.id}"></div>`}${galPuce(f)}${pastille(f)}</div><div class="rd">
+  return `<div class="rr"><div class="rg" data-cz="${f.id}">${carSrc(f)?`<img src="${carSrc(f)}" data-cimg="${f.id}" alt="" loading="lazy" referrerpolicy="no-referrer" data-${galDe(f.id).length?"gal":"plus"}="${f.id}" onerror="this.outerHTML='<div class=vide></div>'">`:`<div class="vide" data-plus="${f.id}"></div>`}<div class="coin">${pastille(f)}</div>${carNav(f)}</div><div class="rd">
     <button class="t" data-plus="${f.id}">${escH(short(f.title))}</button>
     <div class="i">${prixT(f)} · ${escH(k.place||f.region)}${k.driveMin?" · ≈ "+k.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div>
     <div class="w">${escH(pourquoi)}${bemol?` <span>${escH(bemol)}</span>`:""}</div>${avisAutres(f.id)}</div><div class="ra">${avisBtns(f.id)}
