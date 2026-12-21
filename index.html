@@ -213,6 +213,15 @@ footer .btn{margin-right:6px}
 .ia .r{max-width:92%;border-left:3px solid var(--encre);padding:1px 0 1px 10px}
 .ia ol{margin:6px 0 0;padding-left:20px;font-size:13px}.ia li{margin:3px 0}.ia li .lien{font-size:13px;font-weight:600;color:var(--encre);text-align:left}
 .iac{font-size:13px;border-left:3px solid var(--encre);padding:1px 0 1px 9px}.iac span{color:#5a3a35}
+header{background:#111;color:#fff;border-bottom:0;padding:22px 0 0}
+header .sub,header .upd{color:#b9b9b5}header .upd b{color:#fff}
+header .marque{display:flex;gap:16px;align-items:center}
+header .logo{width:84px;height:64px;flex:none;display:block}
+header nav{margin-top:14px;gap:26px}
+header nav button{color:#b9b9b5;padding:10px 0 11px;border-bottom:3px solid transparent}
+header nav button:hover{color:#fff}header nav button.on{color:#fff;border-color:#e8b45a}
+header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;border-radius:2px}
+@media(max-width:640px){header{padding-top:16px}header .logo{width:66px;height:50px}header .marque{gap:12px}header .upd{text-align:left}header .upd br{display:none}header .upd #nbAct::before{content:" · "}header nav{margin-top:8px;gap:20px}}
 .sect{margin:26px 0 10px}
 .nosbar{padding:10px 14px;font-size:14px}
 .nosbar.gate{display:block;border:2px solid var(--encre);padding:16px 18px}
@@ -259,7 +268,17 @@ footer .btn{margin-right:6px}
 <body>
 <header><div class="wrap">
   <div class="hrow">
-    <div><h1>Agent Chalet</h1><div class="sub">Un cocon à moins de 1 h 30 de Québec, pour s’évader souvent.</div></div>
+    <div class="marque"><svg class="logo" viewBox="0 0 84 64" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M57 13c-3-3 3-5 0-8M57 13v0" stroke="#b9b9b5"/>
+      <path d="M53 27V16h7v17"/>
+      <path d="M22 37L43 17l21 20" stroke-width="3.2"/>
+      <path d="M27 35v21h32V35"/>
+      <rect x="32" y="40" width="9" height="8" fill="#e8b45a" stroke="#e8b45a"/><path d="M36.5 40v8M32 44h9" stroke="#111" stroke-width="1.4"/>
+      <path d="M47 56V41h7v15"/><circle cx="43" cy="29" r="2.6" fill="#e8b45a" stroke="none"/>
+      <path d="M11 26l-6 11h3l-5 9h16l-5-9h3zM11 46v10" fill="#111"/>
+      <path d="M73 32l-5 9h3l-4 8h12l-4-8h3zM73 49v7" fill="#111"/>
+      <path d="M2 57c12-2 20 1 32 0s28-1 48 0"/>
+    </svg><div><h1>Agent Chalet</h1><div class="sub">Un cocon à moins de 1 h 30 de Québec, pour s’évader souvent.</div></div></div>
     <div class="upd">Mis à jour le <b id="lastUpd"></b><br><span id="nbAct"></span></div>
   </div>
   <nav><button class="on" data-v="annonces">Annonces</button><button data-v="journal">Journal</button><button data-v="methode">Méthode et sources</button></nav>
