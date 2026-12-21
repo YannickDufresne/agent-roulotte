@@ -292,8 +292,10 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .card{position:relative}.coin{position:absolute;right:9px;top:9px;width:70px;z-index:2;display:grid;gap:6px}.coin .pm2{width:70px;box-shadow:0 2px 9px rgba(0,0,0,.28);border-color:transparent}
 .rg .pm2{width:70px;justify-self:center}.boite .rr .w{font-size:15px;font-weight:600;color:#7a4d00}@media(max-width:640px){.boite .pile{display:none}}.flag{right:auto;left:10px}
 .boite{border:2px solid #e3b04b}.boite .pile{flex:none;min-width:44px;height:44px;border-radius:22px;background:#e3b04b;color:#3a2a06;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;padding:0 12px}
-.boite .fait{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pale);font-size:14px}.boite .fait>div{flex:1}.boite .fait .ok{color:#1f7a3a;font-weight:800;font-size:17px}
-.boite .fait .lien2{font-size:14px;font-weight:600;color:var(--encre)}.boite .rep{font-size:16px;margin:16px 0 8px}.boite .rep:first-child{margin-top:0}
+.fait{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pale);font-size:14px}.fait>div{flex:1}.fait .ok{color:#1f7a3a;font-weight:800;font-size:17px}
+.fait .lien2{font-size:14px;font-weight:600;color:var(--encre)}.boite .rep{font-size:16px;margin:16px 0 8px}.boite .rep:first-child{margin-top:0}
+#recos .cols>div,#boite{min-width:0}#recos .cols{grid-auto-columns:minmax(0,1fr)}.fait>div{min-width:0}.ft{display:flex;align-items:center;gap:10px}.ft .puce,.ft .match{flex:none}.ft .lien2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.fait .fl{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:6px;font-size:13px;color:var(--gris2)}.fait .fl span{font-weight:700;color:var(--encre)}.fait .fl .lien2{font-size:13px}.fait .envb{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.neuf{animation:neuf .45s ease-out}@keyframes neuf{from{opacity:0;transform:translateY(10px)}}}
 .match{background:#a01252;color:#fff;border-radius:12px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
 .env.fait{color:#1f7a3a!important}.envb{grid-column:1/-1;display:grid;gap:8px;background:var(--fond);border:1px solid #dededa;border-radius:12px;padding:12px 14px;font-size:13px}
 .envb label{display:grid;gap:5px;font-weight:600}.envb input{font:inherit;font-weight:400;font-size:14px;border:1px solid #d5d5d2;border-radius:8px;padding:7px 10px}.envb>div{display:flex;gap:14px;align-items:center}
@@ -1581,7 +1583,7 @@ carteVue();
 if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non chargée).";}
 
 /* Galerie : toutes les photos sans quitter le site */
-const galDe=id=>GALERIES[id]?GALERIES[id].split(" "):[];
+const galDe=id=>GALERIES[id]?[...new Set(GALERIES[id].split(" "))]:[];
 const galUrl=(x,pt)=>x.startsWith("photos/")?"https://photos.duproprio.com/"+(pt?x.replace(/-(?:1024|600)-(\d+\.jpg)$/,"-320-$1"):x):`https://mspublic.centris.ca/media.ashx?id=ADDD250D${x.replace("-","DDDDDDDDDD")}&t=pi&${pt?"w=320&h=240":"w=1260&h=1024"}&sm=c`;
 const galPuce=f=>{const n=isSold(f)?0:galDe(f.id).length;return n>1?`<button type="button" class="gp" data-gal="${f.id}">${n} photos</button>`:"";};
 let GID=null,GI=0;
@@ -1617,7 +1619,7 @@ function pastille(f){const g=geoOf(f);if(!g)return "";const K=200/3,X=((g[1]+72.
   return `<button type="button" class="pm2" data-map="${f.id}" title="${r.charAt(0).toUpperCase()+r.slice(1)}, environ ${tt} depuis Québec. Cliquez pour la grande carte." aria-label="Situé ${r}, à environ ${tt} de Québec. Ouvrir la carte."><svg viewBox="4 12 192 166" aria-hidden="true"><use href="#fleuve" x="0" y="0" width="200" height="183"/><polyline points="${t}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${t}" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(109.5 109.5) scale(1.35)"><path d="M-13 1L0-11.500 13 1h-3.500v11h-19V1z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><rect x="-3" y="3.500" width="6" height="8.500" fill="#e8b45a"/></g><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="12" fill="#c0281e" stroke="#fff" stroke-width="4"/></svg><b>${tt}</b></button>`;}
 document.addEventListener("click",e=>{const b=e.target.closest(".pm2");if(b){e.preventDefault();showOnMap(b.dataset.map);}});
 /* Envois : « regarde celui-ci ». Une ligne « envoi:<id> » par expéditeur dans la feuille (favori = envoyé, commentaire = petit mot) */
-const envK=id=>"envoi:"+id,ENVD={};let ENVOUV=null,BOITE=new Set();
+const envK=id=>"envoi:"+id,ENVD={};let ENVOUV=null,BOITE=new Set(),BVUS=new Set(),BDER=null;
 const envoye=(id,g)=>nOf(envK(id),g).favori===true;
 const juge=(id,g)=>nOf(id,g).note!=null||nOf(id,g).favori||rangDe(id,g)>0;
 function envBtn(f){if(!connecte()||isSold(f))return "";const a=autreDe(QUI);if(juge(f.id,a)||envoye(f.id,a))return "";const s=envoye(f.id,QUI);
@@ -1633,16 +1635,17 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-env]"),s=e
 document.addEventListener("input",e=>{const i=e.target.dataset&&e.target.dataset.envt;if(i)ENVD[i]=e.target.value;});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.envt){e.preventDefault();e.target.closest(".envb").querySelector("[data-envoi]").click();}});
 const VUK=()=>"agentChalet.vus."+QUI;const vus=()=>{try{return JSON.parse(lsG(VUK())||"[]");}catch(e){return [];}};
-function renderBoite(){const el=$("#boite");if(!connecte()){el.hidden=true;BOITE.clear();document.title="Agent Chalet — notre cocon";return;}
+function renderBoite(){const el=$("#boite");if(!connecte()){el.hidden=true;BOITE.clear();BVUS.clear();BDER=null;document.title="Agent Chalet — notre cocon";return;}
   const a=autreDe(QUI),act=LISTINGS.filter(f=>!isSold(f)),att=act.filter(f=>envoye(f.id,a)&&!juge(f.id,QUI));att.forEach(f=>BOITE.add(f.id));
-  const faits=act.filter(f=>BOITE.has(f.id)&&juge(f.id,QUI)),v=vus(),bon=x=>x==="h"||x==="c",
+  const jug=act.filter(f=>BOITE.has(f.id)&&juge(f.id,QUI));let nf=false;jug.forEach(f=>{if(!BVUS.has(f.id)){BDER=f.id;nf=true;}});BVUS=new Set(jug.map(f=>f.id));
+  const faits=jug.filter(f=>f.id===BDER),v=vus(),bon=x=>x==="h"||x==="c",
    rep=act.filter(f=>envoye(f.id,QUI)&&juge(f.id,a)&&!v.includes(f.id+":"+avisDe(f.id,a)));
   document.title=(att.length?`(${att.length}) `:"")+"Agent Chalet — notre cocon";
   el.hidden=!(att.length||faits.length||rep.length);if(el.hidden){el.innerHTML="";return;}
   const ligne=(f,g)=>{const k=avisDe(f.id,g),r=rangDe(f.id,g);return `<span class="puce ${r?"t":k}">${r?medaille(r):ICO[k]}${r?"Son "+RANG[r]:MOT[k]}</span>`;};
   el.innerHTML=`${att.length?`<div class="top3"><div><h2>${a} vous a mis ${att.length>1?att.length+" chalets":"un chalet"} de côté</h2><p>À vous de trancher : votre verdict ${att.length>1?"les":"le"} fait disparaître de la pile, et ${a} le verra.</p></div><span class="pile" aria-hidden="true">${att.length}</span></div>`:""}
    ${att.map(f=>{const c=nOf(envK(f.id),a).commentaire;return rr(f,c?`${a} : « ${c} »`:`${a} pense que ça pourrait vous plaire.`);}).join("")}
-   ${faits.map(f=>`<div class="fait"><span class="ok">✓</span><div><button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button> ${ligne(f,QUI).replace("Son ","Votre ")}${bon(avisDe(f.id,QUI))&&bon(avisDe(f.id,a))?` <b class="match">C’est un match!</b>`:""}<textarea class="com" rows="1" data-ncom="${f.id}" maxlength="500" aria-label="Mon commentaire" placeholder="Un mot pour ${a}?">${escH(nOf(f.id,QUI).commentaire)}</textarea></div></div>`).join("")}
+   ${faits.length&&!att.length?`<div class="top3"><div><h2>Pile vidée!</h2><p>${a} verra ${jug.length>1?"vos réponses":"votre réponse"} en ouvrant le site.</p></div></div>`:""}${faits.map(f=>ligneFait(f,"",nf)).join("")}
    ${rep.length?`<h3 class="rep">${a} a répondu</h3>`+rep.map(f=>{const c=nOf(f.id,a).commentaire;return `<div class="fait"><div>${ligne(f,a)} <button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button>${bon(avisDe(f.id,a))&&bon(avisDe(f.id,QUI))?` <b class="match">C’est un match!</b>`:""}${c?`<div class="autre"><q>${escH(c)}</q></div>`:""}</div><button type="button" class="btn" data-vu="${f.id}:${avisDe(f.id,a)}">Vu</button></div>`;}).join(""):""}`;}
 /* Au retour sur la page après deux minutes : relire la feuille sans rien effacer */
 let DERN=Date.now();
@@ -1723,6 +1726,16 @@ function choisirRecos(){RSET={};GENS.forEach(g=>{const out=[];const add=(f,w)=>{
     ((RECOS[0]||{})[g]||[]).forEach(r=>add(LISTINGS.find(f=>f.id===r.id),r.pourquoi));
     if(out.length<3)LISTINGS.filter(f=>f.kind==="chalet"&&!isSold(f)&&f.inRadius!==false).map(f=>({f,v:affinite(f)[g]})).sort((a,b)=>b.v-a.v).forEach(x=>add(x.f,((x.f.camping||{}).perks||[]).slice(0,3).map(p=>p.t).join(" · ")));
     RSET[g]=out;});}
+/* Verdict donné : la carte se réduit à une ligne (commentaire, envoi, annuler), qui s’efface au verdict suivant */
+function ligneFait(f,mot,neuf){const k=avisDe(f.id,QUI),r=rangDe(f.id,QUI),a=autreDe(QUI),bon=x=>x==="h"||x==="c";
+  return `<div class="fait ${neuf?"neuf":""}"><span class="ok">✓</span><div><div class="ft"><span class="puce ${r?"t":k}">${r?medaille(r):ICO[k]}${r?"Votre "+RANG[r]:MOT[k]}</span> <button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button>${bon(k)&&juge(f.id,a)&&bon(avisDe(f.id,a))?` <b class="match">C’est un match!</b>`:""}</div>
+   <textarea class="com" rows="1" data-ncom="${f.id}" maxlength="500" aria-label="Mon commentaire" placeholder="Pourquoi? Un mot suffit.">${escH(nOf(f.id,QUI).commentaire)}</textarea>
+   <div class="fl">${mot?`<span>${mot}</span>`:""}${bon(k)?envBtn(f):""}<button type="button" class="lien2" data-annul="${f.id}">Annuler</button></div>${envHtml(f)}</div></div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-annul]");if(!b)return;const id=b.dataset.annul;if(rangDe(id,QUI))sauverNote(PODIUM,{commentaire:podium(QUI).filter(x=>x!==id).join("|")});sauverNote(id,{note:null,favori:false});});
+const REAC={c:"Pari gagné!",h:"Pari gagné!",m:"À moitié gagné.",b:"Pari perdu : j’ajuste le tir."};
+function prochainPari(g){const S=RSET,V=RVU[g];RVU[g]=new Set(V);S[g].forEach(o=>o.id&&RVU[g].add(o.id));choisirRecos();const n=RSET[g][0];RSET=S;RVU[g]=V;return n;}
+function relevePari(){if(!connecte())return;const g=QUI;RSET[g].forEach((o,i)=>{if(o.id&&juge(o.id,g)){const n=prochainPari(g);RSET[g].forEach(z=>{delete z.av;});delete o.av;RSET[g][i]={id:null,...n,av:o,neuf:true};}
+  else if(o.av&&!juge(o.av.id,g))RSET[g][i]=o.av;});RSET[g]=RSET[g].filter(o=>o.id||o.av);}
 function justesse(g){let n=0,ok=0;RECOS.forEach(p=>(p[g]||[]).forEach(r=>{const a=avisDe(r.id,g);if(a){n++;if(a==="h"||a==="c")ok++;}}));return n?`<small>${ok} pari${ok>1?"s":""} gagné${ok>1?"s":""} sur ${n}</small>`:"";}
 function renderPods(){const el=$("#pods"),ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"],L=ord.map(podium);
   const commun=L[0].filter(id=>L[1].includes(id)).length;
@@ -1732,10 +1745,10 @@ function renderPods(){const el=$("#pods"),ord=connecte()?[QUI,autreDe(QUI)]:["Pa
 const NIV=[[0,"On se connaît à peine"],[5,"Je commence à vous cerner"],[15,"Je vous vois venir"],[30,"Je lis dans vos pensées"],[60,"Je vous connais par cœur"]];
 function niveau(g){const n=nbAvis(g);let i=0;NIV.forEach((x,j)=>{if(n>=x[0])i=j;});const a=NIV[i][0],s=NIV[i+1];
   return `<div class="niv"><div class="nl"><b>${NIV[i][1]}</b><span>${n} avis${s?` · encore ${s[0]-n} avant « ${s[1]} »`:""}</span></div><div class="nb"><i style="width:${s?Math.max(3,Math.round((n-a)/(s[0]-a)*100)):100}%"></i></div></div>`;}
-function renderRecos(){if(!RSET)choisirRecos();const ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"];
-  $("#recos").innerHTML=`<div class="top3"><div><h2>Mes trois paris du moment</h2><p>Les chalets qui, selon moi, vous feront craquer. À vous de jouer : chaque verdict, même un « non », entraîne l’algorithme et rend les prochains choix plus justes.</p></div><button class="btn" id="recoPlus">Piger trois autres chalets</button></div>
-   <div class="cols">${ord.map(g=>`<div><h3>Pour ${g} ${justesse(g)}</h3>${niveau(g)}${RSET[g].map(o=>rr(LISTINGS.find(f=>f.id===o.id),o.w)).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;}
-document.addEventListener("click",e=>{if(e.target.id!=="recoPlus")return;GENS.forEach(g=>(RSET[g]||[]).forEach(o=>RVU[g].add(o.id)));choisirRecos();if(GENS.every(g=>!RSET[g].length)){GENS.forEach(g=>RVU[g].clear());choisirRecos();}renderRecos();});
+function renderRecos(){if(!RSET)choisirRecos();relevePari();const F=id=>LISTINGS.find(f=>f.id===id);const ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"];
+  $("#recos").innerHTML=`<div class="top3"><div><h2>Mes trois paris du moment</h2><p>Les chalets qui, selon moi, vous feront craquer. À vous de jouer : chaque verdict, même un « non », entraîne l’algorithme, et un nouveau pari prend la place.</p></div><button class="btn" id="recoPlus">Piger trois autres chalets</button></div>
+   <div class="cols">${ord.map(g=>`<div><h3>Pour ${g} ${justesse(g)}</h3>${niveau(g)}${RSET[g].map(o=>(o.av&&g===QUI?ligneFait(F(o.av.id),REAC[avisDe(o.av.id,g)],o.neuf):"")+(o.id?rr(F(o.id),o.w).replace('class="rr"',o.neuf?'class="rr neuf"':'class="rr"'):"")).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;GENS.forEach(g=>RSET[g].forEach(o=>{delete o.neuf;}));}
+document.addEventListener("click",e=>{if(e.target.id!=="recoPlus")return;GENS.forEach(g=>(RSET[g]||[]).forEach(o=>o.id&&RVU[g].add(o.id)));choisirRecos();if(GENS.every(g=>!RSET[g].length)){GENS.forEach(g=>RVU[g].clear());choisirRecos();}renderRecos();});
 
 /* Boîte de conversation (IA) : le site envoie le catalogue à un Apps Script, qui garde la clé API et interroge Claude. */
 const IA_URL="https://script.google.com/macros/s/AKfycbwPJOVmVkGvOImq4VsM9zflLdLzdeAA5vYDau-qcfYFuO6WWC3DXcda889TdTBC7bWs/exec";
@@ -1768,6 +1781,10 @@ $("#iaGo").addEventListener("click",iaDemander);
 $("#iaQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();iaDemander();}});
 $("#iaNew").addEventListener("click",()=>{Object.assign(IA,{on:false,res:[],fil:[],cat:null});$("#iaQ").value="";iaMsg("");renderIA();renderAll();});
 
+/* Les commentaires s’agrandissent avec le texte */
+const grandir=()=>document.querySelectorAll("textarea.com").forEach(t=>{if(t.value)hauteur(t);});
+function hauteur(t){t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+2+"px";}
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.com"))hauteur(e.target);});
 let FIGE=false,ORDRE=[],FORCE=null;
 function renderAll(){
   apprendre();calcAffi();
@@ -1792,7 +1809,7 @@ function renderAll(){
   $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.${HID?` ${HID} sont cachées par les exigences (${req.join(", ")}) : « Tout retirer » dans la barre de filtres.`:""}</div>`;
   $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"")+(HID?" · "+HID+" cachée"+(HID>1?"s":"")+" par les exigences":"");
   $("#reqbar").innerHTML=req.length?`Exigés (≥ 60) : ${req.join(", ")}<button id="reqClear">Tout retirer</button>`:"";
-  renderMap(list);renderRecos();renderPods();renderBoite();renderIA();renderNosbar();galPied();
+  renderMap(list);renderRecos();renderPods();renderBoite();renderIA();renderNosbar();galPied();grandir();
 }
 document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};saveReq();renderSliders();renderAll();});
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}
