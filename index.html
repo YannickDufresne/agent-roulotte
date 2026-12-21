@@ -243,9 +243,15 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .nosbar .qb.on{background:var(--encre);color:#fff}
 .nosbar .rang{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .nosbar input{font-size:15px;padding:6px 9px;width:160px}
-.recos .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.recos .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.recos .cols{grid-template-columns:1fr}}
 .recos h3{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
+.col{border-radius:14px;padding:16px 16px 8px;min-width:0}.cy{background:#f3ebdf}.cp{background:#e6f0e3}.recos .col h3{font-size:19px}.pods .col{padding-bottom:16px}.pods .col h3{font-size:18px}
+.col .rr,.col .fait{border-top-color:rgba(0,0,0,.11)}.col .nb{background:rgba(0,0,0,.1)}.cp .nb i{background:#4d9a55}.cy .nb i{background:#a8763a}.col .avb,.col .topm button,.col .com{background-color:#fff}.col .niv .nl,.col h3 small,.col .rr .i,.col .rr .i a,.col .pt0{color:#5a5a56}.col .com{border-color:rgba(0,0,0,.13)}
+.mien{font-size:12.5px;font-weight:600;color:#4a4a46;margin:8px 0 -2px}
+.duo span{display:block;white-space:nowrap}.duo i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.duo .emo{display:inline;font-size:12px;margin-right:4px}.duo{position:relative;font-weight:600}
+@media(max-width:640px){.recos .col,.pods .col{margin:0 -10px;padding:14px 12px 6px}}
 .recos h3 small{font-weight:400;font-size:12px;color:var(--gris)}
 .rr{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--pale)}
 .rr{align-items:start;grid-template-columns:minmax(0,1fr);padding:14px 0}.rg{position:relative;height:210px;border-radius:10px;overflow:hidden;background:var(--pale);margin-bottom:6px}
@@ -278,7 +284,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .topm button:not(.lien2){display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-size:13px;background:var(--blanc);border:1px solid #dededa;border-radius:9px;padding:7px 10px;cursor:pointer;color:var(--encre)}
 .topm button:not(.lien2):hover,.topm .on{border-color:var(--encre)}.topm svg{width:26px;height:26px;flex:none}
 .topm small{display:block;color:var(--gris);font-size:12px;line-height:1.3}.topm p{margin:0;font-size:12px;color:var(--gris)}
-.pods .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px}.pods h3{margin:0 0 8px;font-size:16px}
+.pods .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pods h3{margin:0 0 8px;font-size:16px}
 .podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
 .podium li{min-width:0}.podium button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--encre)}
 .podium .pi{position:relative;display:block;height:118px;border-radius:10px;background:var(--pale)}
@@ -1177,6 +1183,8 @@ let STATE=loadState();
 /* Notes partagées (Google Sheet via Apps Script) : une note de 1 à 5, un favori et un commentaire par personne et par annonce */
 const NOTES_URL="https://script.google.com/macros/s/AKfycbwq0EmdAFo_A8P9jOuByZazxsoR0KJyAWwgEznsqn3o5VYxfvYgr4GpglejzBACiDze/exec";
 const GENS=["Yannick","Patricia"];
+/* Leur signature (la même que sur leurs autres sites) */
+const EMO={Yannick:"🦉",Patricia:"💚"},emo=g=>`<span class="emo" aria-hidden="true">${EMO[g]||""}</span>`;
 const lsG=k=>{try{return localStorage.getItem(k)||"";}catch(e){return "";}},lsS=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let QUI=lsG("agentChalet.qui"),CODEF=lsG("agentChalet.code"),NOTES={},NSTAT={ok:false,msg:""};
 function nOf(id,p){return (NOTES[id]&&NOTES[id][p])||{note:null,favori:false,commentaire:""};}
@@ -1204,10 +1212,10 @@ const nbAvis=g=>LISTINGS.filter(f=>nOf(f.id,g).note!=null||nOf(f.id,g).favori||n
 function renderNosbar(){const el=$("#nosbar");if(!el)return;const st=`<span class="st ${NSTAT.err?"err":""}" role="status">${NSTAT.msg||""}</span>`;
   el.classList.toggle("gate",!connecte());
   if(connecte()){const a=autreDe(QUI),n=nbAvis(a),m=nbAvis(QUI);
-    el.innerHTML=`<span><b>Bonjour ${QUI}.</b> ${n?`${a} a donné son avis sur <b>${n}</b> annonce${n>1?"s":""}.`:`${a} n’a pas encore donné d’avis.`} Vous : ${m}.</span>${n?`<button class="lien" id="nosVoir">Voir les avis de ${a}</button>`:""}<button class="lien" id="nosLien">Copier un lien de connexion pour ${a}</button><button class="lien" id="nosOut">Changer de personne</button>${st}`;return;}
+    el.innerHTML=`<span>${emo(QUI)} <b>Bonjour ${QUI}.</b> ${n?`${a} a donné son avis sur <b>${n}</b> annonce${n>1?"s":""}.`:`${a} n’a pas encore donné d’avis.`} Vous : ${m}.</span>${n?`<button class="lien" id="nosVoir">Voir les avis de ${a}</button>`:""}<button class="lien" id="nosLien">Copier un lien de connexion pour ${a}</button><button class="lien" id="nosOut">Changer de personne</button>${st}`;return;}
   if(!PRET)PRET=GENS.includes(QUI)?QUI:"";
   el.innerHTML=`<h2>Qui êtes-vous?</h2><p>Connectez-vous pour voir l’avis de l’autre, donner le vôtre et recevoir des suggestions qui vous ressemblent. Une seule fois par appareil.</p>
-    <div class="rang">${GENS.slice().reverse().map(g=>`<button class="qb ${PRET===g?"on":""}" data-qui="${g}" aria-pressed="${PRET===g}">${g}</button>`).join("")}
+    <div class="rang">${GENS.slice().reverse().map(g=>`<button class="qb ${PRET===g?"on":""}" data-qui="${g}" aria-pressed="${PRET===g}">${emo(g)} ${g}</button>`).join("")}
     <label>Code familial <input id="nosCode" type="password" value="${CODEF?"••••":""}" autocomplete="current-password"></label><button id="nosGo">Entrer</button>${st}</div>`;}
 document.addEventListener("click",e=>{
   const qb=e.target.closest("[data-qui]");if(qb){const c=$("#nosCode").value;PRET=qb.dataset.qui;NSTAT.msg="";renderNosbar();$("#nosCode").value=c;if(!c)$("#nosCode").focus();return;}
@@ -1251,7 +1259,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-top]");
   if(t){if(!connecte()){demanderQui();return;}TOPOUV=TOPOUV===t.dataset.top?null:t.dataset.top;FIGE=true;renderAll();FIGE=false;return;}
   const p=e.target.closest("[data-place]");if(p){const id=p.dataset.id,n=+p.dataset.place,l=podium(QUI).filter(x=>x!==id);if(n)l.splice(n-1,0,id);TOPOUV=null;
     if(n&&avisDe(id,QUI)!=="c")sauverNote(id,{note:5,favori:true});sauverNote(PODIUM,{commentaire:l.slice(0,3).join("|")});}});
-function avisAutres(id){return GENS.filter(g=>!(connecte()&&g===QUI)).map(g=>{const a=avisDe(id,g),c=nOf(id,g).commentaire,r=rangDe(id,g);return a||c?`<div class="autre"><span class="puce ${r?"t":a||""}">${r?medaille(r):a?ICO[a]:""}${g}${r?" : son "+RANG[r]:a?" : "+MOT[a].toLowerCase():""}</span>${c?` <q>${escH(c)}</q>`:""}</div>`:"";}).join("");}
+function avisAutres(id){return GENS.filter(g=>!(connecte()&&g===QUI)).map(g=>{const a=avisDe(id,g),c=nOf(id,g).commentaire,r=rangDe(id,g);return a||c?`<div class="autre"><span class="puce ${r?"t":a||""}">${emo(g)}<span>${g}${a||r?" :":""}</span>${r?medaille(r)+"<span>son "+RANG[r]+"</span>":a?ICO[a]+"<span>"+MOT[a].toLowerCase()+"</span>":""}</span>${c?` <q>${escH(c)}</q>`:""}</div>`:"";}).join("");}
 function nStat(id){const a=GENS.map(g=>nOf(id,g).note).filter(v=>v!=null);return {moy:a.length?a.reduce((s,v)=>s+v,0)/a.length:null,ecart:a.length===2?Math.abs(a[0]-a[1]):null};}
 function favPartage(id){return GENS.some(g=>nOf(id,g).favori);}
 function us(id){if(!STATE[id])STATE[id]={fav:false,rating:0,visited:false,rejected:false,sold:false,notes:""};return STATE[id];}
@@ -1517,7 +1525,7 @@ function card(x){
     <a class="ph" href="${f.link}" target="_blank" rel="noopener"${!sold&&galDe(f.id).length?` data-gal="${f.id}" data-cz="${f.id}"`:""}>${ph}${ruban(f)}<span class="price">${drop?`<s>${fmt(pp)}</s>`:""}${f.price!=null?fmt(f.price):(f.priceLabel||"Prix ?")}${prixSous(f,S)}</span>${flag}</a>${sold?"":`<div class="coin">${pastille(f)}</div>${carNav(f)}`}
     <div class="body">
       <div class="top"><div><h3>${f.title}</h3><div class="meta">${meta}</div></div>
-        <div class="scw"><div class="sc b${b}" title="Pour nous deux : ${M.s} sur 100. ${BANDS[b]}.">${M.s}</div><div class="duo">Patricia ${M.Patricia}<br>Yannick ${M.Yannick}</div></div></div>
+        <div class="scw"><div class="sc b${b}" title="Pour nous deux : ${M.s} sur 100. ${BANDS[b]}.">${M.s}</div><div class="duo"><span title="Pour Patricia">${emo("Patricia")}<i>Patricia</i> ${M.Patricia}</span><span title="Pour Yannick">${emo("Yannick")}<i>Yannick</i> ${M.Yannick}</span></div></div></div>
       ${iaHtml(f)}${mult}${dropL}${projL}
       ${res||cav?`<div class="resume">${res?strip(res):""}${cav?`<span>À vérifier : ${cav}</span>`:""}</div>`:""}
       ${avisAutres(f.id)}${avisBtns(f.id)}
@@ -1643,7 +1651,7 @@ const envK=id=>"envoi:"+id,ENVD={};let ENVOUV=null,BOITE=new Set(),BVUS=new Set(
 const envoye=(id,g)=>nOf(envK(id),g).favori===true;
 const juge=(id,g)=>nOf(id,g).note!=null||nOf(id,g).favori||rangDe(id,g)>0;
 function envBtn(f){if(!connecte()||isSold(f))return "";const a=autreDe(QUI);if(juge(f.id,a)||envoye(f.id,a))return "";const s=envoye(f.id,QUI);
-  return `<button type="button" class="lien2 plus env ${s?"fait":""}" data-env="${f.id}" aria-expanded="${ENVOUV===f.id}">${s?"✓ Envoyé à "+a:"Envoyer à "+a}</button>`;}
+  return `<button type="button" class="lien2 plus env ${s?"fait":""}" data-env="${f.id}" aria-expanded="${ENVOUV===f.id}">${s?"✓ Envoyé à "+a:"Envoyer à "+a} ${emo(a)}</button>`;}
 function envHtml(f){if(ENVOUV!==f.id||!connecte())return "";const a=autreDe(QUI),s=envoye(f.id,QUI);
   return `<div class="envb"><label>${s?`${a} ne l’a pas encore évalué. Votre petit mot :`:`Un petit mot pour ${a}? (facultatif)`}<input type="text" maxlength="200" data-envt="${f.id}" placeholder="Regarde le poêle!" value="${escH(ENVD[f.id]!=null?ENVD[f.id]:nOf(envK(f.id),QUI).commentaire)}"></label><div><button type="button" class="go2" data-envoi="${f.id}">${s?"Mettre à jour":"Envoyer"}</button>${s?`<button type="button" class="lien2" data-envx="${f.id}">Annuler l’envoi</button>`:""}</div></div>`;}
 const redessine=()=>{FIGE=true;renderAll();FIGE=false;};
@@ -1663,10 +1671,10 @@ function renderBoite(){const el=$("#boite");if(!connecte()){el.hidden=true;BOITE
   document.title=(att.length?`(${att.length}) `:"")+"Agent Chalet — notre cocon";
   el.hidden=!(att.length||faits.length||rep.length);if(el.hidden){el.innerHTML="";return;}
   const ligne=(f,g)=>{const k=avisDe(f.id,g),r=rangDe(f.id,g);return `<span class="puce ${r?"t":k}">${r?medaille(r):ICO[k]}${r?"Son "+RANG[r]:MOT[k]}</span>`;};
-  el.innerHTML=`${att.length?`<div class="top3"><div><h2>${a} vous a mis ${att.length>1?att.length+" chalets":"un chalet"} de côté</h2><p>À vous de trancher : votre verdict ${att.length>1?"les":"le"} fait disparaître de la pile, et ${a} le verra.</p></div><span class="pile" aria-hidden="true">${att.length}</span></div>`:""}
+  el.innerHTML=`${att.length?`<div class="top3"><div><h2>${emo(a)} ${a} vous a mis ${att.length>1?att.length+" chalets":"un chalet"} de côté</h2><p>À vous de trancher : votre verdict ${att.length>1?"les":"le"} fait disparaître de la pile, et ${a} le verra.</p></div><span class="pile" aria-hidden="true">${att.length}</span></div>`:""}
    ${att.map(f=>{const c=nOf(envK(f.id),a).commentaire;return rr(f,c?`${a} : « ${c} »`:`${a} pense que ça pourrait vous plaire.`);}).join("")}
    ${faits.length&&!att.length?`<div class="top3"><div><h2>Pile vidée!</h2><p>${a} verra ${jug.length>1?"vos réponses":"votre réponse"} en ouvrant le site.</p></div></div>`:""}${faits.map(f=>ligneFait(f,"",nf)).join("")}
-   ${rep.length?`<h3 class="rep">${a} a répondu</h3>`+rep.map(f=>{const c=nOf(f.id,a).commentaire;return `<div class="fait"><div>${ligne(f,a)} <button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button>${bon(avisDe(f.id,a))&&bon(avisDe(f.id,QUI))?` <b class="match">C’est un match!</b>`:""}${c?`<div class="autre"><q>${escH(c)}</q></div>`:""}</div><button type="button" class="btn" data-vu="${f.id}:${avisDe(f.id,a)}">Vu</button></div>`;}).join(""):""}`;}
+   ${rep.length?`<h3 class="rep">${emo(a)} ${a} a répondu</h3>`+rep.map(f=>{const c=nOf(f.id,a).commentaire;return `<div class="fait"><div>${ligne(f,a)} <button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button>${bon(avisDe(f.id,a))&&bon(avisDe(f.id,QUI))?` <b class="match">C’est un match!</b>`:""}${c?`<div class="autre"><q>${escH(c)}</q></div>`:""}</div><button type="button" class="btn" data-vu="${f.id}:${avisDe(f.id,a)}">Vu</button></div>`;}).join(""):""}`;}
 /* Au retour sur la page après deux minutes : relire la feuille sans rien effacer */
 let DERN=Date.now();
 document.addEventListener("visibilitychange",async()=>{if(document.hidden||!connecte()||Date.now()-DERN<120000||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName))return;DERN=Date.now();await FILE;
@@ -1760,14 +1768,14 @@ function justesse(g){let n=0,ok=0;RECOS.forEach(p=>(p[g]||[]).forEach(r=>{const 
 function renderPods(){const el=$("#pods"),ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"],L=ord.map(podium);
   const commun=L[0].filter(id=>L[1].includes(id)).length;
   el.innerHTML=`<div class="top3"><div><h2>Vos podiums</h2><p>${commun?`Vous avez <b>${commun} chalet${commun>1?"s":""} en commun</b>. Ça se précise!`:"Les trois chalets que chacun achèterait demain matin. Touchez « Top 3 » sur un chalet pour le faire monter."}</p></div></div>
-   <div class="cols">${ord.map((g,k)=>`<div><h3>${g}</h3><ol class="podium">${[1,2,3].map(n=>{const f=LISTINGS.find(x=>x.id===L[k][n-1]);return f?`<li class="p${n}"><button type="button" data-goto="${f.id}"><span class="pi">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${medaille(n)}</span><b>${escH(short(f.title))}</b><small>${isSold(f)?"n’est plus en vente":prixT(f)+" · "+escH((f.camping||{}).place||f.region)}</small></button></li>`:`<li class="p${n} vide"><span class="pi">${medaille(n)}</span><small>${n===1?"Le chalet de vos rêves":"Place libre"}</small></li>`;}).join("")}</ol></div>`).join("")}</div>`;}
+   <div class="cols">${ord.map((g,k)=>`<div class="col ${g==="Yannick"?"cy":"cp"}"><h3>${emo(g)} ${g}</h3><ol class="podium">${[1,2,3].map(n=>{const f=LISTINGS.find(x=>x.id===L[k][n-1]);return f?`<li class="p${n}"><button type="button" data-goto="${f.id}"><span class="pi">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${medaille(n)}</span><b>${escH(short(f.title))}</b><small>${isSold(f)?"n’est plus en vente":prixT(f)+" · "+escH((f.camping||{}).place||f.region)}</small></button></li>`:`<li class="p${n} vide"><span class="pi">${medaille(n)}</span><small>${n===1?"Le chalet de vos rêves":"Place libre"}</small></li>`;}).join("")}</ol></div>`).join("")}</div>`;}
 /* Niveaux : plus une personne donne d'avis, mieux on la cerne */
 const NIV=[[0,"On se connaît à peine"],[5,"Je commence à vous cerner"],[15,"Je vous vois venir"],[30,"Je lis dans vos pensées"],[60,"Je vous connais par cœur"]];
 function niveau(g){const n=nbAvis(g);let i=0;NIV.forEach((x,j)=>{if(n>=x[0])i=j;});const a=NIV[i][0],s=NIV[i+1];
   return `<div class="niv"><div class="nl"><b>${NIV[i][1]}</b><span>${n} avis${s?` · encore ${s[0]-n} avant « ${s[1]} »`:""}</span></div><div class="nb"><i style="width:${s?Math.max(3,Math.round((n-a)/(s[0]-a)*100)):100}%"></i></div></div>`;}
 function renderRecos(){if(!RSET)choisirRecos();relevePari();const F=id=>LISTINGS.find(f=>f.id===id);const ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"];
   $("#recos").innerHTML=`<div class="top3"><div><h2>Mes trois paris du moment</h2><p>Les chalets qui, selon moi, vous feront craquer. À vous de jouer : chaque verdict, même un « non », entraîne l’algorithme, et un nouveau pari prend la place.</p></div><button class="btn" id="recoPlus">Piger trois autres chalets</button></div>
-   <div class="cols">${ord.map(g=>`<div><h3>Pour ${g} ${justesse(g)}</h3>${niveau(g)}${RSET[g].map(o=>(o.av&&g===QUI?ligneFait(F(o.av.id),REAC[avisDe(o.av.id,g)],o.neuf):"")+(o.id?rr(F(o.id),o.w).replace('class="rr"',o.neuf?'class="rr neuf"':'class="rr"'):"")).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;GENS.forEach(g=>RSET[g].forEach(o=>{delete o.neuf;}));}
+   <div class="cols">${ord.map(g=>`<div class="col ${g==="Yannick"?"cy":"cp"}"><h3><span>${emo(g)} Pour ${g}</span> ${justesse(g)}</h3>${niveau(g)}${RSET[g].map(o=>(o.av&&g===QUI?ligneFait(F(o.av.id),REAC[avisDe(o.av.id,g)],o.neuf):"")+(o.id?rr(F(o.id),o.w).replace('<div class="ra">',connecte()&&g!==QUI?`<div class="ra"><div class="mien">${emo(QUI)} Votre avis à vous</div>`:'<div class="ra">').replace('class="rr"',o.neuf?'class="rr neuf"':'class="rr"'):"")).join("")||'<p class="hint">Vous avez tout vu! De nouvelles suggestions arrivent au prochain passage.</p>'}</div>`).join("")}</div>`;GENS.forEach(g=>RSET[g].forEach(o=>{delete o.neuf;}));}
 document.addEventListener("click",e=>{if(e.target.id!=="recoPlus")return;GENS.forEach(g=>(RSET[g]||[]).forEach(o=>o.id&&RVU[g].add(o.id)));choisirRecos();if(GENS.every(g=>!RSET[g].length)){GENS.forEach(g=>RVU[g].clear());choisirRecos();}renderRecos();});
 
 /* Boîte de conversation (IA) : le site envoie le catalogue à un Apps Script, qui garde la clé API et interroge Claude. */
