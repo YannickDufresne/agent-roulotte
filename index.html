@@ -174,6 +174,14 @@ footer .btn{margin-right:6px}
 .mk.b5{background:#111;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111,0 2px 6px rgba(0,0,0,.35)}
 .mk.sold{opacity:.45;border-style:dashed}
 .mkw:hover .mk{transform:scale(1.18)}.mkw:hover .mk.tri{transform:rotate(45deg) scale(1.18)}
+.mk{position:relative}.mk.ry{border-color:#a8763a;box-shadow:0 0 0 3px #a8763a}.mk.rp{border-color:#3f8a48;box-shadow:0 0 0 3px #4d9a55}.mk.rb{border-color:#a8763a;box-shadow:0 0 0 3px #a8763a,0 0 0 6px #4d9a55}
+.mk.ai{transform:scale(1.12)}.mk.mt{transform:scale(1.3)}.mk.mt::after{content:"♥";position:absolute;right:-9px;top:-9px;width:16px;height:16px;border-radius:50%;background:#a01252;color:#fff;font-size:10px;line-height:16px;text-align:center;border:1.5px solid #fff}
+.mk.tri.mt::after{transform:rotate(-45deg)}.mk.tri.ai{transform:rotate(45deg) scale(1.12)}.mk.tri.mt{transform:rotate(45deg) scale(1.3)}
+.mk.no{opacity:.4;filter:grayscale(1);transform:scale(.85)}.mk.ev{outline:2.5px dashed #e3b04b;outline-offset:5px}
+.mleg i.kr{width:13px;height:13px;margin:3px}.mleg i.ry{border-color:#a8763a;box-shadow:0 0 0 2.5px #a8763a}.mleg i.rp{border-color:#3f8a48;box-shadow:0 0 0 2.5px #4d9a55}.mleg i.rb{border-color:#a8763a;box-shadow:0 0 0 2.5px #a8763a,0 0 0 5px #4d9a55}.mleg i.mt{background:#a01252;border-color:#a01252}.mleg i.no{opacity:.4}
+.vue{display:inline-flex;flex-wrap:wrap;border:1px solid #d5d5d2;border-radius:10px;overflow:hidden;background:#fff}.vue button{font:inherit;font-size:13px;font-weight:600;border:0;border-right:1px solid #e3e3e0;background:none;padding:7px 12px;cursor:pointer;color:var(--encre);white-space:nowrap}.vue button:last-child{border-right:0}
+.vue button i{font-style:normal;font-weight:800;font-size:11.5px;background:#ecebe7;border-radius:8px;padding:1px 6px;margin-left:3px}.vue button[aria-pressed=true]{background:var(--encre);color:#fff}.vue button[aria-pressed=true] i{background:#e8b45a;color:#111}.vue button:hover:not([aria-pressed=true]){background:#f3f2ee}
+.card.mt{box-shadow:0 0 0 2.5px #a01252}@media(max-width:640px){.vue{display:grid;grid-template-columns:1fr 1fr;width:100%}.vue button{border-bottom:1px solid #e3e3e0;text-align:center}}
 .mk.hl{transform:scale(1.3);outline:2px solid #111;outline-offset:3px}
 .qc{background:none;border:0}
 .qc b{display:block;width:9px;height:9px;background:#111;transform:rotate(45deg);margin:0 auto}
@@ -386,7 +394,8 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
   <div class="toolbar">
     <input id="fQ" type="search" placeholder="Rechercher : lieu, lac, n° Centris…" aria-label="Rechercher une annonce" autocomplete="off">
     <label>Trier <select id="fSort"><option value="match">Pour nous deux</option><option value="p:Patricia">Pour Patricia</option><option value="p:Yannick">Pour Yannick</option><option value="new">Nouveautés</option><option value="price">Prix le plus bas</option><option value="drop">Baisses de prix</option><option value="terr">Valeur du terrain</option><option value="part">Part du terrain dans l’évaluation</option><option value="tech">Score technique</option></select></label>
-    <label>Avis <select id="fAvis"><option value="">Tous</option><option value="coeur">Nos coups de cœur</option><option value="aime">Aimées par l’un ou l’autre</option><option value="Patricia">Avis de Patricia</option><option value="Yannick">Avis de Yannick</option><option value="sans">Sans mon avis</option></select></label>
+    <span class="vue" id="vue" role="group" aria-label="Montrer"></span>
+    <label style="display:none">Avis <select id="fAvis"><option value="">Tous</option><option value="coeur">Nos coups de cœur</option><option value="aime">Aimées par l’un ou l’autre</option><option value="Patricia">Avis de Patricia</option><option value="Yannick">Avis de Yannick</option><option value="sans">Sans mon avis</option></select></label>
     <button class="btn" id="mapToggle">Voir la carte</button>
     <span class="count" id="count"></span>
   </div>
@@ -405,6 +414,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
     <div id="map" role="region" aria-label="Carte des annonces"></div>
     <div class="mleg" id="mapLeg">
       <span class="k"><i class="ci"></i>Chalet</span><span class="k"><i class="sq"></i>Terrain</span><span class="k"><i class="tri"></i>Roulotte</span>
+      <span class="k"><i class="ci kr ry"></i>Noté par 🦉 Yannick</span><span class="k"><i class="ci kr rp"></i>par 💚 Patricia</span><span class="k"><i class="ci kr rb"></i>par les deux</span><span class="k"><i class="ci kr mt"></i>Vous aimez tous les deux</span><span class="k"><i class="ci kr no"></i>Pâle : un « non »</span>
       <span class="k">Le chiffre est le score « Pour nous »; plus la pastille est foncée, plus l’annonce vous ressemble</span>
       <span class="k">Cercles pointillés : 25, 50, 75 et 100 km à vol d’oiseau de Québec</span>
     </div>
@@ -1227,7 +1237,7 @@ function renderNosbar(){const el=$("#nosbar");if(!el)return;const st=`<span clas
 document.addEventListener("click",e=>{
   const qb=e.target.closest("[data-qui]");if(qb){const c=$("#nosCode").value;PRET=qb.dataset.qui;NSTAT.msg="";renderNosbar();$("#nosCode").value=c;if(!c)$("#nosCode").focus();return;}
   if(e.target.id==="nosGo"){entrer();return;}
-  if(e.target.id==="nosVoir"){$("#fAvis").value=autreDe(QUI);renderAll();$("#liste").scrollIntoView({behavior:"smooth"});return;}
+  if(e.target.id==="nosVoir"){VUE="autre:"+autreDe(QUI);renderAll();$("#liste").scrollIntoView({behavior:"smooth"});return;}
   if(e.target.id==="nosLien"){const a=autreDe(QUI),u=location.href.split("#")[0]+"#qui="+a+"&code="+encodeURIComponent(CODEF);
     navigator.clipboard.writeText(u).then(()=>{NSTAT.msg="Lien copié. Envoyez-le seulement à "+a+" : il contient votre code familial.";NSTAT.err=false;renderNosbar();},()=>{NSTAT.msg="Copie impossible dans ce navigateur.";NSTAT.err=true;renderNosbar();});return;}
   if(e.target.id==="nosOut"){NSTAT={ok:false,msg:""};QUI="";PRET="";lsS("agentChalet.qui","");RSET=null;renderNosbar();renderAll();}
@@ -1435,11 +1445,25 @@ function renderFeat(){const base=pool().filter(f=>!isSold(f));
   $("#fFeat").innerHTML=`<b>Ce qu’on veut</b>`+FEATS.map(d=>{const n=base.filter(f=>featOk(f,FEAT.concat(FEAT.includes(d.k)?[]:[d.k]))).length;return `<label><input type="checkbox" value="${d.k}" ${FEAT.includes(d.k)?"checked":""}>${d.l} <span class="n">${n}</span></label>`;}).join("")+(FEAT.length?`<button type="button" id="featClear">Tout décocher</button>`:"");}
 $("#fFeat").addEventListener("change",e=>{const v=e.target.value;if(!v)return;FEAT=e.target.checked?FEAT.concat(v):FEAT.filter(k=>k!==v);try{localStorage.setItem(FEAT_KEY,JSON.stringify(FEAT));}catch(er){}renderAll();});
 $("#fFeat").addEventListener("click",e=>{if(e.target.id!=="featClear")return;FEAT=[];try{localStorage.setItem(FEAT_KEY,"[]");}catch(er){}renderAll();});
+/* « Montrer » : un seul choix qui pilote la liste ET la carte */
+let NONS=0,VUE=(()=>{try{return localStorage.getItem("agentChalet.vue")||"pour";}catch(e){return "pour";}})();
+const bonA=v=>v==="h"||v==="c",POIDS={b:-5,m:1,h:4,c:6};
+const etat=id=>{const a={};GENS.forEach(g=>a[g]=avisDe(id,g)||null);const n=GENS.filter(g=>a[g]).length,non=GENS.some(g=>a[g]==="b");
+  return {a,n,non,match:GENS.every(g=>bonA(a[g])),aime:GENS.some(g=>bonA(a[g]))};};
+const cleCoeur=id=>{const e=etat(id);return (e.match?100:0)+GENS.reduce((s,g)=>s+(POIDS[e.a[g]]||0)+(rangDe(id,g)?4-rangDe(id,g):0),0);};
+function vueOk(f){if(VUE==="coeur")return etat(f.id).aime;if(VUE==="anoter")return connecte()&&!avisDe(f.id,QUI);if(VUE.startsWith("autre:")){const g=VUE.slice(6);return !!(avisDe(f.id,g)||nOf(f.id,g).commentaire);}return true;}
+function renderVue(){const act=pool().filter(f=>!isSold(f)),nonn=act.filter(f=>!etat(f.id).non),
+  nc=nonn.filter(f=>etat(f.id).aime).length,na=connecte()?nonn.filter(f=>!avisDe(f.id,QUI)).length:0,
+  b=(k,t,tip)=>`<button type="button" data-vue="${k}" aria-pressed="${VUE===k}" title="${tip}">${t}</button>`;
+  if(VUE==="anoter"&&!connecte())VUE="pour";
+  $("#vue").innerHTML=b("pour","Sans nos « non »","Cache les annonces qu’un de vous deux a écartées")+b("coeur",`♥ Nos coups de cœur <i>${nc}</i>`,"Ce que l’un ou l’autre aime, les « matchs » en premier")+(connecte()?b("anoter",`${emo(QUI)} À noter <i>${na}</i>`,"Ce que vous n’avez pas encore noté; ce que l’autre aime vient en premier"):"")+b("tout","Tout","Tout, même les « non »")
+   +(VUE.startsWith("autre:")?`<button type="button" data-vue="pour" aria-pressed="true" title="Revenir">${emo(VUE.slice(6))} Notés par ${VUE.slice(6)} ✕</button>`:"");}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vue]");if(!b)return;VUE=b.dataset.vue;try{localStorage.setItem("agentChalet.vue",VUE.startsWith("autre:")?"pour":VUE);}catch(er){}renderAll();});
 function visible(list){
-  HID=0;const q=sansAcc($("#fQ").value).split(/\s+/).filter(Boolean);
+  HID=0;NONS=0;const q=sansAcc($("#fQ").value).split(/\s+/).filter(Boolean);
   mx=$("#fMax").value?+$("#fMax").value:null,avf=$("#fAvis").value,rej=$("#fRej").checked,sold=$("#fSold").checked;
   return list.filter(x=>{const f=x.f,u=us(f.id);
-    if(isSold(f)&&!sold)return false;const mien=connecte()?avisDe(f.id,QUI):null;if((mien==="b"||(mien==null&&u.rejected))&&!rej&&avf!==QUI)return false;
+    if(isSold(f)&&!sold)return false;const mien=connecte()?avisDe(f.id,QUI):null;if(VUE!=="tout"&&!rej&&!VUE.startsWith("autre:")&&(GENS.some(g=>avisDe(f.id,g)==="b")||(mien==null&&u.rejected))){NONS++;return false;}if(!vueOk(f))return false;
     if(avf){const a=GENS.map(g=>avisDe(f.id,g));if(avf==="coeur"?!a.includes("c"):avf==="aime"?!a.some(v=>v==="h"||v==="c"):avf==="sans"?mien!=null:!(avisDe(f.id,avf)||nOf(f.id,avf).commentaire))return false;}
     if(!featOk(f,FEAT))return false;
     if(mx&&(f.price==null||f.price>mx))return false;
@@ -1528,7 +1552,7 @@ function card(x){
   const pj=projet(f,S),kk=n=>Math.round(n/1000).toLocaleString("fr-CA")+" k$";
   const projL=pj?`<div class="proj">Terrain à bâtir. Projet complet ≈ <b>${kk(pj.bas)} à ${kk(pj.haut)}</b> avec un chalet de ${PROJ.pi2} pi² (ordre de grandeur, détail dans le ⓘ du prix).</div>`:"";
   const M=x.M,res=(/<b>(.*?)<\/b>/.exec(f.why||"")||[])[1],cav=!sold&&(f.flags||[]).map(strip).find(t=>!/^\s*(📉|ℹ️)/u.test(t));
-  return `<article class="card ${sold?'sold':''}" id="c-${f.id}">
+  return `<article class="card ${sold?'sold':''}${etat(f.id).match?" mt":""}" id="c-${f.id}">
     <a class="ph" href="${f.link}" target="_blank" rel="noopener"${!sold&&galDe(f.id).length?` data-gal="${f.id}" data-cz="${f.id}"`:""}>${ph}${ruban(f)}<span class="price">${drop?`<s>${fmt(pp)}</s>`:""}${f.price!=null?fmt(f.price):(f.priceLabel||"Prix ?")}${prixSous(f,S)}</span>${flag}</a>${sold?"":`<div class="coin">${pastille(f)}</div>${carNav(f)}`}
     <div class="body">
       <div class="top"><div><h3>${f.title}</h3><div class="meta">${meta}</div></div>
@@ -1581,6 +1605,7 @@ function popupHtml(x){const f=x.f,S=x.S,place=(f.camping&&f.camping.place)||f.re
   return `${ph}<div class="pb"><div class="pt"><h4>${short(f.title)}</h4><div class="ps ${x.b===5?'b5':''}" title="${BANDS[x.b]}">${x.M.s}</div></div>
    <div class="pm">${prixT(f)} · ${kind} · ${place} · ${S.why.proximite||""}${approx}</div>
    <div class="pa"><button data-goto="${f.id}">Voir la fiche</button><a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div></div>`;}
+const mkEtat=id=>{const e=etat(id),y=!!e.a.Yannick,p=!!e.a.Patricia;return (y&&p?" rb":y?" ry":p?" rp":"")+(e.match?" mt":e.aime?" ai":"")+(e.non?" no":"")+(connecte()&&envoye(id,autreDe(QUI))&&!juge(id,QUI)?" ev":"");};
 function renderMap(list){
   initMap();if(!MAP)return;MLAYER.clearLayers();for(const k in MK)delete MK[k];
   const seen={},pts=[];let n=0;
@@ -1588,7 +1613,7 @@ function renderMap(list){
     const key=la.toFixed(3)+","+lo.toFixed(3),k=seen[key]=(seen[key]||0)+1;
     if(k>1){const a=k*2.4,r=.0045*Math.sqrt(k-1);la+=r*Math.sin(a);lo+=r*Math.cos(a)*1.45;}
     const shape=f.kind==="terrain"?"sq":f.kind==="roulotte"?"tri":"ci";
-    const m=L.marker([la,lo],{icon:L.divIcon({className:"mkw",html:`<div class="mk ${shape} b${x.b}${isSold(f)?" sold":""}"><span>${x.M.s}</span></div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]}),riseOnHover:true,zIndexOffset:Math.round(x.M.s)*20,title:short(f.title)});
+    const m=L.marker([la,lo],{icon:L.divIcon({className:"mkw",html:`<div class="mk ${shape} b${x.b}${isSold(f)?" sold":""}${mkEtat(f.id)}"><span>${x.M.s}</span></div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]}),riseOnHover:true,zIndexOffset:Math.round(x.M.s)*20+(etat(f.id).match?4000:etat(f.id).aime?2000:etat(f.id).non?-4000:0),title:short(f.title)});
     m.bindPopup(()=>popupHtml(x),{className:"mpop",maxWidth:250,minWidth:250,autoPanPadding:[20,20]});
     MLAYER.addLayer(m);MK[f.id]=m;pts.push([la,lo]);n++;});
   if(!MFIT&&pts.length){MAP.fitBounds(pts,{padding:[34,34],maxZoom:10});MFIT=true;}
@@ -1664,7 +1689,7 @@ function envHtml(f){if(ENVOUV!==f.id||!connecte())return "";const a=autreDe(QUI)
 const redessine=()=>{FIGE=true;renderAll();FIGE=false;};
 document.addEventListener("click",e=>{const o=e.target.closest("[data-env]"),s=e.target.closest("[data-envoi]"),x=e.target.closest("[data-envx]"),v=e.target.closest("[data-vu]");
   if(o){const z=o.closest("#recos,#cards,#boite,#iaFil");ENVOUV=ENVOUV===o.dataset.env?null:o.dataset.env;redessine();const i=z&&document.querySelector("#"+z.id+" [data-envt]");if(i)i.focus({preventScroll:true});}
-  if(s){const id=s.dataset.envoi,i=s.closest(".envb").querySelector("input");ENVOUV=null;delete ENVD[id];sauverNote(envK(id),{favori:true,commentaire:i.value.trim()});}
+  if(s){const id=s.dataset.envoi,i=s.closest(".envb").querySelector("input"),neuf=!envoye(id,QUI),mot=i.value.trim();ENVOUV=null;delete ENVD[id];sauverNote(envK(id),{favori:true,commentaire:mot}).then(()=>{if(neuf)aviser(id,mot);});}
   if(x){ENVOUV=null;delete ENVD[x.dataset.envx];sauverNote(envK(x.dataset.envx),{favori:false,commentaire:""});}
   if(v){const l=vus();l.push(v.dataset.vu);lsS(VUK(),JSON.stringify(l.slice(-300)));renderBoite();}});
 document.addEventListener("input",e=>{const i=e.target.dataset&&e.target.dataset.envt;if(i)ENVD[i]=e.target.value;});
@@ -1682,6 +1707,12 @@ function renderBoite(){const el=$("#boite");if(!connecte()){el.hidden=true;BOITE
    ${att.map(f=>{const c=nOf(envK(f.id),a).commentaire;return rr(f,c?`${a} : « ${c} »`:`${a} pense que ça pourrait vous plaire.`);}).join("")}
    ${faits.length&&!att.length?`<div class="top3"><div><h2>Pile vidée!</h2><p>${a} verra ${jug.length>1?"vos réponses":"votre réponse"} en ouvrant le site.</p></div></div>`:""}${faits.map(f=>ligneFait(f,"",nf)).join("")}
    ${rep.length?`<h3 class="rep">${emo(a)} ${a} a répondu</h3>`+rep.map(f=>{const c=nOf(f.id,a).commentaire;return `<div class="fait"><div>${ligne(f,a)} <button type="button" class="lien2" data-goto="${f.id}">${escH(short(f.title))}</button>${bon(avisDe(f.id,a))&&bon(avisDe(f.id,QUI))?` <b class="match">C’est un match!</b>`:""}${c?`<div class="autre"><q>${escH(c)}</q></div>`:""}</div><button type="button" class="btn" data-vu="${f.id}:${avisDe(f.id,a)}">Vu</button></div>`;}).join(""):""}`;}
+/* « Envoyer à… » : un courriel à l'autre, envoyé par le script Google (les adresses n'apparaissent jamais sur le site) */
+async function aviser(id,mot){const f=LISTINGS.find(x=>x.id===id),a=autreDe(QUI);if(!f||!IA_URL)return;const k=f.camping||{},abs=x=>{try{return x&&location.protocol==="https:"?new URL(x,location.href).href:"";}catch(e){return "";}};
+  try{const r=await (await fetch(IA_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"envoi",code:CODEF,personne:QUI,titre:short(f.title),prix:f.price!=null?fmt(f.price):"",lieu:k.place||f.region||"",route:k.driveMin?(k.driveMin>=60?Math.floor(k.driveMin/60)+" h "+String(k.driveMin%60).padStart(2,"0"):k.driveMin+" min"):"",mot,lien:f.link||"",photo:abs(f.photo),site:abs(location.pathname)})})).json();
+    if(!r.ok)throw new Error(r.erreur==="message vide"?"le script Google n’est pas encore à jour":r.erreur);NSTAT.msg=`${EMO[a]} Courriel envoyé à ${a}.`;NSTAT.err=false;}
+  catch(e){NSTAT.msg=`Envoyé sur le site, mais pas par courriel (${e.message||"erreur"}).`;NSTAT.err=true;}
+  renderNosbar();}
 /* Au retour sur la page après deux minutes : relire la feuille sans rien effacer */
 let DERN=Date.now();
 document.addEventListener("visibilitychange",async()=>{if(document.hidden||!connecte()||Date.now()-DERN<120000||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName))return;DERN=Date.now();await FILE;
@@ -1836,15 +1867,17 @@ function renderAll(){
   const tv=x=>{const c=x.S.c;return x.f.kind==="terrain"?c.eval:c.evalTerrain;},tp=x=>{const c=x.S.c;return x.f.kind==="terrain"?(c.eval?1:null):(c.evalTerrain&&c.eval?c.evalTerrain/c.eval:null);};
   const nK=so.startsWith("n:")?so.slice(2):null,nV=x=>nK==="moy"?nStat(x.f.id).moy:nK==="ecart"?nStat(x.f.id).ecart:nOf(x.f.id,nK).note;
   list.sort((a,b)=>nK?(nv(nV(b))-nv(nV(a)))||b.S.s-a.S.s:so==="match"?b.M.s-a.M.s||b.S.s-a.S.s:so.startsWith("p:")?b.M[so.slice(2)]-a.M[so.slice(2)]||b.M.s-a.M.s:so==="terr"?(nv(tv(b))-nv(tv(a)))||b.S.s-a.S.s:so==="part"?(nv(tp(b))-nv(tp(a)))||(nv(tv(b))-nv(tv(a))):crK?(nv(b.S.r[crK])-nv(a.S.r[crK]))||b.S.s-a.S.s:suK?(nv(b.S.sub[suK[0]][suK[1]])-nv(a.S.sub[suK[0]][suK[1]]))||b.S.s-a.S.s:so==="price"?(a.f.price??1e9)-(b.f.price??1e9):so==="new"?String(b.f.date).localeCompare(String(a.f.date)):so==="drop"?dropPct(b.f)-dropPct(a.f)||b.S.s-a.S.s:b.S.s-a.S.s);
+  if(!IA.on&&VUE==="coeur")list.sort((a,b)=>cleCoeur(b.f.id)-cleCoeur(a.f.id)||b.M.s-a.M.s);
+  if(!IA.on&&VUE==="anoter"){const o=autreDe(QUI),k=x=>POIDS[avisDe(x.f.id,o)]||0;list.sort((a,b)=>k(b)-k(a)||b.M.s-a.M.s);}
   if(IA.on){const rg={};IA.res.forEach((r,i)=>rg[r.id]=i);list.sort((a,b)=>rg[a.f.id]-rg[b.f.id]);}
   if(FIGE&&ORDRE.length){const rg={};ORDRE.forEach((id,i)=>rg[id]=i);const vus=new Set(list.map(x=>x.f.id));ORDRE.forEach(id=>{if(!vus.has(id)){const f=LISTINGS.find(x=>x.id===id);if(f)list.push(M0(f));}});list=list.filter(x=>rg[x.f.id]!=null).sort((a,b)=>rg[a.f.id]-rg[b.f.id]);}
   ORDRE=list.map(x=>x.f.id);
   const nf=FEAT.length+($("#fMax").value?1:0)+($("#fRej").checked?1:0)+($("#fSold").checked?1:0)+(cbVals("fKinds").join()!=="chalet"?1:0);$("#nbF").textContent=nf?`(${nf} actif${nf>1?"s":""})`:"";
   const req=IND.filter(i=>REQ[i.k]).map(i=>i.l);
   $("#cards").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Aucune annonce ne passe ces filtres.${HID?` ${HID} sont cachées par les exigences (${req.join(", ")}) : « Tout retirer » dans la barre de filtres.`:""}</div>`;
-  $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"")+(HID?" · "+HID+" cachée"+(HID>1?"s":"")+" par les exigences":"");
+  $("#count").textContent=list.length+" annonce"+(list.length>1?"s":"")+(NONS?` · ${NONS} écartée${NONS>1?"s":""} par un « non »`:"")+(HID?" · "+HID+" cachée"+(HID>1?"s":"")+" par les exigences":"");
   $("#reqbar").innerHTML=req.length?`Exigés (≥ 60) : ${req.join(", ")}<button id="reqClear">Tout retirer</button>`:"";
-  renderMap(list);renderRecos();renderPods();renderBoite();renderIA();renderNosbar();galPied();grandir();
+  renderVue();renderMap(list);renderRecos();renderPods();renderBoite();renderIA();renderNosbar();galPied();grandir();
 }
 document.addEventListener("click",e=>{if(e.target.id!=="reqClear")return;REQ={};saveReq();renderSliders();renderAll();});
 $("#cards").addEventListener("click",e=>{const mb=e.target.closest("button[data-map]");if(mb){showOnMap(mb.dataset.map);return;}
