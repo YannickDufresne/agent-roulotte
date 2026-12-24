@@ -84,6 +84,7 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .ph .noph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--gris2);font-size:13px}
 .price{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.82);color:#fff;font-weight:700;font-size:17px;padding:3px 9px;border-radius:3px}
 .price small{display:block;font-size:11.5px;font-weight:400;letter-spacing:.01em;opacity:.82;margin-top:1px;line-height:1.2}.price small i{font-style:normal;opacity:.9}
+.price .cb{display:flex;font-size:14px;font-weight:600;margin:1px 0 3px}.price small{opacity:.92}.cb{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.cbi{width:1em;height:1em;flex:none}.pxw{display:flex;flex-direction:column;align-items:flex-start}.pxw .cb{color:var(--encre)}#galT .pxw{flex-direction:row;gap:12px}#galT .pxw .cb,#galT .pxw .cb span{color:#fff}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .price s{font-weight:400;font-size:13px;opacity:.7;margin-right:6px}
 .flag{position:absolute;right:10px;top:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}
 .flag.n{background:var(--encre)}.flag.new{background:#1f7a3a;font-size:13px;padding:3px 10px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -283,7 +284,7 @@ header nav button:focus-visible{outline:2px solid #e8b45a;outline-offset:3px;bor
 .ca{position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(251,250,247,.94);box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer;z-index:2;padding:0}
 .ca::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border:solid var(--encre);border-width:2.500px 2.500px 0 0}.ca.d::after{transform:translate(-70%,-50%) rotate(45deg)}.ca.g::after{transform:translate(-30%,-50%) rotate(-135deg)}
 .ca::before{content:"";position:absolute;inset:-6px}.ca:hover{background:#fff}.ca:focus-visible,.cn:focus-visible{outline:2px solid #e8b45a;outline-offset:2px}.ca.g{left:9px}.ca.d{right:9px}
-.card>.ca{top:125px;margin:0}.rg>.ca{top:64%}
+.card>.ca{top:103px;margin:0}.rg>.ca{top:64%}
 .cn{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#fff;background:rgba(17,17,17,.78);border:0;border-radius:9px;padding:7px 9px;cursor:pointer}.cn:hover{background:#111}
 .ph[data-gal] .flag{top:44px}[data-cz]{touch-action:pan-y pinch-zoom}
 .rg>img,.rg>.vide{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}.rr .plusbox>img{display:none}
@@ -1610,30 +1611,34 @@ document.querySelector(".presets").addEventListener("click",e=>{const p=e.target
 
 /* Évaluation municipale et prix cible (heuristique de négociation) */
 function prixCible(f,c){
-  const p=f.price;if(p==null||(f.kind!=="chalet"&&f.kind!=="terrain"))return null;
-  let m=.03,why=["3 % de marge de base"];
+  const p=f.price;if(!p||isSold(f))return null;const imm=f.kind==="chalet"||f.kind==="terrain";
+  let m=imm?.03:.05,why=[imm?"3 % de marge de base":"5 % de marge de base (roulotte ou installation de camping, vendue surtout entre particuliers)"];
   const d=daysBetween(f.listed||f.date,todayISO());
   if(d!=null){const x=Math.max(0,Math.min(.05,(d/30.4-2)*.01));if(x>=.005){m+=x;why.push("+"+Math.round(x*100)+" % : "+jours(d)+" sur le marché");}}
-  if(c.eval){const r=p/c.eval;if(r>1.5){m+=.03;why.push("+3 % : prix à "+Math.round(r*100)+" % de l’évaluation");}else if(r>1.25){m+=.015;why.push("+1,5 % : prix à "+Math.round(r*100)+" % de l’évaluation");}else if(r<.95){m-=.02;why.push("−2 % : déjà sous l’évaluation");}}
+  if(imm&&c.eval){const r=p/c.eval;if(r>1.5){m+=.03;why.push("+3 % : prix à "+Math.round(r*100)+" % de l’évaluation");}else if(r>1.25){m+=.015;why.push("+1,5 % : prix à "+Math.round(r*100)+" % de l’évaluation");}else if(r<.95){m-=.02;why.push("−2 % : déjà sous l’évaluation");}}
   const pp=prevPrice(f);if(pp&&pp>p&&f.priceChanged&&daysBetween(f.priceChanged,todayISO())<=30){m-=.01;why.push("−1 % : baisse récente déjà consentie");}
   m=Math.max(.01,Math.min(.12,m));
-  return {v:Math.round(p*(1-m)/1000)*1000,m,why};
+  const pas=p<50000?100:1000;return {v:Math.round(p*(1-m)/pas)*pas,m,why};
 }
+/* Petite cible sous chaque prix : ce qu’on peut espérer payer après négociation */
+const CIBLE_SVG='<svg class="cbi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>';
+function cibleTip(f,pc){return "Prix cible ≈ "+fmt(pc.v)+" : ce qu’on peut espérer payer après négociation, "+(pc.m*100).toFixed(1).replace(".",",")+" % sous le prix demandé."+(critOf(f).prixReel?" TPS et TVQ en plus.":"")+"\n• "+pc.why.join("\n• ")+"\n\nEstimation par règle, pas une évaluation : un courtier et des ventes comparables restent la référence.";}
+function cibleHtml(f,tip){const pc=prixCible(f,critOf(f));return pc?`<span class="cb"${tip?` title="${escH(cibleTip(f,pc))}"`:""}>${CIBLE_SVG}<span class="vh">Prix cible : </span>≈ ${fmt(pc.v)}${critOf(f).prixReel?" + taxes":""}</span>`:"";}
 /* Terrain : ordre de grandeur du projet complet (terrain + chalet modeste + puits, fosse, entrée, électricité) */
 const PROJ={pi2:900,bas:250,haut:350,base:35000,elec:15000};
 function projet(f,S){if(f.kind!=="terrain"||f.price==null)return null;const sans=S.c.etat==="projet"?PROJ.elec:0,x=f.price+PROJ.base+sans;
   return {bas:x+PROJ.pi2*PROJ.bas,haut:x+PROJ.pi2*PROJ.haut,sans};}
 function prixSous(f,S){
-  if((f.kind!=="chalet"&&f.kind!=="terrain")||f.price==null)return "";
-  const ev=S.c.eval,pc=prixCible(f,S.c);const et=f.kind==="terrain"?null:S.c.evalTerrain;if(!ev&&!pc&&!terrainInf(f))return "";
+  if(f.price==null)return "";
+  const imm=f.kind==="chalet"||f.kind==="terrain";const ev=!imm?null:S.c.eval,pc=prixCible(f,S.c);const et=f.kind==="terrain"?null:S.c.evalTerrain;if(!ev&&!pc&&!terrainInf(f))return "";
   const k=n=>Math.round(n/1000).toLocaleString("fr-CA")+" k$";const ti=terrainInf(f),nd=ti?`<em>terrain ≈ ${k(ti.v)} (inféré)</em>`:S.c.terrainLoue?"terrain loué":S.c.terrainNote?"copropriété?":"terrain n. d.";
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-  const tip=(ev?"Évaluation municipale : "+fmt(ev)+" (rôle foncier; souvent 1 à 3 ans en retard sur le marché).":"Évaluation municipale : inconnue.")
+  const tip=(pc?cibleTip(f,pc):"")+(imm?(pc?"\n\n":""):"")+(!imm?"":ev?"Évaluation municipale : "+fmt(ev)+" (rôle foncier; souvent 1 à 3 ans en retard sur le marché).":"Évaluation municipale : inconnue.")
     +(et&&ev?"\n\nTerrain seul au rôle : "+fmt(et)+" ("+Math.round(et/ev*100)+" % de l’évaluation; bâtiment "+fmt(ev-et)+"). C’est ce que l’évaluateur attribue à l’emplacement : la superficie, l’eau, la vue, le secteur. À comparer surtout entre propriétés d’une même municipalité, car chaque rôle a sa date de référence et son écart au marché.":"")
-    +(pc?"\n\nPrix cible ≈ "+fmt(pc.v)+" : une première offre raisonnable, "+(pc.m*100).toFixed(1).replace(".",",")+" % sous le prix demandé.\n• "+pc.why.join("\n• ")+"\n\nRepère de négociation, pas une évaluation : un courtier et des ventes comparables restent la référence.":"")+(S.subWhy.prix.frais?"\n\nFrais annuels : "+S.subWhy.prix.frais+" (assurance et énergie en plus).":"")
+    +""+(S.subWhy.prix.frais?"\n\nFrais annuels : "+S.subWhy.prix.frais+" (assurance et énergie en plus).":"")
     +(f.kind==="terrain"&&projet(f,S)?"\n\nProjet complet, ordre de grandeur : "+k(projet(f,S).bas)+" à "+k(projet(f,S).haut)+" = terrain + chalet de "+PROJ.pi2+" pi² à "+PROJ.bas+" à "+PROJ.haut+" $/pi² + puits, fosse et entrée ≈ "+k(PROJ.base)+(projet(f,S).sans?" + électricité ≈ "+k(PROJ.elec):"")+". À valider avec un entrepreneur.":"")+(ti?"\n\n"+infTip(ti):"");
-  const line=(ev?"éval. "+k(ev)+(et?` · terrain ${k(et)}`:f.kind==="chalet"?" · "+nd:"")+(pc?` <i>(cible ≈ ${k(pc.v)})</i>`:""):(f.kind==="chalet"?nd:"")+(pc?(f.kind==="chalet"?" · ":"")+`cible ≈ ${k(pc.v)}`:""));
-  return `<small>${line}<span class="ii" role="button" tabindex="0" aria-label="Comment c’est calculé" data-tip="${esc(tip)}">i</span></small>`;
+  const line=(ev?"éval. "+k(ev)+(et?` · terrain ${k(et)}`:f.kind==="chalet"?" · "+nd:""):(f.kind==="chalet"?nd:""));
+  return `<small>${cibleHtml(f)}${line}<span class="ii" role="button" tabindex="0" aria-label="Comment c’est calculé" data-tip="${esc(tip)}">i</span></small>`;
 }
 /* Bulle d'explication (ⓘ) */
 const POP=document.createElement("div");POP.className="pop";POP.hidden=true;document.body.appendChild(POP);
@@ -1717,7 +1722,7 @@ function popupHtml(x){const f=x.f,S=x.S,place=(f.camping&&f.camping.place)||f.re
   const kind={chalet:"Chalet",terrain:"Terrain à bâtir",roulotte:"Roulotte sur terrain"}[f.kind]||"";
   const approx=f.geoPrec&&f.geoPrec!=="adresse"&&f.geoPrec!=="exacte"?` · position approximative (${f.geoPrec})`:"";
   return `${ph}<div class="pb"><div class="pt"><h4>${short(f.title)}</h4><div class="ps ${x.b===5?'b5':''}" title="${BANDS[x.b]}">${x.M.s}</div></div>
-   <div class="pm">${prixT(f)} · ${kind} · ${place} · ${S.why.proximite||""}${approx}</div>${connecte()&&etat(f.id).n?`<div class="deux">${GENS.filter(g=>avisDe(f.id,g)).map(g=>`<span class="puce ${avisDe(f.id,g)}">${emo(g)} ${MOT[avisDe(f.id,g)]}</span>`).join("")}</div>`:""}
+   <div class="pm">${prixT(f)}${kind} · ${place} · ${S.why.proximite||""}${approx}</div>${connecte()&&etat(f.id).n?`<div class="deux">${GENS.filter(g=>avisDe(f.id,g)).map(g=>`<span class="puce ${avisDe(f.id,g)}">${emo(g)} ${MOT[avisDe(f.id,g)]}</span>`).join("")}</div>`:""}
    <div class="pa"><button data-goto="${f.id}">Voir la fiche</button><a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div></div>`;}
 /* Carte : la FORME dit le type, la COULEUR dit l’avis (mêmes couleurs que les boutons : plus c’est chaud, plus on aime), le CHIFFRE dit la ressemblance. Rien d’autre. */
 let LENT=(x=>["deux",...GENS].includes(x)?x:"deux")(lsG("agentChalet.avisde"));
@@ -1783,7 +1788,7 @@ function galMaj(){const p=$("#galP"),n=p.children.length;[GI,GI+1,GI-1,GI+2].for
   $("#galN").textContent=n?(GI+1)+" / "+n:"";$("#galA").disabled=GI<=0;$("#galS").disabled=GI>=n-1;
   [...$("#galV").children].forEach((b,j)=>b.classList.toggle("on",j===GI));const v=$("#galV"),o=v.children[GI];if(o)v.scrollLeft=o.offsetLeft-v.clientWidth/2+o.clientWidth/2;}
 function galPied(){const el=GD();if(!GID||!el.open)return;const f=LISTINGS.find(x=>x.id===GID);if(!f)return;
-  $("#galT").innerHTML=`<b>${escH(short(f.title))}</b><span>${prixT(f)} · ${escH((f.camping||{}).place||f.region)}${(f.camping||{}).driveMin?" · ≈ "+f.camping.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></span>`;
+  $("#galT").innerHTML=`<b>${escH(short(f.title))}</b><span>${prixT(f)}${escH((f.camping||{}).place||f.region)}${(f.camping||{}).driveMin?" · ≈ "+f.camping.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></span>`;
   $("#galB").innerHTML=isSold(f)?"":avisAutres(f.id)+avisBtns(f.id);}
 function galOuvre(id){const l=galDe(id);if(!l.length)return;GID=id;GI=0;const f=LISTINGS.find(x=>x.id===id),t=escH(short(f.title));
   $("#galP").innerHTML=l.map((x,i)=>`<figure><img data-src="${galUrl(x)}" alt="Photo ${i+1} : ${t}" referrerpolicy="no-referrer"></figure>`).join("");
@@ -1900,13 +1905,13 @@ function terrainInf(f){if(f.kind!=="chalet"||!geoOf(f))return null;const c=critO
 const infTip=t=>`Terrain ≈ ${fmt(t.v)} : c’est une INFÉRENCE, pas une donnée publiée. Fourchette probable : ${fmt(t.bas)} à ${fmt(t.haut)}.\n\nCalculée à partir de ${t.n} chalets dont la valeur du terrain au rôle est connue, surtout ceux qui ressemblent le plus à celui-ci (${t.ou.join(", ")}), selon le secteur, la superficie, l’eau et le prix. Testée sur ces chalets, elle se trompe typiquement d’environ ${Math.round(t.med*20)*5} %. La vraie valeur est au rôle d’évaluation de la municipalité.`;
 function terrainTxt(f){if(f.kind!=="chalet")return "";const c=critOf(f);if(c.evalTerrain)return "terrain évalué à "+fmt(c.evalTerrain);if(c.terrainLoue)return "terrain loué, non inclus : "+c.terrainLoue;if(c.terrainNote)return c.terrainNote;
   const t=terrainInf(f);return t?`terrain ≈ ${fmt(t.v)}, inférence`:"valeur du terrain non affichée";}
-function prixT(f){const t=terrainTxt(f);return `<span class="px">${f.price!=null?fmt(f.price):"prix ?"}</span>${t?` <span class="${critOf(f).evalTerrain||critOf(f).terrainLoue?"pt1":"pt0"}"${terrainInf(f)?` title="${escH(infTip(terrainInf(f)))}"`:""}>(${t})</span>`:""}`;}
+function prixT(f){const t=terrainTxt(f);return `<span class="pxw"><span class="px">${f.price!=null?fmt(f.price):"prix ?"}</span>${cibleHtml(f,true)}</span>${t?` <span class="${critOf(f).evalTerrain||critOf(f).terrainLoue?"pt1":"pt0"}"${terrainInf(f)?` title="${escH(infTip(terrainInf(f)))}"`:""}>(${t})</span> · `:""}`;}
 /* Encadré « À regarder » : suggestions de l’agent (RECOS), complétées par le score de chacun */
 const OUVERT=new Set();let RSET=null;const RVU={Patricia:new Set(),Yannick:new Set()};
 function rr(f,pourquoi,bemol){const k=f.camping||{};
   return `<div class="rr"><div class="rg" data-cz="${f.id}">${carSrc(f)?`<img src="${carSrc(f)}" data-cimg="${f.id}" alt="" loading="lazy" referrerpolicy="no-referrer" data-${galDe(f.id).length?"gal":"plus"}="${f.id}" onerror="this.outerHTML='<div class=vide></div>'">`:`<div class="vide" data-plus="${f.id}"></div>`}<div class="coin">${pastille(f)}</div>${carNav(f)}</div><div class="rd">
     <button class="t" data-plus="${f.id}">${escH(short(f.title))}</button>
-    <div class="i">${prixT(f)} · ${escH(k.place||f.region)}${k.driveMin?" · ≈ "+k.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div>
+    <div class="i">${prixT(f)}${escH(k.place||f.region)}${k.driveMin?" · ≈ "+k.driveMin+" min":""} · <a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div>
     <div class="w">${escH(pourquoi)}${bemol?` <span>${escH(bemol)}</span>`:""}</div>${avisAutres(f.id)}</div><div class="ra">${avisBtns(f.id)}
     <button type="button" class="lien2 plus" data-plus="${f.id}" aria-expanded="${OUVERT.has(f.id)}">${OUVERT.has(f.id)?"− Voir moins":"+ Voir plus"}</button>${qaBtn(f.id)}${envBtn(f)}</div>${envHtml(f)}${qaHtml(f)}${OUVERT.has(f.id)?plusHtml(f):""}</div>`;}
 function plusHtml(f){const S=score(f),M=affinite(f),c=S.c,ouinon=(v,t)=>v?t:null;
@@ -1973,7 +1978,7 @@ function justesse(g){let n=0,ok=0;RECOS.forEach(p=>(p[g]||[]).forEach(r=>{const 
 function renderPods(){const el=$("#pods"),ord=connecte()?[QUI,autreDe(QUI)]:["Patricia","Yannick"],L=ord.map(podium);
   const commun=L[0].filter(id=>L[1].includes(id)).length;
   el.innerHTML=`<div class="top3"><div><h2>Vos podiums</h2><p>${commun?`Vous avez <b>${commun} chalet${commun>1?"s":""} en commun</b>. Ça se précise!`:"Les trois chalets que chacun achèterait demain matin. Touchez « Top 3 » sur un chalet pour le faire monter."}</p></div></div>
-   <div class="cols">${ord.map((g,k)=>`<div class="col ${g==="Yannick"?"cy":"cp"}"><h3>${emo(g)} ${g}</h3><ol class="podium">${[1,2,3].map(n=>{const f=LISTINGS.find(x=>x.id===L[k][n-1]);return f?`<li class="p${n}"><button type="button" data-goto="${f.id}"><span class="pi">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${medaille(n)}</span><b>${escH(short(f.title))}</b><small>${isSold(f)?"n’est plus en vente":prixT(f)+" · "+escH((f.camping||{}).place||f.region)}</small></button></li>`:`<li class="p${n} vide"><span class="pi">${medaille(n)}</span><small>${n===1?"Le chalet de vos rêves":"Place libre"}</small></li>`;}).join("")}</ol></div>`).join("")}</div>`;}
+   <div class="cols">${ord.map((g,k)=>`<div class="col ${g==="Yannick"?"cy":"cp"}"><h3>${emo(g)} ${g}</h3><ol class="podium">${[1,2,3].map(n=>{const f=LISTINGS.find(x=>x.id===L[k][n-1]);return f?`<li class="p${n}"><button type="button" data-goto="${f.id}"><span class="pi">${f.photo?`<img src="${f.photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${medaille(n)}</span><b>${escH(short(f.title))}</b><small>${isSold(f)?"n’est plus en vente":prixT(f)+escH((f.camping||{}).place||f.region)}</small></button></li>`:`<li class="p${n} vide"><span class="pi">${medaille(n)}</span><small>${n===1?"Le chalet de vos rêves":"Place libre"}</small></li>`;}).join("")}</ol></div>`).join("")}</div>`;}
 /* Niveaux : plus une personne donne d'avis, mieux on la cerne */
 const NIV=[[0,"On se connaît à peine"],[5,"Je commence à vous cerner"],[15,"Je vous vois venir"],[30,"Je lis dans vos pensées"],[60,"Je vous connais par cœur"]];
 function niveau(g){const n=nbAvis(g);let i=0;NIV.forEach((x,j)=>{if(n>=x[0])i=j;});const a=NIV[i][0],s=NIV[i+1];
@@ -2075,7 +2080,7 @@ function renderMethode(){
   <p>La <b>beauté</b> est notée par l’agent en regardant les photos de chaque annonce (extérieur, intérieur, site), de 1 à 5, calibrée sur vos goûts : le bois massif, la pierre et le caractère comptent plus que le neuf impersonnel. Les photos de courtier embellissent (grand angle, retouches) : c’est un repère, pas un verdict.</p>
   <table class="t"><tr><th>Critère</th><th>Sous-critères, poids par défaut et barème</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table>
   <h3>Évaluation municipale et prix cible</h3>
-  <p>Sous le prix de chaque chalet : l’<b>évaluation municipale</b> (rôle foncier) et, entre parenthèses, un <b>prix cible</b>, c’est-à-dire une première offre raisonnable. On part d’une marge de 3 %, on ajoute 1 % par mois sur le marché au-delà de deux mois (jusqu’à +5 %), +1,5 % si le prix dépasse 125 % de l’évaluation et +3 % s’il dépasse 150 %; on retire 2 % si le prix est déjà sous l’évaluation et 1 % si le vendeur vient de baisser (moins de 30 jours). La marge reste entre 1 % et 12 %. Au Québec, les rôles d’évaluation sont souvent en retard sur le marché (date de référence de 1 à 3 ans plus tôt) et les chalets rénovés se vendent couramment au-dessus : un prix au-dessus de l’évaluation n’est donc pas en soi exagéré. Le prix cible est un repère de négociation, pas une évaluation : un courtier ou un évaluateur agréé (comparables vendus) reste la référence. Survolez la ligne pour voir le détail du calcul.</p>
+  <p>Sous chaque prix, à côté de la petite cible : le <b>prix cible</b>, c’est-à-dire ce qu’on peut espérer payer après négociation. Une première offre peut être un peu plus basse. Vient ensuite, pour les chalets et les terrains, l’<b>évaluation municipale</b> (rôle foncier). On part d’une marge de 3 % (5 % pour une roulotte), on ajoute 1 % par mois sur le marché au-delà de deux mois (jusqu’à +5 %), +1,5 % si le prix dépasse 125 % de l’évaluation et +3 % s’il dépasse 150 %; on retire 2 % si le prix est déjà sous l’évaluation et 1 % si le vendeur vient de baisser (moins de 30 jours). La marge reste entre 1 % et 12 %. Au Québec, les rôles d’évaluation sont souvent en retard sur le marché (date de référence de 1 à 3 ans plus tôt) et les chalets rénovés se vendent couramment au-dessus : un prix au-dessus de l’évaluation n’est donc pas en soi exagéré. Le prix cible est un repère de négociation, pas une évaluation : un courtier ou un évaluateur agréé (comparables vendus) reste la référence. Ces marges sont des règles de départ : elles n’ont pas encore été comparées à de vrais prix de vente. Touchez le ⓘ pour voir le détail du calcul.</p>
   <h3>La valeur du terrain seul</h3>
   <p>Sous le prix de la plupart des chalets, « terrain X k$ » donne la part de l’évaluation municipale attribuée au terrain seul (tableau « Évaluation municipale » de Centris : terrain + bâtiment = total). C’est un repère de la qualité de l’emplacement : un terrain qui pèse lourd dans l’évaluation est souvent au bord de l’eau, avec vue ou dans un secteur recherché; un terrain qui pèse peu laisse croire que l’on paie surtout le bâtiment. Deux limites : les rôles ont souvent 1 à 3 ans de retard sur le marché, et cet écart varie d’une municipalité à l’autre (c’est ce que mesure le « facteur comparatif » publié par le ministère des Affaires municipales). La comparaison est donc plus fiable entre propriétés d’une même municipalité. Les annonces DuProprio et Facebook n’affichent pas cette ventilation.</p>
   <p>Deux tris s’appuient sur cette donnée : « Valeur du terrain (rôle) » classe par la valeur de l’emplacement, et « Part du terrain dans l’évaluation » met en tête les propriétés où l’on paie surtout le terrain, par exemple un petit chalet modeste sur un bel emplacement. Une petite part pour le bâtiment peut aussi vouloir dire qu’il est en mauvais état : à inspecter. Les annonces sans ventilation (DuProprio, Facebook) sont classées à la fin.</p>
