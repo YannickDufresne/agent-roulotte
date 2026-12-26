@@ -399,7 +399,7 @@ main.wrap>.nosbar{margin-top:16px}
 .pdm{margin:11px 0 0;display:grid;gap:7px}.pdm button{display:flex;align-items:center;gap:8px;width:100%;min-width:0;font:inherit;font-size:13px;font-weight:600;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--encre)}.pdm .match{flex:none}.pdm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pdv{display:flex;align-items:center;gap:9px}.pdv .med{width:24px;height:24px;flex:none}
 @media(min-width:700px){.pd .pi{height:84px}.pd .med{width:30px;height:30px}}
-details.ia{border:1px solid var(--pale);padding:11px 14px;margin-bottom:12px}details.ia>summary{font-size:14px;font-weight:600;color:var(--encre)}details.ia[open]>summary{margin-bottom:10px}.card{scroll-margin-top:10px}#listeT,#listeH{scroll-margin-top:8px}
+details.ia{border:1px solid var(--pale);padding:11px 14px;margin-bottom:12px}details.ia>summary{font-size:14px;font-weight:600;color:var(--encre)}details.ia[open]>summary{margin-bottom:10px}.card{scroll-margin-top:10px}#recos .rr,#recos .fait{scroll-margin-top:6px}.rr.flash,.fait.flash{box-shadow:0 0 0 3px var(--encre);border-radius:10px;transition:box-shadow .3s}#listeT,#listeH{scroll-margin-top:8px}
 @media(max-width:640px){#map{height:calc(100dvh - 250px)}.cph{padding:10px 13px}.cph h2{font-size:18px}}
 @media(max-width:360px){#barre button{gap:5px;font-size:13.5px;padding:4px 6px}#barre small{font-size:10.5px}}
 </style>
@@ -1754,7 +1754,7 @@ function popupHtml(x){const f=x.f,S=x.S,place=(f.camping&&f.camping.place)||f.re
   const ph=carSrc(f)?`<img src="${carSrc(f)}" data-cimg="${f.id}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   const pj=idsParis().has(f.id),kind={chalet:"Chalet",terrain:"Terrain à bâtir",roulotte:"Roulotte sur terrain"}[f.kind]||"";
   const approx=f.geoPrec&&f.geoPrec!=="adresse"&&f.geoPrec!=="exacte"?` · position approximative (${f.geoPrec})`:"";
-  return `${ph}<div class="pb">${pj?`<button type="button" class="ppj" data-v="paris">${connecte()&&juge(f.id,QUI)?"Pari du jour : c’est répondu":"Un pari du jour : donner mon verdict"}</button>`:""}<div class="ptit"><h4>${short(f.title)}</h4><div class="ps ${x.b===5?'b5':''}" title="${BANDS[x.b]}">${x.M.s}</div></div>
+  return `${ph}<div class="pb">${pj?`<button type="button" class="ppj" data-pari="${f.id}">${connecte()&&juge(f.id,QUI)?"Pari du jour : voir ma réponse":"Un pari du jour : donner mon verdict"}</button>`:""}<div class="ptit"><h4>${short(f.title)}</h4><div class="ps ${x.b===5?'b5':''}" title="${BANDS[x.b]}">${x.M.s}</div></div>
    <div class="pm">${prixT(f)}${kind} · ${place} · ${S.why.proximite||""}${approx}</div>${connecte()&&etat(f.id).n?`<div class="deux">${GENS.filter(g=>avisDe(f.id,g)).map(g=>{const r=rangDe(f.id,g);return `<span class="puce ${r?"t":avisDe(f.id,g)}">${emo(g)} ${r?medaille(r)+RANG[r]+" choix":MOT[avisDe(f.id,g)]}</span>`;}).join("")}</div>`:""}
    <div class="pa"><button data-goto="${f.id}">Voir la fiche</button><a href="${f.link}" target="_blank" rel="noopener">Annonce ↗</a></div></div>`;}
 /* Carte : la FORME dit le type, la COULEUR dit l’avis (mêmes couleurs que les boutons : plus c’est chaud, plus on aime), le CHIFFRE dit la ressemblance. Rien d’autre. */
@@ -1795,6 +1795,12 @@ function renderMap(list){
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g)return;const gid=g.dataset.goto,de=VIEW;go("liste");let el=document.getElementById("c-"+gid);if(!el){FORCE=gid;renderAll();el=document.getElementById("c-"+gid);}if(!el)return;
   if(de==="carte"||de==="paris"){$("#retour").textContent=de==="carte"?"← Retour à la carte":"← Retour aux paris";$("#retour").dataset.v=de;$("#retour").hidden=false;}
   el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600);});
+/* De la carte vers CE pari : la suggestion à trancher, ou la ligne de réponse. Si la réponse n’est plus affichée, on va à la fiche. */
+const trouvePari=id=>{const z=connecte()?"#recos .col:first-child":"#recos",b=document.querySelector(`${z} [data-avis][data-id="${id}"],${z} [data-annul="${id}"]`);return b&&b.closest(".rr,.fait");};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pari]");if(!b)return;const id=b.dataset.pari,el=trouvePari(id);go(el?"paris":"liste");let c=el;
+  if(!c){c=document.getElementById("c-"+id);if(!c){FORCE=id;renderAll();c=document.getElementById("c-"+id);}}
+  $("#retour").textContent="← Retour à la carte";$("#retour").dataset.v="carte";$("#retour").hidden=false;
+  if(c){c.scrollIntoView({block:"start"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600);}});
 function showOnMap(id){go("carte");if(!MK[id]){FORCE=id;renderAll();}const m=MK[id];if(!m||!MAP)return;MAP.closePopup();MAP.setView(m.getLatLng(),Math.max(MAP.getZoom(),11),{animate:false});m.openPopup();}
 if(!window.L){$("#mapNote").textContent="Carte indisponible (bibliothèque non chargée).";}
 
