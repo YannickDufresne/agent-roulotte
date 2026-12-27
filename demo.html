@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mon agent, version de démonstration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#111;--gris:#62625e;--trait:#e4e4e0;--fond:#fafaf8;--blanc:#fff;--v:#6a3fb5;--b:#1d4fbf;--t:#0a7d8c;--n0:#cfcfca;--n1:#f5cf5b;--n2:#ee8a35;--n3:#b5202a;--f:"Overpass",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fond);color:var(--encre);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased;padding-bottom:86px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--blanc);border-bottom:1px solid var(--trait);padding:18px 0 12px}
+.h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:25px;font-weight:800;margin:0;line-height:1.1}
+.sub{color:var(--gris);font-size:14px;margin:4px 0 0}
+.fic{flex:none;font-size:12.5px;font-weight:700;border:1.5px solid var(--encre);border-radius:6px;padding:3px 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seg{display:inline-flex;border:1.5px solid #cfcfca;border-radius:9px;overflow:hidden;background:var(--blanc)}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.seg button+button{border-left:1px solid #dcdcd8}.seg button[aria-pressed=true]{background:var(--encre);color:#fff}
+main section{display:none;padding:20px 0}main section.on{display:block}
+h2{font-size:21px;font-weight:800;margin:0 0 4px;line-height:1.2}h3{font-size:16px;font-weight:700;margin:0;line-height:1.25}
+p{margin:0 0 10px}.g{color:var(--gris)}.s{font-size:13.5px}
+.box{background:var(--blanc);border:1px solid var(--trait);border-radius:10px;padding:16px;margin:14px 0}
+.go{background:var(--encre);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;min-height:44px}
+.go.b{background:var(--blanc);color:var(--encre);border:1.5px solid var(--encre)}
+.lien{background:none;border:0;padding:6px 0;text-decoration:underline;color:var(--gris)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips button{background:var(--blanc);border:1.5px solid #cfcfca;border-radius:20px;padding:7px 13px;min-height:40px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+label.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:600;margin:10px 0;font-size:14.5px}label.r b{font-variant-numeric:tabular-nums}
+label.r input{grid-column:1/-1;width:100%;accent-color:var(--encre);height:28px;margin:0}
+.dess{display:block;width:100%;height:auto;background:#dfe9ee}
+.carte{background:var(--blanc);border:1px solid var(--trait);border-radius:12px;overflow:hidden;margin:14px 0}
+.cc{padding:14px 16px 16px}.tt{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sc{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--encre);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;padding-top:2px;font-variant-numeric:tabular-nums}
+.pri{font-weight:700}.verd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.verd button{border:0;border-radius:9px;min-height:48px;font-weight:700;font-size:14px;padding:4px}
+.v0{background:var(--n0)}.v1{background:var(--n1)}.v2{background:var(--n2)}.v3{background:var(--n3);color:#fff}
+.int{background:#f0ebf8;border-radius:9px;padding:9px 12px;margin-top:10px;font-size:14.5px}
+.eff{border-radius:9px;background:#f3f3ef;padding:10px 12px;margin:10px 0 0;font-size:14.5px}.eff ul{margin:5px 0 0;padding:0;list-style:none}.eff li{display:flex;gap:8px}.eff li b{min-width:34px;font-variant-numeric:tabular-nums}
+.pts{display:flex;gap:6px;margin:8px 0}.pts i{width:28px;height:8px;border-radius:4px;background:#d9d3e6}.pts i.on{background:var(--v)}
+.eti{display:inline-block;font-size:12.5px;font-weight:700;border-radius:5px;padding:2px 7px;margin:0 4px 0 0}
+.ln{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:12px;align-items:start}.ln .dess{border-radius:7px}
+details summary{cursor:pointer;color:var(--gris);font-size:13.5px;padding:6px 0}
+.br{display:grid;grid-template-columns:128px 1fr;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}.br span{height:9px;background:#ecece8;border-radius:5px;overflow:hidden}.br span i{display:block;height:100%;background:var(--encre)}
+#mp{width:100%;height:auto;display:block;touch-action:manipulation}#mp .pin{cursor:pointer}#mp text{font-family:var(--f)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duel .c{border:2px solid var(--trait);border-radius:12px;overflow:hidden;background:var(--blanc);text-align:left;padding:0;display:block}
+.duel .c div{padding:9px 11px 11px}.duel button.c:hover{border-color:var(--encre)}
+.camp{font-weight:800;font-size:16px}
+.pointage{display:flex;gap:4px;margin:12px 0}.pointage i{flex:1;height:14px;border-radius:4px;background:#ecece8}.pointage .A{background:#2f6b4a}.pointage .B{background:#a4552b}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--blanc);border-top:1px solid var(--trait);display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:170px;border:0;background:none;border-radius:10px;min-height:48px;font-weight:700;font-size:14px}
+nav button[aria-current=page]{color:#fff;background:var(--c)}
+.fin .lien{margin-right:12px}.fin{font-size:13px;color:var(--gris);border-top:1px solid var(--trait);padding:16px 0 10px;margin-top:20px}
+svg.gr{width:100%;height:auto;display:block}
+@media(max-width:420px){.verd button{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="h"><div><h1>Mon agent</h1><p class="sub">La recherche immobilière hyperpersonnalisée : il apprend de chacun de vos choix.</p></div><span class="fic">Démo fictive</span></div>
+ <div class="bar" id="bar"></div>
+</div></header>
+<main class="wrap">
+ <section id="depart"></section><section id="intuitions"></section><section id="carte"></section><section id="liste"></section><section id="courtier"></section>
+ <div class="fin">Démonstration. Famille, région, propriétés, prix et images inventés; toute ressemblance est fortuite. Vos choix restent dans ce navigateur. <button class="lien s" data-go="depart">Mon départ</button> <button class="lien s" data-go="courtier">Côté courtier</button> <button class="lien s" id="raz">Tout effacer et recommencer</button></div>
+</main>
+<nav id="nav" aria-label="Pages"></nav>
+<script>
+"use strict";
+/* ---------- Données inventées ---------- */
+const F={feu:"Foyer",sauna:"Sauna",eau:"Au bord de l’eau",nature:"Grande nature",espace:"De l’espace",calme:"Tranquillité",marche:"Tout à proximité",lumiere:"Lumière",projets:"Cour et fumoir",brasse:"Coin pour brasser"};
+const FK=Object.keys(F);
+const PQ={feu:"le foyer",sauna:"le sauna",eau:"l’eau tout près",nature:"la grande nature",espace:"l’espace",calme:"la tranquillité",marche:"tout ce qui se fait sans auto",lumiere:"la lumière",projets:"la cour pour le fumoir",brasse:"le coin pour brasser"};
+const P={c:{n:"Camille",e:"🦊"},s:{n:"Sam",e:"🌿"}};
+// id, recherche, style, titre, secteur, prix, minutes, x, y, [feu,sauna,eau,nature,espace,calme,marche,lumiere,projets,brasse]
+const L=[
+["a1","A","aframe","Le petit A sous les pins","Lac Miroir",289000,55,250,120,[1,0,.9,.9,.3,.9,.1,.7,.6,.2]],
+["a2","A","rond","Camp de bois rond et sa cabane à sauna","Rang des Bouleaux",264000,70,130,210,[1,1,.2,1,.4,1,0,.4,.8,.4]],
+["a3","A","cottage","Chalet familial avec quai","Lac Miroir",379000,58,310,165,[.8,0,1,.7,.8,.5,.2,.8,.6,.4]],
+["a4","A","moderne","Boîte noire vitrée dans la pente","Mont Givré",398000,50,470,90,[.6,1,0,.8,.6,.7,.2,1,.3,.3]],
+["a5","A","rond","Domaine de vingt acres, deux petits camps","Rang du Nord",249000,75,90,90,[1,.2,.3,1,.6,1,0,.3,1,.6]],
+["a6","A","cottage","Maisonnette jaune au bord de la rivière","Anse-aux-Loutres",229000,45,390,260,[.4,0,1,.6,.3,.6,.4,.6,.7,.3]],
+["a7","A","aframe","Refuge de ski au pied des pistes","Mont Givré",335000,48,540,130,[.9,.6,0,.6,.5,.3,.5,.6,.2,.3]],
+["a8","A","ferme","Fermette, grange et atelier","Plaine-du-Moulin",359000,40,700,210,[.7,0,.1,.7,1,.8,.2,.5,1,1]],
+["a9","A","moderne","Chalet neuf clé en main","Boisé des Cimes",389000,52,620,80,[.5,.3,.1,.5,.7,.3,.2,.9,.3,.3]],
+["a10","A","rond","Pavillon de chasse rénové","Lac à l’Orignal",275000,85,180,40,[1,.4,.8,1,.7,1,0,.4,.7,.5]],
+["a11","A","cottage","Chalet rouge, verger et ruisseau","Plaine-du-Moulin",298000,38,790,160,[.7,0,.4,.7,.5,.7,.3,.7,1,.6]],
+["a12","A","aframe","Micro-chalet hors réseau","Rang des Bouleaux",189000,68,60,160,[.9,0,.2,1,.1,1,0,.5,.6,.1]],
+["b1","B","rangee","Maison en rangée, foyer au salon","Haut-du-Cap",745000,12,520,455,[1,0,0,.1,.3,.3,1,.6,.2,.4]],
+["b2","B","brique","Brique rouge, grande cour et cabanon","Haut-du-Cap",895000,18,575,430,[.8,0,0,.3,.8,.5,.9,.7,1,.8]],
+["b3","B","moderne","Contemporaine avec sauna au sous-sol","Pointe-Neuve",1080000,24,690,470,[.8,1,.1,.2,.8,.5,.7,1,.5,.7]],
+["b4","B","mansarde","Ancestrale au toit mansardé","Vieux-Quai",980000,15,480,500,[1,.2,.3,.1,.7,.3,1,.5,.3,.6]],
+["b5","B","brique","Duplex à réunir, sous-sol haut","Faubourg",715000,22,620,510,[.2,.1,0,.1,1,.3,.9,.5,.5,1]],
+["b6","B","cottage","Cottage au fond d’une impasse","Les Érables",825000,28,760,420,[.7,0,0,.6,.7,.9,.5,.7,.9,.6]],
+["b7","B","rangee","Étroite, lumineuse, toit-terrasse","Vieux-Quai",860000,9,445,470,[.3,0,.4,0,.3,.2,1,1,.1,.2]],
+["b8","B","moderne","Maison d’architecte dans les arbres","Les Érables",1190000,30,820,460,[1,.8,.1,.8,.9,.9,.3,1,.8,.7]],
+["b9","B","mansarde","Maison de coin, jardin clôturé","Haut-du-Cap",935000,14,555,480,[.9,0,0,.2,.5,.4,1,.8,.6,.3]],
+["b10","B","brique","Ancienne boulangerie, voûte de pierre","Faubourg",790000,20,650,545,[.8,.2,.1,0,.8,.3,.9,.3,.3,1]],
+["b11","B","cottage","Maison d’après-guerre à rafraîchir","Pointe-Neuve",698000,27,735,510,[.5,0,.2,.4,.5,.6,.6,.6,.9,.6]],
+["b12","B","mansarde","Vue sur le fleuve, cour minuscule","Vieux-Quai",1150000,16,410,520,[1,.3,1,.2,.6,.4,.9,.9,.2,.3]]
+].map(a=>({id:a[0],r:a[1],st:a[2],t:a[3],ou:a[4],prix:a[5],min:a[6],x:a[7],y:a[8],f:Object.fromEntries(FK.map((k,i)=>[k,a[9][i]]))}));
+const PAR=Object.fromEntries(L.map(h=>[h.id,h]));
+const R={A:{n:"Chalet",min:[150000,450000,10000],m:[30,90,"min de route"]},B:{n:"Maison en ville",min:[600000,1300000,25000],m:[5,40,"min à pied de l’école"]}};
+/* ---------- État ---------- */
+const CLE="monAgent.demo1";
+const neuf=()=>({pg:"depart",r:"A",q:"c",ok:false,dep:{A:{b:400000,m:90},B:{b:1200000,m:30}},env:{c:["feu","nature","sauna"],s:["feu","projets","brasse"]},w:null,av:{c:{},s:{}},hist:[],jour:{},duel:{c:{},s:{}},part:false});
+let S;try{S=Object.assign(neuf(),JSON.parse(localStorage.getItem(CLE)||"{}"))}catch(e){S=neuf()}
+const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+/* ---------- Algorithme : une note par envie, corrigée à chaque choix ---------- */
+const MOY={A:{},B:{}};for(const r of"AB")for(const k of FK){const v=L.filter(h=>h.r===r).map(h=>h.f[k]);MOY[r][k]=v.reduce((a,b)=>a+b)/v.length}
+const sig=z=>1/(1+Math.exp(-z));
+const wDep=env=>Object.fromEntries(FK.map(k=>[k,env.includes(k)?1.3:.25]));
+function initW(){S.w={A:{c:wDep(S.env.c),s:wDep(S.env.s)},B:{c:wDep(S.env.c),s:wDep(S.env.s)}}}
+if(!S.w)initW();
+const CIB=[.08,.42,.78,.96],VN=["Non","Peut-être","J’aime","J’adore"];
+const brut=(w,f,m)=>FK.reduce((a,k)=>a+w[k]*(f[k]-m[k]),0);
+function appr(w,f,m,cible,pas=4,lr=.55){for(let i=0;i<pas;i++){const e=cible-sig(brut(w,f,m));for(const k of FK)w[k]=Math.max(-2.5,Math.min(3.5,w[k]+lr*e*(f[k]-m[k])))}}
+const pred=(h,q)=>Math.round(100*sig(brut(S.w[h.r][q],h.f,MOY[h.r])));
+const sc=(h,q)=>S.av[q][h.id]!=null?Math.round(100*CIB[S.av[q][h.id]]):pred(h,q);
+const nous=h=>{const a=sc(h,"c"),b=sc(h,"s");return Math.round(.6*(a+b)/2+.4*Math.min(a,b))};
+const dans=h=>h.prix<=S.dep[h.r].b&&h.min<=S.dep[h.r].m;
+const actifs=r=>L.filter(h=>h.r===r&&dans(h)).sort((a,b)=>nous(b)-nous(a));
+/* ---------- Dessins ---------- */
+const TON={a1:["#7a4a2c","#2f3b35"],a2:["#8a5a34","#4b3a2c"],a3:["#e9e4d6","#3f5b6b"],a4:["#2c2f33","#1c1e21"],a5:["#6f4a2f","#3d4a35"],a6:["#e7bb4d","#5a4634"],a7:["#9b6238","#5b2d26"],a8:["#f1ede2","#8c2f27"],a9:["#c7b79f","#33383c"],a10:["#5f4029","#2f4a3a"],a11:["#a8322a","#33302c"],a12:["#a77a4c","#3a4146"]};
+const TB=["#b06a4c","#9a4636","#d9d3c4","#e9e2d0","#a4573f","#dfe3df","#5c6f7c","#8a7a66","#efe8d6","#93503c","#c9d2cf","#e4d9c5"];
+function sapin(x,y,h,c="#33543f"){return`<path d="M${x} ${y-h}l${h*.28} ${h*.45}h-${h*.13}l${h*.22} ${h*.4}h-${h*.74}l${h*.22} -${h*.4}h-${h*.13}z" fill="${c}"/>`}
+function dessin(h){
+ const i=L.indexOf(h),[m,t]=h.r==="A"?TON[h.id]:[TB[i-12],["#3a3f44","#5a2f27","#2b2f33"][i%3]],f=h.f,ville=h.r==="B";let s="",fen=(x,y,w=20,k=24)=>`<rect x="${x}" y="${y}" width="${w}" height="${k}" fill="#f7dc93" stroke="#fff" stroke-width="2.5"/>`;
+ s+=`<rect width="400" height="220" fill="${["#dbe8ee","#efe4d8","#dfe6da","#e6e1ec"][i%4]}"/><circle cx="${60+i*13%290}" cy="42" r="16" fill="#fff" opacity=".8"/>`;
+ if(!ville)s+=`<path d="M0 135L70 ${70+i*7%30} 130 118 210 ${60+i*11%35} 300 120 350 88 400 125V170H0z" fill="#a9bdb8"/>`;
+ else s+=`<path d="M0 95h38v-18h34v28h30v-14h26v80H0zM290 90h26v-20h36v30h48v70H290z" fill="#c9cdd0"/>`;
+ s+=`<rect y="165" width="400" height="55" fill="${ville?"#cfd3cb":"#c3d1b4"}"/>`;
+ if(f.eau>.6)s+=`<path d="M0 192q50 -8 100 0t100 0 100 0 100 0V220H0z" fill="#6f9fb5"/>`;
+ const nb=Math.round(f.nature*6);for(let k=0;k<nb;k++){const x=k%2?372-k*17:22+k*18;s+=sapin(x,176+(k%3)*3,62+(k*23)%34,k%2?"#3b6049":"#2f4f3d")}
+ const fum=f.feu>.6?(x,y)=>`<rect x="${x}" y="${y}" width="13" height="32" fill="#6d5a50"/><path d="M${x+6} ${y-5}q-9 -11 2 -20t0 -21" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>`:()=>"";
+ const st=h.st;
+ if(st==="aframe")s+=fum(228,70)+`<path d="M200 52L276 180H124z" fill="${m}"/><path d="M200 44L286 184h-15L200 66 129 184h-15z" fill="${t}"/>`+fen(182,92,36,30)+`<rect x="186" y="138" width="28" height="42" fill="${t}"/>`+fen(150,146,22,22)+fen(228,146,22,22);
+ else if(st==="rond")s+=fum(246,72)+`<rect x="126" y="118" width="148" height="62" fill="${m}"/>${[128,138,148,158,168].map(y=>`<path d="M126 ${y}h148" stroke="#0003" stroke-width="2"/>`).join("")}<path d="M110 122L200 74l90 48z" fill="${t}"/>`+fen(142,134)+fen(238,134)+`<rect x="186" y="132" width="28" height="48" fill="${t}"/>`;
+ else if(st==="moderne")s+=fum(262,62)+`<rect x="116" y="124" width="170" height="56" fill="${m}"/><rect x="146" y="82" width="126" height="44" fill="${t}"/><rect x="156" y="90" width="78" height="30" fill="#f7dc93"/><path d="M182 90v30M208 90v30" stroke="${t}" stroke-width="2"/>`+fen(128,136,60,32)+`<rect x="246" y="136" width="24" height="44" fill="#f1efe8"/>`;
+ else if(st==="ferme")s+=fum(196,70)+`<rect x="96" y="116" width="118" height="64" fill="${m}"/><path d="M84 120l71 -44 71 44z" fill="${t}"/>`+fen(112,132)+fen(178,132)+`<rect x="144" y="132" width="24" height="48" fill="${t}"/><path d="M240 180v-62l22 -26h36l22 26v62z" fill="${t}"/><path d="M262 180v-38h36v38zM262 142l36 38M298 142l-36 38" fill="none" stroke="#f1ede2" stroke-width="3"/>`;
+ else if(st==="rangee")s+=`<rect x="96" y="86" width="66" height="94" fill="#b9b3a6"/><rect x="238" y="78" width="66" height="102" fill="#a9a294"/>`+fum(212,38)+`<rect x="162" y="66" width="76" height="114" fill="${m}"/><rect x="157" y="60" width="86" height="10" fill="${t}"/>`+fen(174,80)+fen(206,80)+fen(174,116)+fen(206,116)+`<rect x="186" y="146" width="28" height="34" fill="${t}"/>`;
+ else if(st==="mansarde")s+=fum(248,42)+`<rect x="130" y="108" width="140" height="72" fill="${m}"/><path d="M122 110l14 -42h128l14 42z" fill="${t}"/>`+[150,190,230].map(x=>fen(x,80,18,22)).join("")+fen(146,124)+fen(234,124)+`<rect x="186" y="126" width="28" height="54" fill="${t}"/>`;
+ else if(st==="brique")s+=fum(238,46)+`<rect x="132" y="74" width="136" height="106" fill="${m}"/><path d="M132 90h136M132 108h136M132 126h136M132 144h136M132 162h136" stroke="#0002" stroke-width="1.5"/><rect x="126" y="66" width="148" height="11" fill="${t}"/>`+[148,190,232].map(x=>fen(x,86)).join("")+fen(148,132)+fen(232,132)+`<rect x="186" y="132" width="28" height="48" fill="${t}"/>`;
+ else s+=fum(232,66)+`<rect x="126" y="116" width="148" height="64" fill="${m}"/><path d="M114 120l86 -54 86 54z" fill="${t}"/>`+fen(188,88,22,20)+fen(142,132)+fen(236,132)+`<rect x="186" y="132" width="28" height="48" fill="#fff"/>`;
+ if(f.sauna>.7)s+=`<rect x="316" y="146" width="48" height="34" rx="14" fill="#8a5a34"/><rect x="333" y="154" width="14" height="26" fill="#f7dc93"/><path d="M340 142q-7 -8 1 -15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>`;
+ if(f.projets>.8)s+=`<rect x="52" y="152" width="24" height="30" fill="#4a4a48"/><path d="M48 153l16 -11 16 11z" fill="#2b2b2a"/><path d="M64 138q-7 -8 1 -16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>`;
+ return`<svg class="dess" viewBox="0 0 400 220" role="img" aria-label="Dessin : ${h.t}">${s}</svg>`}
+/* ---------- Petits outils ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const arg=n=>n.toLocaleString("fr-CA").replace(/[\s\u00a0\u202f]/g,"\u00a0")+"\u00a0$";
+const loin=h=>h.min+"\u00a0"+R[h.r].m[2];
+const forts=(h,q)=>FK.map(k=>[k,S.w[h.r][q][k]*(h.f[k]-MOY[h.r][k])]).sort((a,b)=>b[1]-a[1]);
+const liste=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];
+function pourquoi(h,q){const f=forts(h,q),p=f.filter(x=>x[1]>.12&&h.f[x[0]]>.5).slice(0,2).map(x=>PQ[x[0]]),n=f.filter(x=>x[1]<-.12).slice(-1).map(x=>PQ[x[0]]);
+ return(p.length?`Ce qui parle à ${P[q].n} : ${liste(p)}.`:`Rien ne ressort encore pour ${P[q].n}.`)+(n.length?` Ce qui manque : ${n[0]}.`:"")}
+const etq=(h)=>["c","s"].filter(q=>S.av[q][h.id]!=null).map(q=>`<span class="eti v${S.av[q][h.id]}">${P[q].e} ${VN[S.av[q][h.id]]}</span>`).join("");
+/* ---------- Pages ---------- */
+function rBar(){ $("#bar").innerHTML=`<div class="seg" role="group" aria-label="Recherche">${["A","B"].map(r=>`<button data-r="${r}" aria-pressed="${S.r===r}">${R[r].n}</button>`).join("")}</div><div class="seg" role="group" aria-label="Qui choisit">${["c","s"].map(q=>`<button data-q="${q}" aria-pressed="${S.q===q}">${P[q].e} ${P[q].n}</button>`).join("")}</div>`;
+ $("#nav").innerHTML=[["intuitions","Intuitions","--v"],["carte","Carte","--b"],["liste","Liste","--t"]].map(([p,n,c])=>`<button data-go="${p}" style="--c:var(${c})" ${S.pg===p?'aria-current="page"':""}>${n}</button>`).join("")}
+function rDepart(){const d=S.dep[S.r],m=R[S.r];
+ $("#depart").innerHTML=`<h2>Dites-moi d’où l’on part</h2><p class="g">Une minute suffit. Le reste, je l’apprendrai de vos choix.</p>
+ <div class="box"><h3>${m.n} : vos limites</h3>
+ <label class="r">Budget maximum<b id="ob">${arg(d.b)}</b><input type="range" id="ib" min="${m.min[0]}" max="${m.min[1]}" step="${m.min[2]}" value="${d.b}"></label>
+ <label class="r">Distance maximum<b id="om">${d.m} ${m.m[2]}</b><input type="range" id="im" min="${m.m[0]}" max="${m.m[1]}" value="${d.m}"></label>
+ <p class="s g" id="on"></p></div>
+ ${["c","s"].map(q=>`<div class="box"><h3>${P[q].e} Les envies de ${P[q].n}</h3><div class="chips">${FK.map(k=>`<button data-env="${q}:${k}" aria-pressed="${S.env[q].includes(k)}">${F[k]}</button>`).join("")}</div></div>`).join("")}
+ ${S.hist.length?`<p class="s g">Changer une envie ajuste votre profil sans effacer ce que vos ${S.hist.length} choix m’ont appris.</p>`:""}
+ <button class="go" id="partir">${S.ok?"Voir mes intuitions":"Lancer mon agent"}</button>`;
+ const cpt=()=>{const n=L.filter(h=>h.r===S.r&&dans(h)).length;$("#on").textContent=n?`${n} propriété${n>1?"s":""} sur 12 dans vos limites.`:"Aucune propriété dans ces limites : élargissez un peu."};cpt();
+ $("#ib").oninput=e=>{d.b=+e.target.value;$("#ob").textContent=arg(d.b);cpt();garde()};$("#im").oninput=e=>{d.m=+e.target.value;$("#om").textContent=d.m+" "+m.m[2];cpt();garde()}}
+let DER=null; // dernier verdict
+const cle=()=>S.r+S.q;
+function prochaine(){const a=actifs(S.r).filter(h=>S.av[S.q][h.id]==null);if(!a.length)return null;const n=S.jour[cle()]||0;
+ a.sort((x,y)=>pred(y,S.q)-pred(x,S.q));
+ if(n%3===2){const u=[...a].sort((x,y)=>Math.abs(pred(x,S.q)-50)-Math.abs(pred(y,S.q)-50))[0];return{h:u,exp:true}}
+ const au=S.q==="c"?"s":"c",mt=a.find(h=>(S.av[au][h.id]||0)>=2&&pred(h,S.q)>=45);return{h:mt||a[0],exp:false}}
+function justesse(){const h=S.hist.filter(x=>x.p!=null);return[h.filter(x=>x.ok).length,h.length]}
+function matchs(){return L.filter(h=>S.av.c[h.id]>=2&&S.av.s[h.id]>=2)}
+function rInt(){const n=S.jour[cle()]||0,q=S.q,o=P[q].n,x=prochaine(),[j,t]=justesse();let s=`<h2>Les intuitions de votre agent</h2><p class="g">Trois propriétés pour ${o}. J’ai une intuition, vous tranchez.</p><div class="pts" role="img" aria-label="${Math.min(n,3)} sur 3">${[0,1,2].map(i=>`<i class="${n>i?"on":""}"></i>`).join("")}</div>`;
+ if(DER&&DER.q===q&&DER.r===S.r)s+=DER.html;
+ if(n>=3&&!S.plus)s+=`<div class="box"><h3>C’est fait pour aujourd’hui, ${o}.</h3><p class="s g" style="margin-top:4px">Peu à la fois : chaque choix rend la prochaine intuition meilleure.</p><p><button class="go" data-q="${q==="c"?"s":"c"}">Au tour de ${P[q==="c"?"s":"c"].n}</button> <button class="go b" id="plus">Encore une</button></p></div>`;
+ else if(!x)s+=`<div class="box"><h3>Vous avez tout vu dans vos limites.</h3><p class="s g">Élargissez le budget ou la distance, ou changez de recherche.</p><button class="go b" data-go="depart">Mon départ</button></div>`;
+ else{const p=pred(x.h,q),au=q==="c"?"s":"c",am=(S.av[au][x.h.id]||0)>=2;
+ s+=`<article class="carte">${dessin(x.h)}<div class="cc"><div class="tt"><div><h3>${x.h.t}</h3><div class="s g">${x.h.ou}, ${loin(x.h)}</div><div class="pri">${arg(x.h.prix)}</div></div></div>
+ <div class="int"><b>${x.exp?`Là, j’hésite (${p} %).`:p>=55?`Je pense que ${o} va aimer (${p} %).`:`Je ne pense pas que ${o} va aimer (${p} %).`}</b> ${x.exp?"Votre réponse va beaucoup m’apprendre. ":""}${pourquoi(x.h,q)}${am?` ${P[au].n} l’aime déjà : ce serait un match.`:""}</div>
+ <div class="verd">${VN.map((v,i)=>`<button class="v${i}" data-v="${i}" data-id="${x.h.id}">${v}</button>`).join("")}</div></div></article>`}
+ if(t)s+=`<p class="s g">Justesse jusqu’ici : <b>${j} intuition${j>1?"s":""} juste${j>1?"s":""} sur ${t}</b>. Les fois où j’hésite ne comptent pas.</p>`;
+ s+=rDuel();$("#intuitions").innerHTML=s}
+function juger(id,v){const h=PAR[id],q=S.q,p=pred(h,q),n=S.jour[cle()]||0,x=prochaine(),exp=x&&x.h.id===id&&x.exp,av=L.filter(y=>y.r===h.r&&dans(y)&&y.id!==id).map(y=>[y,nous(y)]),ok=(p>=55)===(v>=2);
+ appr(S.w[h.r][q],h.f,MOY[h.r],CIB[v]);S.av[q][id]=v;S.hist.push({id,q,v,p:exp?null:p,ok});S.jour[cle()]=n+1;S.plus=false;
+ const d=av.map(([y,a])=>[y,nous(y)-a]).filter(z=>z[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),au=q==="c"?"s":"c",mt=v>=2&&S.av[au][id]>=2;
+ DER={q,r:h.r,html:`<div class="eff" role="status"><b>${mt?"Un match ! Vous l’aimez tous les deux. ":""}${exp?"Merci, je n’étais pas sûr.":ok?"Mon intuition était juste.":"Je me suis trompé, je corrige."}</b> ${d.length?`« ${VN[v]} » vient de changer ${d.length} score${d.length>1?"s":""} :`:"Aucun autre score ne bouge."}<ul>${d.slice(0,3).map(([y,e])=>`<li><b>${e>0?"+":"−"}${Math.abs(e)}</b> ${y.t}</li>`).join("")}</ul></div>`};garde();rInt()}
+/* ---------- Le duel ---------- */
+const SCN=[["Un vendredi soir de février",["feu","calme"],"On arrive à la noirceur, on allume, il neige dehors.","On pousse la porte, on allume, le souper est déjà commandé."],["Un samedi avec les enfants",["nature","eau","marche"],"Raquettes, cabane, bottes mouillées près du feu.","La piscine du quartier, les amis à côté, la bibliothèque."],["Un mardi ordinaire",["marche","lumiere"],"Le chalet attend. Vous êtes dans votre maison actuelle.","Vous vivez dans la maison choisie, tous les jours."],["Recevoir la famille",["espace","lumiere"],"Tout le monde reste à coucher et personne n’est pressé.","Tout le monde passe, même pour une heure."],["Vos projets",["projets","sauna","brasse"],"Le fumoir et le sauna dehors, sans voisins à ménager.","Le fumoir dans la cour et la bière au sous-sol, à portée de main."]];
+let DO=false;
+function camps(){return{A:actifs("A")[0],B:actifs("B")[0]}}
+function penche(q,i){const c=camps();if(!c.A||!c.B)return null;const v=r=>SCN[i][1].reduce((a,k)=>a+S.w[r][q][k]*c[r].f[k],0);return v("A")>=v("B")?"A":"B"}
+function rDuel(){const c=camps(),q=S.q,d=S.duel[q],n=Object.keys(d).length;if(!c.A||!c.B)return"";
+ let s=`<div class="box" id="duel"><h2>Le duel : chalet ou maison ?</h2>`;
+ if(!DO&&!n)return s+`<p class="g">Garder votre maison et acheter un chalet, ou déménager dans une maison qui a (presque) tout ? Cinq moments de vie, cinq choix.</p><button class="go" id="ouvre">Commencer le duel</button></div>`;
+ const pt=`<div class="pointage" aria-hidden="true">${SCN.map((_,i)=>`<i class="${d[i]||""}"></i>`).join("")}</div>`;
+ if(n<5){const i=n,z=SCN[i];return s+`<p class="g s">${P[q].n}, moment ${i+1} sur 5</p>${pt}<h3>${z[0]}</h3><div class="duel">${["A","B"].map(r=>`<button class="c" data-duel="${r}">${dessin(c[r])}<div><span class="camp">${r==="A"?"Le chalet":"La maison"}</span><br><span class="s">${z[r==="A"?2:3]}</span></div></button>`).join("")}</div></div>`}
+ const A=Object.values(d).filter(x=>x==="A").length,g=A>2?"A":"B",au=q==="c"?"s":"c",da=S.duel[au],na=Object.keys(da).length,ju=SCN.filter((_,i)=>S.dp&&S.dp[q]&&S.dp[q][i]===d[i]).length;
+ let v="";if(na===5){const memes=SCN.filter((_,i)=>d[i]===da[i]).length,A2=Object.values(da).filter(x=>x==="A").length,g2=A2>2?"A":"B";v=g===g2?`<p><b>Vous penchez du même bord : ${g==="A"?"le chalet":"la maison"}.</b> ${memes} moments sur 5 en commun.</p>`:`<p><b>Match nul dans le couple !</b> ${P[q].n} penche vers ${g==="A"?"le chalet":"la maison"}, ${P[au].n} vers ${g2==="A"?"le chalet":"la maison"}. À discuter en premier : ${liste(SCN.filter((_,i)=>d[i]!==da[i]).slice(0,2).map(z=>`« ${z[0].toLowerCase()} »`))}.</p>`}
+ else v=`<p>Il manque ${P[au].n}. <button class="lien" data-q="${au}">Lui passer le duel</button></p>`;
+ return s+pt+`<p><b>${P[q].n} : chalet ${A}, maison ${5-A}.</b> J’avais deviné ${ju} moment${ju>1?"s":""} sur 5.</p>${v}
+ <div class="duel">${["A","B"].map(r=>`<div class="c">${dessin(c[r])}<div><b>${c[r].t}</b><br><span class="s g">${arg(c[r].prix)}<br>${r==="A"?`s’ajoute à votre maison actuelle; 40 séjours = ${Math.round(40*2*c.A.min/60)} h de route par an`:"remplace votre maison actuelle; aucun trajet de plus"}</span></div></div>`).join("")}</div><button class="lien s" id="reduel">Refaire le duel</button></div>`}
+function choisir(r){const q=S.q,i=Object.keys(S.duel[q]).length;S.dp=S.dp||{c:{},s:{}};S.dp[q][i]=penche(q,i);S.duel[q][i]=r;for(const k of SCN[i][1])S.w[r][q][k]=Math.min(3.5,S.w[r][q][k]+.12);garde();rInt();const e=$("#duel");e&&e.scrollIntoView({block:"start"})}
+/* ---------- Carte ---------- */
+let SEL=null;
+const coul=h=>{const v=[S.av.c[h.id],S.av.s[h.id]].filter(x=>x!=null);if(!v.length)return["#fff","#111"];const m=v.includes(0)?0:Math.max(...v);return[["#cfcfca","#111"],["#f5cf5b","#111"],["#ee8a35","#111"],["#b5202a","#fff"]][m]};
+function rCarte(){const a=L.filter(h=>h.r===S.r&&dans(h)).sort((x,y)=>nous(x)-nous(y));if(SEL&&(!PAR[SEL]||PAR[SEL].r!==S.r))SEL=null;const vb=S.r==="A"?"20 5 815 405":"370 375 490 225",k=S.r==="A"?1.35:.92;
+ const lac=(x,y,rx,ry,n)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#b9d3de"/><text x="${x}" y="${y+4}" font-size="13" text-anchor="middle" fill="#3b6478">${n}</text>`;
+ $("#carte").innerHTML=`<h2>La carte</h2><p class="g">Région inventée. Le chiffre dit à quel point ça vous ressemble, à tous les deux.</p>
+ <div class="carte"><svg id="mp" viewBox="${vb}" role="group" aria-label="Carte de la région fictive de Val-Boréal"><rect width="900" height="620" fill="#eef0ea"/>
+ <path d="M0 0H900V120Q700 60 560 160T260 230 0 260z" fill="#dfe7d8"/>${[[470,60],[560,45],[640,55],[110,60],[330,60],[230,250]].map(([x,y])=>`<path d="M${x-34} ${y+26}L${x} ${y-16}l34 42z" fill="#cbd6c4"/>`).join("")}
+ <path d="M0 560Q200 520 330 545T640 590 900 560V620H0z" fill="#b9d3de"/><text x="380" y="585" font-size="14" fill="#3b6478">Le fleuve</text>
+ <path d="M390 240Q430 330 400 420T400 560" stroke="#b9d3de" stroke-width="10" fill="none"/>${lac(275,140,42,19,"Lac Miroir")}${lac(172,66,34,13,"L. Orignal")}
+ <path d="M560 460Q520 330 380 230T60 130M560 460Q600 260 540 120M560 460Q700 330 740 200M560 460H860" stroke="#fff" stroke-width="7" fill="none"/><path d="M430 470L560 455 700 480 830 455M500 505L620 520 740 505M560 455L620 520M480 500L520 455" stroke="#fff" stroke-width="5" fill="none"/>
+ ${S.r==="A"?`<rect x="480" y="352" width="124" height="30" rx="6" fill="#111"/><text x="542" y="372" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Val-Boréal</text>`:`<g><rect x="446" y="396" width="62" height="21" rx="4" fill="#111"/><text x="477" y="411" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">L’école</text></g>`}
+ ${a.map(h=>{const[c,e]=coul(h);return`<g class="pin" data-pin="${h.id}" tabindex="0" role="button" aria-label="${h.t}, score ${nous(h)}" transform="translate(${h.x} ${h.y}) scale(${k})"><circle r="30" fill="transparent"/><circle r="${SEL===h.id?25:21}" fill="${c}" stroke="#111" stroke-width="${SEL===h.id?5:2}"/><text y="6.5" font-size="18" font-weight="800" text-anchor="middle" fill="${e}">${nous(h)}</text></g>`}).join("")}</svg></div>
+ <p class="s"><span class="eti" style="border:1px solid #111">Pas encore vu</span><span class="eti v0">Non</span><span class="eti v1">Peut-être</span><span class="eti v2">J’aime</span><span class="eti v3">J’adore</span></p>${SEL?ligne(PAR[SEL]):`<p class="g">${a.length?"Touchez une pastille.":"Aucune propriété dans vos limites."}</p>`}`}
+/* ---------- Liste ---------- */
+let FIL=[],HL=false,TRI="nous";
+function ligne(h){const m=forts(h,S.q);return`<article class="carte ln"><div>${dessin(h)}</div><div><div class="tt"><div><h3>${h.t}</h3><div class="s g">${h.ou}, ${loin(h)}</div><div class="pri">${arg(h.prix)}</div></div><div class="sc" title="Pour nous">${nous(h)}</div></div>${etq(h)}${dans(h)?"":'<span class="eti" style="border:1px solid #111">Hors limites</span>'}
+ <details><summary>Pourquoi ce score</summary><p class="s">${P.c.e} ${sc(h,"c")}, ${P.s.e} ${sc(h,"s")}. ${pourquoi(h,S.q)}</p>${FK.map(k=>`<div class="br">${F[k]}<span><i style="width:${h.f[k]*100}%"></i></span></div>`).join("")}</details></div></article>`}
+function rListe(){let a=L.filter(h=>h.r===S.r&&(HL||dans(h))&&FIL.every(k=>h.f[k]>=.6));a.sort(TRI==="nous"?(x,y)=>nous(y)-nous(x):TRI==="prix"?(x,y)=>x.prix-y.prix:(x,y)=>x.min-y.min);
+ $("#liste").innerHTML=`<h2>Toutes les trouvailles</h2><p class="g">Classées selon vous deux. L’ordre change à chaque choix.</p>
+ <div class="seg" role="group" aria-label="Trier">${[["nous","Pour nous"],["prix","Prix"],["min","Distance"]].map(([k,n])=>`<button data-tri="${k}" aria-pressed="${TRI===k}">${n}</button>`).join("")}</div>
+ <div class="chips" role="group" aria-label="Filtrer">${FK.map(k=>`<button data-fil="${k}" aria-pressed="${FIL.includes(k)}">${F[k]}</button>`).join("")}</div>
+ <details class="box"><summary>Ce qui compte pour ${P[S.q].n} (curseurs)</summary><p class="s g">C’est ce que j’ai appris. Corrigez-moi si je me trompe.</p>${FK.map(k=>`<label class="r">${F[k]}<input type="range" data-w="${k}" min="-2.5" max="3.5" step="0.05" value="${S.w[S.r][S.q][k]}"></label>`).join("")}</details>
+ <p class="s"><label><input type="checkbox" id="hl" ${HL?"checked":""}> Montrer aussi ce qui dépasse mes limites</label> <span class="g">(${a.length} propriété${a.length>1?"s":""})</span></p><div id="lx">${a.map(ligne).join("")||'<p class="g">Rien avec ces filtres. Retirez-en un.</p>'}</div>`}
+/* ---------- Côté courtier ---------- */
+function hasard(g){return()=>{g|=0;g=g+0x6D2B79F5|0;let t=Math.imul(g^g>>>15,1|g);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let SIM=null;
+function simuler(){if(SIM)return SIM;const r=hasard(7),N=200,V=20,M=60,som=Array(V+1).fill(0);let fixe=0;const nrm=()=>(r()+r()+r()+r()-2)*1.7;
+ for(let n=0;n<N;n++){const vrai={};FK.forEach(k=>vrai[k]=nrm()*1.3);const ordre=[...FK].sort((a,b)=>vrai[b]-vrai[a]);const dit=[ordre[0],ordre[1],FK[Math.floor(r()*10)]],w=wDep(dit),m=Object.fromEntries(FK.map(k=>[k,.5]));
+  const mai=()=>Object.fromEntries(FK.map(k=>[k,r()])),test=Array.from({length:M},mai),paires=[];for(let i=0;i<M;i+=2)paires.push([test[i],test[i+1]]);
+  const just=()=>paires.filter(([a,b])=>(brut(vrai,a,m)>brut(vrai,b,m))===(brut(w,a,m)>brut(w,b,m))).length/paires.length;
+  const j0=just();fixe+=j0;som[0]+=j0;for(let v=1;v<=V;v++){const f=mai(),z=brut(vrai,f,m)+nrm()*.5,c=z>.9?3:z>.15?2:z>-.4?1:0;appr(w,f,m,CIB[c]);som[v]+=just()}}
+ return SIM={c:som.map(x=>x/N*100),f:fixe/N*100}}
+function graphe(){const{c,f}=simuler(),X=i=>44+i*(300/20),Y=v=>190-(v-50)*(160/50);return`<svg class="gr" viewBox="0 0 400 235" role="img" aria-label="L’agent passe de ${Math.round(c[0])} à ${Math.round(c[20])} % de bons classements en 20 choix; des critères fixes restent à ${Math.round(f)} %"><g font-size="12" fill="#62625e" font-family="Overpass,sans-serif">${[50,75,100].map(v=>`<path d="M44 ${Y(v)}H344" stroke="#e4e4e0"/><text x="38" y="${Y(v)+4}" text-anchor="end">${v} %</text>`).join("")}${[0,5,10,15,20].map(i=>`<text x="${X(i)}" y="208" text-anchor="middle">${i}</text>`).join("")}<text x="194" y="227" text-anchor="middle">Nombre de choix faits</text></g>
+ <path d="M44 ${Y(f)}H344" stroke="#8b8b86" stroke-width="2.5"/><path d="M${c.map((v,i)=>X(i)+" "+Y(v)).join("L")}" stroke="#6a3fb5" stroke-width="3.5" fill="none"/><text x="350" y="${Y(c[20])+4}" font-size="13" font-weight="800" fill="#6a3fb5" font-family="Overpass,sans-serif">${Math.round(c[20])} %</text><text x="350" y="${Y(f)+4}" font-size="13" font-weight="800" fill="#62625e" font-family="Overpass,sans-serif">${Math.round(f)} %</text></svg><p class="s"><b style="color:#6a3fb5">Violet</b> : l’agent, qui apprend. <b class="g">Gris</b> : les critères du départ, qui ne bougent pas.</p>`}
+function rCourt(){const top=q=>FK.map(k=>[k,S.w[S.r][q][k]]).sort((a,b)=>b[1]-a[1]),tc=top("c"),ts=top("s"),com=tc.slice(0,4).map(x=>x[0]).filter(k=>ts.slice(0,4).some(y=>y[0]===k)),div=FK.map(k=>[k,S.w[S.r].c[k]-S.w[S.r].s[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0],a=actifs(S.r).filter(h=>S.av.c[h.id]!==0&&S.av.s[h.id]!==0).slice(0,3),[j,t]=justesse(),nn=L.filter(h=>h.r===S.r&&(S.av.c[h.id]===0||S.av.s[h.id]===0)).length;
+ $("#courtier").innerHTML=`<h2>Côté courtier</h2><p class="g">Ce que le courtier recevrait avant le premier appel, si le client dit oui.</p>
+ <div class="box"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="part" ${S.part?"checked":""} style="width:20px;height:20px;flex:none;margin:0"> <span>Nous acceptons de partager notre profil avec notre courtier.<br><span class="s g" style="font-weight:400">Décoché par défaut. Se retire en tout temps.</span></span></label></div>
+ ${S.part?`<div class="box"><h3>${R[S.r].n} : le profil de ${P.c.n} et ${P.s.n}</h3><p style="margin-top:8px"><b>Limites :</b> ${arg(S.dep[S.r].b)}, ${S.dep[S.r].m} ${R[S.r].m[2]}.</p><p><b>Tous les deux y tiennent :</b> ${com.length?liste(com.map(k=>PQ[k])):"rien de commun pour l’instant"}.</p><p><b>Là où ça accroche :</b> ${PQ[div[0]]} compte plus pour ${P[div[1]>0?"c":"s"].n}.</p><p><b>À visiter d’abord :</b> ${a.length?liste(a.map(h=>`${h.t} (${nous(h)})`)):"aucune"}.</p><p style="margin:0"><b>Visites à éviter :</b> ${nn?`${nn} propriété${nn>1?"s":""} déjà écartée${nn>1?"s":""} par l’un des deux`:"aucune propriété écartée pour l’instant"}. ${t?`Justesse de l’agent : ${j} sur ${t}.`:""}</p></div>`:`<div class="box g">Profil privé. Le courtier ne voit rien.</div>`}
+ <div class="box"><h3>Est-ce que ça apprend vraiment ?</h3><p class="s g" style="margin-top:4px">Deux propriétés jamais vues : l’agent devine-t-il laquelle la famille préfère ? Hasard : 50 %. <b>Calcul fait ici, avec 200 familles simulées, pas de vrais clients.</b> Il montre que le mécanisme fonctionne, pas sa performance sur le terrain.</p>${graphe()}</div>`}
+/* ---------- Navigation ---------- */
+const REN={depart:rDepart,intuitions:rInt,carte:rCarte,liste:rListe,courtier:rCourt};
+function rendre(){rBar();$$("main section").forEach(s=>s.classList.toggle("on",s.id===S.pg));REN[S.pg]();garde()}
+function go(p){S.pg=p;DER=null;rendre();scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("button,[data-pin]");if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);else if(d.r){S.r=d.r;DER=null;rendre()}else if(d.q){S.q=d.q;DER=null;S.plus=false;rendre();if(b.closest("#duel"))$("#duel").scrollIntoView();else if(b.closest("main"))scrollTo(0,0)}
+ else if(d.env){const[q,k]=d.env.split(":"),i=S.env[q].indexOf(k),x=i<0?1.05:-1.05;i<0?S.env[q].push(k):S.env[q].splice(i,1);for(const r of"AB")S.w[r][q][k]+=x;b.setAttribute("aria-pressed",i<0);garde()}
+ else if(b.id==="partir"){S.ok=true;go("intuitions")}else if(b.id==="plus"){S.plus=true;DER=null;rInt()}else if(d.v)juger(d.id,+d.v)
+ else if(d.duel)choisir(d.duel);else if(b.id==="ouvre"){DO=true;rInt();$("#duel").scrollIntoView()}else if(b.id==="reduel"){S.duel[S.q]={};DO=true;rInt();$("#duel").scrollIntoView()}
+ else if(d.pin){SEL=d.pin;rCarte()}else if(d.tri){TRI=d.tri;rListe()}else if(d.fil){FIL=FIL.includes(d.fil)?FIL.filter(k=>k!==d.fil):[...FIL,d.fil];rListe()}
+ else if(b.id==="raz"){S=neuf();initW();DER=null;SEL=null;FIL=[];DO=false;go("depart")}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.pin){e.preventDefault();SEL=e.target.dataset.pin;rCarte()}});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.w;if(k){S.w[S.r][S.q][k]=+e.target.value;garde();const a=L.filter(h=>h.r===S.r&&(HL||dans(h))&&FIL.every(k=>h.f[k]>=.6)).sort((x,y)=>nous(y)-nous(x));TRI="nous";$("#lx").innerHTML=a.map(ligne).join("")}});
+document.addEventListener("change",e=>{if(e.target.id==="hl"){HL=e.target.checked;rListe()}if(e.target.id==="part"){S.part=e.target.checked;garde();rCourt()}});
+rendre();
+</script>
+</body>
+</html>
