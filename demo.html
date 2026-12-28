@@ -14,16 +14,16 @@ body{background:var(--fond);color:var(--encre);font:15px/1.45 var(--f);-webkit-f
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{background:var(--blanc);border-bottom:1px solid var(--trait);padding:18px 0 12px}
+header{background:#111;color:#fff;padding:16px 0 16px}.mq{display:flex;align-items:center;gap:12px}.logo{width:66px;height:50px;flex:none}#dit{margin:12px 0 0;font-size:18px;font-weight:600;line-height:1.4}#dit button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:#e8b45a;text-underline-offset:3px}#dit button:focus-visible{outline:2px solid #e8b45a}.fen{transition:fill .5s,stroke .5s}.dort .fen{fill:#2c2c2a;stroke:#77776f}.dort circle.fen{stroke:none;fill:#4a4a46}.dort .fum{opacity:0}
 .h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 h1{font-size:25px;font-weight:800;margin:0;line-height:1.1}
 .sub{color:var(--gris);font-size:14px;margin:4px 0 0}
-.fic{flex:none;font-size:12.5px;font-weight:700;border:1.5px solid var(--encre);border-radius:6px;padding:3px 8px}
+.fic{flex:none;font-size:12.5px;font-weight:700;border:1.5px solid #e8b45a;color:#e8b45a;border-radius:6px;padding:3px 8px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .seg{display:inline-flex;border:1.5px solid #cfcfca;border-radius:9px;overflow:hidden;background:var(--blanc)}
 .seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
 .seg button+button{border-left:1px solid #dcdcd8}.seg button[aria-pressed=true]{background:var(--encre);color:#fff}
-main section{display:none;padding:20px 0}main section.on{display:block}
+main section{display:none;padding:18px 0}main section.on{display:block}
 h2{font-size:21px;font-weight:800;margin:0 0 4px;line-height:1.2}h3{font-size:16px;font-weight:700;margin:0;line-height:1.25}
 p{margin:0 0 10px}.g{color:var(--gris)}.s{font-size:13.5px}
 .box{background:var(--blanc);border:1px solid var(--trait);border-radius:10px;padding:16px;margin:14px 0}
@@ -65,12 +65,23 @@ svg.gr{width:100%;height:auto;display:block}
 </head>
 <body>
 <header><div class="wrap">
- <div class="h"><div><h1>Mon agent</h1><p class="sub">La recherche immobilière hyperpersonnalisée : il apprend de chacun de vos choix.</p></div><span class="fic">Démo fictive</span></div>
- <div class="bar" id="bar"></div>
+ <div class="h"><div class="mq"><svg class="logo" viewBox="0 0 84 64" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path class="fum" d="M57 13c-3-3 3-5 0-8M57 13v0" stroke="#b9b9b5"/>
+      <path d="M53 27V16h7v17"/>
+      <path d="M22 37L43 17l21 20" stroke-width="3.2"/>
+      <path d="M27 35v21h32V35"/>
+      <rect class="fen" x="32" y="40" width="9" height="8" fill="#e8b45a" stroke="#e8b45a"/><path d="M36.5 40v8M32 44h9" stroke="#111" stroke-width="1.4"/>
+      <path d="M47 56V41h7v15"/><circle class="fen" cx="43" cy="29" r="2.6" fill="#e8b45a" stroke="none"/>
+      <path d="M11 26l-6 11h3l-5 9h16l-5-9h3zM11 46v10" fill="#111"/>
+      <path d="M73 32l-5 9h3l-4 8h12l-4-8h3zM73 49v7" fill="#111"/>
+      <path d="M2 57c12-2 20 1 32 0s28-1 48 0"/>
+    </svg><h1>Mon agent</h1></div><span class="fic">Démo fictive</span></div>
+ <p id="dit" role="status"></p>
 </div></header>
+<div class="wrap"><div class="bar" id="bar"></div></div>
 <main class="wrap">
  <section id="depart"></section><section id="intuitions"></section><section id="carte"></section><section id="liste"></section><section id="courtier"></section>
- <div class="fin">Démonstration. Famille, région, propriétés, prix et images inventés; toute ressemblance est fortuite. Vos choix restent dans ce navigateur. <button class="lien s" data-go="depart">Mon départ</button> <button class="lien s" data-go="courtier">Côté courtier</button> <button class="lien s" id="raz">Tout effacer et recommencer</button></div>
+ <div class="fin">Mon agent, la recherche immobilière hyperpersonnalisée : il apprend de chacun de vos choix.<br>Démonstration. Famille, région, propriétés, prix et images inventés; toute ressemblance est fortuite. Vos choix restent dans ce navigateur. <button class="lien s" data-go="depart">Votre recherche</button> <button class="lien s" data-go="courtier">Côté courtier</button> <button class="lien s" id="raz">Tout effacer et recommencer</button></div>
 </main>
 <nav id="nav" aria-label="Pages"></nav>
 <script>
@@ -166,7 +177,7 @@ const etq=(h)=>["c","s"].filter(q=>S.av[q][h.id]!=null).map(q=>`<span class="eti
 function rBar(){ $("#bar").innerHTML=`<div class="seg" role="group" aria-label="Recherche">${["A","B"].map(r=>`<button data-r="${r}" aria-pressed="${S.r===r}">${R[r].n}</button>`).join("")}</div><div class="seg" role="group" aria-label="Qui choisit">${["c","s"].map(q=>`<button data-q="${q}" aria-pressed="${S.q===q}">${P[q].e} ${P[q].n}</button>`).join("")}</div>`;
  $("#nav").innerHTML=[["intuitions","Intuitions","--v"],["carte","Carte","--b"],["liste","Liste","--t"]].map(([p,n,c])=>`<button data-go="${p}" style="--c:var(${c})" ${S.pg===p?'aria-current="page"':""}>${n}</button>`).join("")}
 function rDepart(){const d=S.dep[S.r],m=R[S.r];
- $("#depart").innerHTML=`<h2>Dites-moi d’où l’on part</h2><p class="g">Une minute suffit. Le reste, je l’apprendrai de vos choix.</p>
+ $("#depart").innerHTML=`<h2>Votre recherche</h2><p class="g">Une minute suffit.</p>
  <div class="box"><h3>${m.n} : vos limites</h3>
  <label class="r">Budget maximum<b id="ob">${arg(d.b)}</b><input type="range" id="ib" min="${m.min[0]}" max="${m.min[1]}" step="${m.min[2]}" value="${d.b}"></label>
  <label class="r">Distance maximum<b id="om">${d.m} ${m.m[2]}</b><input type="range" id="im" min="${m.m[0]}" max="${m.m[1]}" value="${d.m}"></label>
@@ -184,20 +195,20 @@ function prochaine(){const a=actifs(S.r).filter(h=>S.av[S.q][h.id]==null);if(!a.
  const au=S.q==="c"?"s":"c",mt=a.find(h=>(S.av[au][h.id]||0)>=2&&pred(h,S.q)>=45);return{h:mt||a[0],exp:false}}
 function justesse(){const h=S.hist.filter(x=>x.p!=null);return[h.filter(x=>x.ok).length,h.length]}
 function matchs(){return L.filter(h=>S.av.c[h.id]>=2&&S.av.s[h.id]>=2)}
-function rInt(){const n=S.jour[cle()]||0,q=S.q,o=P[q].n,x=prochaine(),[j,t]=justesse();let s=`<h2>Les intuitions de votre agent</h2><p class="g">Trois propriétés pour ${o}. J’ai une intuition, vous tranchez.</p><div class="pts" role="img" aria-label="${Math.min(n,3)} sur 3">${[0,1,2].map(i=>`<i class="${n>i?"on":""}"></i>`).join("")}</div>`;
+function rInt(){const n=S.jour[cle()]||0,q=S.q,o=P[q].n,x=prochaine(),[j,t]=justesse();let s=`<h2>Mes intuitions du jour</h2><p class="g">J’ai une intuition, ${o} tranche.</p><div class="pts" role="img" aria-label="${Math.min(n,3)} sur 3">${[0,1,2].map(i=>`<i class="${n>i?"on":""}"></i>`).join("")}</div>`;
  if(DER&&DER.q===q&&DER.r===S.r)s+=DER.html;
  if(n>=3&&!S.plus)s+=`<div class="box"><h3>C’est fait pour aujourd’hui, ${o}.</h3><p class="s g" style="margin-top:4px">Peu à la fois : chaque choix rend la prochaine intuition meilleure.</p><p><button class="go" data-q="${q==="c"?"s":"c"}">Au tour de ${P[q==="c"?"s":"c"].n}</button> <button class="go b" id="plus">Encore une</button></p></div>`;
- else if(!x)s+=`<div class="box"><h3>Vous avez tout vu dans vos limites.</h3><p class="s g">Élargissez le budget ou la distance, ou changez de recherche.</p><button class="go b" data-go="depart">Mon départ</button></div>`;
+ else if(!x)s+=`<div class="box"><h3>Vous avez tout vu dans vos limites.</h3><p class="s g">Élargissez le budget ou la distance, ou changez de recherche.</p><button class="go b" data-go="depart">Votre recherche</button></div>`;
  else{const p=pred(x.h,q),au=q==="c"?"s":"c",am=(S.av[au][x.h.id]||0)>=2;
  s+=`<article class="carte">${dessin(x.h)}<div class="cc"><div class="tt"><div><h3>${x.h.t}</h3><div class="s g">${x.h.ou}, ${loin(x.h)}</div><div class="pri">${arg(x.h.prix)}</div></div></div>
  <div class="int"><b>${x.exp?`Là, j’hésite (${p} %).`:p>=55?`Je pense que ${o} va aimer (${p} %).`:`Je ne pense pas que ${o} va aimer (${p} %).`}</b> ${x.exp?"Votre réponse va beaucoup m’apprendre. ":""}${pourquoi(x.h,q)}${am?` ${P[au].n} l’aime déjà : ce serait un match.`:""}</div>
  <div class="verd">${VN.map((v,i)=>`<button class="v${i}" data-v="${i}" data-id="${x.h.id}">${v}</button>`).join("")}</div></div></article>`}
- if(t)s+=`<p class="s g">Justesse jusqu’ici : <b>${j} intuition${j>1?"s":""} juste${j>1?"s":""} sur ${t}</b>. Les fois où j’hésite ne comptent pas.</p>`;
+ if(t)s+=`<p class="s g"><b>Mon flair : ${j} sur ${t}.</b> Les fois où j’hésite ne comptent pas.</p>`;
  s+=rDuel();$("#intuitions").innerHTML=s}
 function juger(id,v){const h=PAR[id],q=S.q,p=pred(h,q),n=S.jour[cle()]||0,x=prochaine(),exp=x&&x.h.id===id&&x.exp,av=L.filter(y=>y.r===h.r&&dans(y)&&y.id!==id).map(y=>[y,nous(y)]),ok=(p>=55)===(v>=2);
  appr(S.w[h.r][q],h.f,MOY[h.r],CIB[v]);S.av[q][id]=v;S.hist.push({id,q,v,p:exp?null:p,ok});S.jour[cle()]=n+1;S.plus=false;
  const d=av.map(([y,a])=>[y,nous(y)-a]).filter(z=>z[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),au=q==="c"?"s":"c",mt=v>=2&&S.av[au][id]>=2;
- DER={q,r:h.r,html:`<div class="eff" role="status"><b>${mt?"Un match ! Vous l’aimez tous les deux. ":""}${exp?"Merci, je n’étais pas sûr.":ok?"Mon intuition était juste.":"Je me suis trompé, je corrige."}</b> ${d.length?`« ${VN[v]} » vient de changer ${d.length} score${d.length>1?"s":""} :`:"Aucun autre score ne bouge."}<ul>${d.slice(0,3).map(([y,e])=>`<li><b>${e>0?"+":"−"}${Math.abs(e)}</b> ${y.t}</li>`).join("")}</ul></div>`};garde();rInt()}
+ DER={q,r:h.r,html:`<div class="eff" role="status"><b>${mt?"Un match ! Vous l’aimez tous les deux. ":""}${exp?"Merci, je n’étais pas sûr.":ok?"J’ai vu juste.":"Raté. Je m’ajuste."}</b> ${d.length?`« ${VN[v]} » vient de changer ${d.length} score${d.length>1?"s":""} :`:"Aucun autre score ne bouge."}<ul>${d.slice(0,3).map(([y,e])=>`<li><b>${e>0?"+":"−"}${Math.abs(e)}</b> ${y.t}</li>`).join("")}</ul></div>`};garde();rInt();rDit()}
 /* ---------- Le duel ---------- */
 const SCN=[["Un vendredi soir de février",["feu","calme"],"On arrive à la noirceur, on allume, il neige dehors.","On pousse la porte, on allume, le souper est déjà commandé."],["Un samedi avec les enfants",["nature","eau","marche"],"Raquettes, cabane, bottes mouillées près du feu.","La piscine du quartier, les amis à côté, la bibliothèque."],["Un mardi ordinaire",["marche","lumiere"],"Le chalet attend. Vous êtes dans votre maison actuelle.","Vous vivez dans la maison choisie, tous les jours."],["Recevoir la famille",["espace","lumiere"],"Tout le monde reste à coucher et personne n’est pressé.","Tout le monde passe, même pour une heure."],["Vos projets",["projets","sauna","brasse"],"Le fumoir et le sauna dehors, sans voisins à ménager.","Le fumoir dans la cour et la bière au sous-sol, à portée de main."]];
 let DO=false;
@@ -252,22 +263,30 @@ function graphe(){const{c,f}=simuler(),X=i=>44+i*(300/20),Y=v=>190-(v-50)*(160/5
 function rCourt(){const top=q=>FK.map(k=>[k,S.w[S.r][q][k]]).sort((a,b)=>b[1]-a[1]),tc=top("c"),ts=top("s"),com=tc.slice(0,4).map(x=>x[0]).filter(k=>ts.slice(0,4).some(y=>y[0]===k)),div=FK.map(k=>[k,S.w[S.r].c[k]-S.w[S.r].s[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0],a=actifs(S.r).filter(h=>S.av.c[h.id]!==0&&S.av.s[h.id]!==0).slice(0,3),[j,t]=justesse(),nn=L.filter(h=>h.r===S.r&&(S.av.c[h.id]===0||S.av.s[h.id]===0)).length;
  $("#courtier").innerHTML=`<h2>Côté courtier</h2><p class="g">Ce que le courtier recevrait avant le premier appel, si le client dit oui.</p>
  <div class="box"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="part" ${S.part?"checked":""} style="width:20px;height:20px;flex:none;margin:0"> <span>Nous acceptons de partager notre profil avec notre courtier.<br><span class="s g" style="font-weight:400">Décoché par défaut. Se retire en tout temps.</span></span></label></div>
- ${S.part?`<div class="box"><h3>${R[S.r].n} : le profil de ${P.c.n} et ${P.s.n}</h3><p style="margin-top:8px"><b>Limites :</b> ${arg(S.dep[S.r].b)}, ${S.dep[S.r].m} ${R[S.r].m[2]}.</p><p><b>Tous les deux y tiennent :</b> ${com.length?liste(com.map(k=>PQ[k])):"rien de commun pour l’instant"}.</p><p><b>Là où ça accroche :</b> ${PQ[div[0]]} compte plus pour ${P[div[1]>0?"c":"s"].n}.</p><p><b>À visiter d’abord :</b> ${a.length?liste(a.map(h=>`${h.t} (${nous(h)})`)):"aucune"}.</p><p style="margin:0"><b>Visites à éviter :</b> ${nn?`${nn} propriété${nn>1?"s":""} déjà écartée${nn>1?"s":""} par l’un des deux`:"aucune propriété écartée pour l’instant"}. ${t?`Justesse de l’agent : ${j} sur ${t}.`:""}</p></div>`:`<div class="box g">Profil privé. Le courtier ne voit rien.</div>`}
+ ${S.part?`<div class="box"><h3>${R[S.r].n} : le profil de ${P.c.n} et ${P.s.n}</h3><p style="margin-top:8px"><b>Limites :</b> ${arg(S.dep[S.r].b)}, ${S.dep[S.r].m} ${R[S.r].m[2]}.</p><p><b>Tous les deux y tiennent :</b> ${com.length?liste(com.map(k=>PQ[k])):"rien de commun pour l’instant"}.</p><p><b>Là où ça accroche :</b> ${PQ[div[0]]} compte plus pour ${P[div[1]>0?"c":"s"].n}.</p><p><b>À visiter d’abord :</b> ${a.length?liste(a.map(h=>`${h.t} (${nous(h)})`)):"aucune"}.</p><p style="margin:0"><b>Visites à éviter :</b> ${nn?`${nn} propriété${nn>1?"s":""} déjà écartée${nn>1?"s":""} par l’un des deux`:"aucune propriété écartée pour l’instant"}. ${t?`Flair de l’agent : ${j} sur ${t}.`:""}</p></div>`:`<div class="box g">Profil privé. Le courtier ne voit rien.</div>`}
  <div class="box"><h3>Est-ce que ça apprend vraiment ?</h3><p class="s g" style="margin-top:4px">Deux propriétés jamais vues : l’agent devine-t-il laquelle la famille préfère ? Hasard : 50 %. <b>Calcul fait ici, avec 200 familles simulées, pas de vrais clients.</b> Il montre que le mécanisme fonctionne, pas sa performance sur le terrain.</p>${graphe()}</div>`}
+/* ---------- La voix de l’agent : une prise de parole par page, calculée ---------- */
+const EN=["zéro","une","deux","trois","quatre","cinq","six"];
+function rDit(){const n=3-(S.jour[cle()]||0),q=S.q,o=P[q].n,h=S.hist.filter(x=>x.q===q&&x.p!=null),ok=h.filter(x=>x.ok).length,a=actifs(S.r),m=matchs().filter(x=>x.r===S.r&&dans(x)).sort((x,y)=>x.min-y.min);
+ document.body.classList.toggle("dort",S.pg==="intuitions"&&n<=0);
+ $("#dit").innerHTML={depart:"Dites-moi d’où l’on part. Vos choix feront le reste.",
+  intuitions:n<=0?"C’est tout pour aujourd’hui. Je retourne fouiller.":n<3?`Encore ${EN[n]}. Même un « non » m’apprend quelque chose.`:h.length<3?`Bonjour ${o}. On se connaît à peine, mais j’ai trois intuitions.`:`Avec vous, j’ai vu juste ${ok} fois sur ${h.length}. En voici trois autres.`,
+  carte:m.length?`Vous aimez tous les deux ${m.length>1?m.length+" propriétés. La plus proche":"une propriété"} : ${m[0].t}, à ${loin(m[0])}.`:"Aucun coup de cœur commun pour l’instant. J’y travaille.",
+  liste:a.length?`Si vous n’en visitez qu’une : ${a[0].t}.`:"Rien de bon dans ces limites, et je ne ferai pas semblant.",courtier:"Je travaille pour vous. Votre courtier ne voit que ce que vous acceptez."}[S.pg]}
 /* ---------- Navigation ---------- */
 const REN={depart:rDepart,intuitions:rInt,carte:rCarte,liste:rListe,courtier:rCourt};
-function rendre(){rBar();$$("main section").forEach(s=>s.classList.toggle("on",s.id===S.pg));REN[S.pg]();garde()}
+function rendre(){rBar();$$("main section").forEach(s=>s.classList.toggle("on",s.id===S.pg));REN[S.pg]();rDit();garde()}
 function go(p){S.pg=p;DER=null;rendre();scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("button,[data-pin]");if(!b)return;const d=b.dataset;
  if(d.go)go(d.go);else if(d.r){S.r=d.r;DER=null;rendre()}else if(d.q){S.q=d.q;DER=null;S.plus=false;rendre();if(b.closest("#duel"))$("#duel").scrollIntoView();else if(b.closest("main"))scrollTo(0,0)}
  else if(d.env){const[q,k]=d.env.split(":"),i=S.env[q].indexOf(k),x=i<0?1.05:-1.05;i<0?S.env[q].push(k):S.env[q].splice(i,1);for(const r of"AB")S.w[r][q][k]+=x;b.setAttribute("aria-pressed",i<0);garde()}
- else if(b.id==="partir"){S.ok=true;go("intuitions")}else if(b.id==="plus"){S.plus=true;DER=null;rInt()}else if(d.v)juger(d.id,+d.v)
+ else if(b.id==="partir"){S.ok=true;go("intuitions")}else if(b.id==="plus"){S.plus=true;DER=null;rInt();rDit()}else if(d.v)juger(d.id,+d.v)
  else if(d.duel)choisir(d.duel);else if(b.id==="ouvre"){DO=true;rInt();$("#duel").scrollIntoView()}else if(b.id==="reduel"){S.duel[S.q]={};DO=true;rInt();$("#duel").scrollIntoView()}
  else if(d.pin){SEL=d.pin;rCarte()}else if(d.tri){TRI=d.tri;rListe()}else if(d.fil){FIL=FIL.includes(d.fil)?FIL.filter(k=>k!==d.fil):[...FIL,d.fil];rListe()}
  else if(b.id==="raz"){S=neuf();initW();DER=null;SEL=null;FIL=[];DO=false;go("depart")}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.pin){e.preventDefault();SEL=e.target.dataset.pin;rCarte()}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.w;if(k){S.w[S.r][S.q][k]=+e.target.value;garde();const a=L.filter(h=>h.r===S.r&&(HL||dans(h))&&FIL.every(k=>h.f[k]>=.6)).sort((x,y)=>nous(y)-nous(x));TRI="nous";$("#lx").innerHTML=a.map(ligne).join("")}});
-document.addEventListener("change",e=>{if(e.target.id==="hl"){HL=e.target.checked;rListe()}if(e.target.id==="part"){S.part=e.target.checked;garde();rCourt()}});
+document.addEventListener("change",e=>{if(e.target.id==="hl"){HL=e.target.checked;rListe();rDit()}if(e.target.id==="part"){S.part=e.target.checked;garde();rCourt()}});
 rendre();
 </script>
 </body>
